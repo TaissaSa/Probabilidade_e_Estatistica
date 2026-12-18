@@ -1,0 +1,2359 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Módulo 06 - Covariância, Correlação, Regressão Linear Simples e Múltipla e ANOVA.">
+  <title>Módulo 06 | Correlação, Regressão e ANOVA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111c2e;
+      --surface-2: #17243a;
+      --border: #263750;
+      --primary: #78a9f5;
+      --primary-soft: rgba(120,169,245,.12);
+      --text: #e6edf7;
+      --muted: #9aaac0;
+      --green: #65d6a0;
+      --yellow: #f1c777;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.75;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: #a8caff;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(11,17,32,.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1250px;
+      margin: auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand {
+      font-weight: 800;
+      color: var(--text);
+      font-size: 15px;
+    }
+
+    .brand span {
+      color: var(--primary);
+    }
+
+    .back-link {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .layout {
+      max-width: 1250px;
+      margin: auto;
+      padding: 35px 24px 70px;
+      display: grid;
+      grid-template-columns: 245px minmax(0, 1fr);
+      gap: 38px;
+      align-items: start;
+    }
+
+    aside {
+      position: sticky;
+      top: 85px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 18px;
+    }
+
+    .menu-title {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .menu {
+      list-style: none;
+    }
+
+    .menu li {
+      margin: 5px 0;
+    }
+
+    .menu a {
+      display: block;
+      padding: 8px 10px;
+      color: var(--muted);
+      font-size: 12px;
+      border-radius: 8px;
+      line-height: 1.5;
+    }
+
+    .menu a:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    main {
+      min-width: 0;
+    }
+
+    .breadcrumb {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 22px;
+    }
+
+    .hero {
+      padding: 35px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 90% 10%, rgba(120,169,245,.16), transparent 35%),
+        var(--surface);
+      margin-bottom: 30px;
+    }
+
+    .eyebrow {
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(27px, 4vw, 39px);
+      line-height: 1.2;
+      letter-spacing: -1.2px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 720px;
+      font-size: 14px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 23px;
+    }
+
+    .tag {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(120,169,245,.2);
+      border-radius: 30px;
+      padding: 5px 12px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    section {
+      margin-bottom: 35px;
+      scroll-margin-top: 90px;
+    }
+
+    .section-heading {
+      margin-bottom: 17px;
+    }
+
+    .section-heading small {
+      display: block;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
+      font-size: 10px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    h2 {
+      font-size: 23px;
+      letter-spacing: -.5px;
+      line-height: 1.35;
+    }
+
+    h3 {
+      font-size: 16px;
+      margin: 22px 0 9px;
+      color: var(--text);
+    }
+
+    p {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 10px 0;
+    }
+
+    ul, ol {
+      color: var(--muted);
+      padding-left: 22px;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+
+    li {
+      margin: 5px 0;
+    }
+
+    strong {
+      color: var(--text);
+    }
+
+    .card, .concept-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 23px;
+      margin: 15px 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 15px;
+    }
+
+    .concept-card {
+      padding: 19px;
+      margin: 0;
+    }
+
+    .concept-card h3 {
+      margin-top: 0;
+      color: var(--primary);
+    }
+
+    .formula {
+      background: #0d1728;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      border-radius: 9px;
+      padding: 18px;
+      margin: 17px 0;
+      overflow-x: auto;
+      color: var(--text);
+    }
+
+    .formula-label {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+    }
+
+    .note, .warning {
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin: 17px 0;
+    }
+
+    .note {
+      background: var(--primary-soft);
+      border: 1px solid rgba(120,169,245,.22);
+    }
+
+    .note p, .warning p {
+      margin: 0;
+      color: var(--text);
+    }
+
+    .warning {
+      background: rgba(241,199,119,.08);
+      border: 1px solid rgba(241,199,119,.22);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 17px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 430px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 11px 13px;
+      text-align: left;
+    }
+
+    th {
+      color: var(--primary);
+      background: var(--surface-2);
+    }
+
+    td {
+      color: var(--muted);
+    }
+
+    .example {
+      border: 1px solid rgba(101,214,160,.25);
+      background: rgba(101,214,160,.045);
+      border-radius: var(--radius);
+      padding: 21px;
+      margin: 18px 0;
+    }
+
+    .example-title {
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .example p {
+      color: var(--text);
+    }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+    }
+
+    .checklist li::before {
+      content: "✓";
+      color: var(--green);
+      font-weight: 800;
+      margin-right: 10px;
+    }
+
+    .steps {
+      counter-reset: step;
+      list-style: none;
+      padding: 0;
+    }
+
+    .steps li {
+      counter-increment: step;
+      padding: 10px 12px;
+      margin: 8px 0;
+      background: var(--surface-2);
+      border-radius: 8px;
+    }
+
+    .steps li::before {
+      content: counter(step) ".";
+      color: var(--primary);
+      font-weight: 800;
+      margin-right: 10px;
+    }
+
+    pre {
+      white-space: pre-wrap;
+      overflow-x: auto;
+      background: #0d1728;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 17px;
+      margin: 15px 0;
+      color: #c9d9ef;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    code {
+      font-family: Consolas, monospace;
+    }
+
+    .next-module {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin: 30px 0;
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 25px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    @media (max-width: 850px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      aside {
+        position: static;
+      }
+
+      .menu {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0,1fr));
+        gap: 3px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .topbar-inner {
+        padding: 12px 16px;
+      }
+
+      .layout {
+        padding: 22px 15px 45px;
+      }
+
+      .hero {
+        padding: 24px 20px;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      h2 {
+        font-size: 20px;
+      }
+
+      .menu {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">∑ <span>Probabilidade</span> e Estatística</a>
+    <a class="back-link" href="../index.html">← Página inicial</a>
+  </div>
+</header>
+
+<div class="layout">
+
+  <aside>
+    <div class="menu-title">Nesta unidade</div>
+
+    <ul class="menu">
+      <li><a href="#inicio">Visão geral</a></li>
+      <li><a href="#objetivos">Objetivos</a></li>
+      <li><a href="#dispersao">01. Diagramas de dispersão</a></li>
+      <li><a href="#covariancia">02. Covariância</a></li>
+      <li><a href="#pearson">03. Correlação de Pearson</a></li>
+      <li><a href="#regressao-simples">04. Regressão simples</a></li>
+      <li><a href="#mqos">05. Mínimos quadrados</a></li>
+      <li><a href="#regressao-multipla">06. Regressão múltipla</a></li>
+      <li><a href="#colinearidade">07. Colinearidade</a></li>
+      <li><a href="#anova">08. ANOVA da regressão</a></li>
+      <li><a href="#diagnostico">09. Diagnóstico do modelo</a></li>
+      <li><a href="#exemplos">Exemplos resolvidos</a></li>
+      <li><a href="#computacional">Guia computacional</a></li>
+      <li><a href="#revisao">Revisão da unidade</a></li>
+    </ul>
+  </aside>
+
+  <main>
+
+    <div class="breadcrumb">
+      Início / Conteúdos / Módulo 06
+    </div>
+
+    <header class="hero" id="inicio">
+
+      <div class="eyebrow">Módulo 06 · Análise de relações estatísticas</div>
+
+      <h1>Correlação, Regressão e ANOVA</h1>
+
+      <p>
+        Estude as relações entre variáveis quantitativas, compreenda
+        como construir modelos de regressão linear e aprenda a avaliar
+        a qualidade e a significância estatística dos modelos por meio
+        da análise de variância.
+      </p>
+
+      <div class="hero-meta">
+        <span class="tag">Covariância</span>
+        <span class="tag">Correlação de Pearson</span>
+        <span class="tag">Regressão linear</span>
+        <span class="tag">Mínimos quadrados</span>
+        <span class="tag">ANOVA</span>
+        <span class="tag">Python e Planilhas</span>
+      </div>
+
+    </header>
+
+    <!-- OBJETIVOS -->
+
+    <section id="objetivos">
+
+      <div class="section-heading">
+        <small>Apresentação</small>
+        <h2>Objetivos de aprendizagem</h2>
+      </div>
+
+      <div class="card">
+
+        <p>Ao concluir esta unidade, você deverá ser capaz de:</p>
+
+        <ul class="checklist">
+          <li>Identificar relações entre duas variáveis quantitativas.</li>
+          <li>Interpretar diagramas de dispersão.</li>
+          <li>Calcular e interpretar a covariância amostral.</li>
+          <li>Calcular o coeficiente de correlação de Pearson.</li>
+          <li>Diferenciar associação estatística e causalidade.</li>
+          <li>Compreender o modelo de regressão linear simples.</li>
+          <li>Aplicar o Método dos Mínimos Quadrados Ordinários.</li>
+          <li>Interpretar os coeficientes de uma regressão.</li>
+          <li>Compreender a regressão linear múltipla.</li>
+          <li>Identificar problemas de colinearidade.</li>
+          <li>Interpretar o coeficiente de determinação R².</li>
+          <li>Compreender a decomposição da variância na ANOVA.</li>
+          <li>Aplicar o teste F de significância global.</li>
+          <li>Avaliar resíduos e pressupostos dos modelos.</li>
+          <li>Executar análises utilizando Planilhas e Python.</li>
+        </ul>
+
+      </div>
+    </section>
+
+    <!-- 01 DISPERSAO -->
+
+    <section id="dispersao">
+
+      <div class="section-heading">
+        <small>01 · Associação entre variáveis</small>
+        <h2>Relações bivariadas e diagramas de dispersão</h2>
+      </div>
+
+      <p>
+        Em problemas reais, é comum que duas ou mais variáveis
+        apresentem algum tipo de associação. Por exemplo, o tempo
+        de estudo pode estar relacionado ao desempenho acadêmico,
+        assim como a temperatura pode estar relacionada ao consumo
+        de energia.
+      </p>
+
+      <p>
+        O diagrama de dispersão é uma representação gráfica utilizada
+        para visualizar a relação entre duas variáveis quantitativas.
+        Cada ponto representa um par de observações (xᵢ, yᵢ).
+      </p>
+
+      <h3>Principais padrões de associação</h3>
+
+      <div class="grid-2">
+
+        <div class="concept-card">
+          <h3>Associação positiva</h3>
+          <p>
+            Quando X aumenta, Y tende a aumentar.
+          </p>
+          <div class="formula">
+            \[
+              r>0
+            \]
+          </div>
+        </div>
+
+        <div class="concept-card">
+          <h3>Associação negativa</h3>
+          <p>
+            Quando X aumenta, Y tende a diminuir.
+          </p>
+          <div class="formula">
+            \[
+              r<0
+            \]
+          </div>
+        </div>
+
+        <div class="concept-card">
+          <h3>Ausência de associação linear</h3>
+          <p>
+            Não existe uma tendência linear evidente entre as variáveis.
+          </p>
+          <div class="formula">
+            \[
+              r\approx0
+            \]
+          </div>
+        </div>
+
+        <div class="concept-card">
+          <h3>Associação não linear</h3>
+          <p>
+            As variáveis podem apresentar relação curvilínea,
+            mesmo quando a correlação linear é próxima de zero.
+          </p>
+          <div class="formula">
+            \[
+              r\approx0
+              \quad\not\Rightarrow\quad
+              \text{independência}
+            \]
+          </div>
+        </div>
+
+      </div>
+
+      <h3>O que observar em um diagrama de dispersão?</h3>
+
+      <ul>
+        <li>Direção da associação: positiva ou negativa.</li>
+        <li>Intensidade da associação: fraca, moderada ou forte.</li>
+        <li>Formato da tendência: linear ou não linear.</li>
+        <li>Presença de observações discrepantes (outliers).</li>
+        <li>Possíveis agrupamentos ou padrões específicos.</li>
+      </ul>
+
+      <div class="note">
+        <p>
+          <strong>Importante:</strong> o diagrama de dispersão deve
+          ser uma das primeiras ferramentas utilizadas na análise
+          de duas variáveis. Ele ajuda a identificar padrões que
+          podem não ser percebidos apenas por medidas numéricas.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- 02 COVARIANCIA -->
+
+    <section id="covariancia">
+
+      <div class="section-heading">
+        <small>02 · Medida de associação</small>
+        <h2>Covariância amostral</h2>
+      </div>
+
+      <p>
+        A covariância amostral mede a direção da variação conjunta
+        entre duas variáveis quantitativas.
+      </p>
+
+      <p>
+        Ela indica se valores acima da média de uma variável tendem
+        a acompanhar valores acima ou abaixo da média da outra.
+      </p>
+
+      <h3>Fórmula da covariância</h3>
+
+      <div class="formula">
+        \[
+          S_{xy}=
+          \frac{1}{n-1}
+          \sum_{i=1}^{n}
+          (x_i-\bar{x})(y_i-\bar{y})
+        \]
+      </div>
+
+      <p>
+        Uma forma operacional de calcular a covariância é:
+      </p>
+
+      <div class="formula">
+        \[
+          S_{xy}=
+          \frac{
+          \sum x_i y_i-
+          \frac{(\sum x_i)(\sum y_i)}{n}
+          }{n-1}
+        \]
+      </div>
+
+      <h3>Interpretação</h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Resultado</th>
+              <th>Interpretação</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Sxy &gt; 0</td>
+              <td>Associação linear positiva.</td>
+            </tr>
+
+            <tr>
+              <td>Sxy &lt; 0</td>
+              <td>Associação linear negativa.</td>
+            </tr>
+
+            <tr>
+              <td>Sxy ≈ 0</td>
+              <td>Ausência de tendência linear conjunta.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="warning">
+        <p>
+          <strong>Limitação:</strong> a magnitude da covariância
+          depende das unidades de medida das variáveis. Por isso,
+          não é adequada para comparar diretamente a intensidade
+          de associações em conjuntos com escalas diferentes.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- 03 PEARSON -->
+
+    <section id="pearson">
+
+      <div class="section-heading">
+        <small>03 · Correlação linear</small>
+        <h2>Coeficiente de correlação de Pearson</h2>
+      </div>
+
+      <p>
+        O coeficiente de correlação de Pearson mede a intensidade
+        e a direção da associação linear entre duas variáveis.
+      </p>
+
+      <p>
+        Diferentemente da covariância, a correlação é uma medida
+        padronizada e não possui unidade de medida.
+      </p>
+
+      <h3>Fórmula</h3>
+
+      <div class="formula">
+        \[
+          r_{xy}=\frac{S_{xy}}{S_xS_y}
+        \]
+      </div>
+
+      <p>Em que:</p>
+
+      <ul>
+        <li>Sxy: covariância amostral.</li>
+        <li>Sx: desvio padrão amostral de X.</li>
+        <li>Sy: desvio padrão amostral de Y.</li>
+      </ul>
+
+      <p>O coeficiente também pode ser calculado diretamente:</p>
+
+      <div class="formula">
+        \[
+          r_{xy}=
+          \frac{
+          \sum (x_i-\bar{x})(y_i-\bar{y})
+          }{
+          \sqrt{
+          \sum(x_i-\bar{x})^2
+          \sum(y_i-\bar{y})^2
+          }}
+        \]
+      </div>
+
+      <h3>Intervalo de variação</h3>
+
+      <div class="formula">
+        \[
+          -1\leq r\leq+1
+        \]
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Coeficiente</th>
+              <th>Interpretação</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>r = +1</td>
+              <td>Correlação linear positiva perfeita.</td>
+            </tr>
+
+            <tr>
+              <td>r próximo de +1</td>
+              <td>Forte associação linear positiva.</td>
+            </tr>
+
+            <tr>
+              <td>r próximo de 0</td>
+              <td>Fraca associação linear.</td>
+            </tr>
+
+            <tr>
+              <td>r próximo de −1</td>
+              <td>Forte associação linear negativa.</td>
+            </tr>
+
+            <tr>
+              <td>r = −1</td>
+              <td>Correlação linear negativa perfeita.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="warning">
+        <p>
+          <strong>Correlação não implica causalidade.</strong>
+          Duas variáveis podem apresentar associação estatística
+          sem que uma seja responsável pela alteração da outra.
+          Também pode existir uma terceira variável influenciando ambas.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- 04 REGRESSAO SIMPLES -->
+
+    <section id="regressao-simples">
+
+      <div class="section-heading">
+        <small>04 · Modelagem estatística</small>
+        <h2>Regressão Linear Simples (RLS)</h2>
+      </div>
+
+      <p>
+        A regressão linear simples é utilizada para modelar a relação
+        entre uma variável dependente Y e uma variável explicativa X.
+      </p>
+
+      <p>
+        O objetivo é encontrar uma equação linear que represente
+        a tendência dos dados e permita estimar valores esperados
+        de Y a partir de X.
+      </p>
+
+      <h3>Modelo teórico</h3>
+
+      <div class="formula">
+        \[
+          Y_i=\beta_0+\beta_1X_i+\varepsilon_i
+        \]
+      </div>
+
+      <ul>
+        <li>Yᵢ: variável dependente.</li>
+        <li>Xᵢ: variável independente ou preditora.</li>
+        <li>β₀: intercepto da reta.</li>
+        <li>β₁: coeficiente angular.</li>
+        <li>εᵢ: erro aleatório.</li>
+      </ul>
+
+      <h3>Equação estimada</h3>
+
+      <div class="formula">
+        \[
+          \hat{Y}=\hat{\beta}_0+\hat{\beta}_1X
+        \]
+      </div>
+
+      <div class="grid-2">
+
+        <div class="concept-card">
+          <h3>Intercepto (β̂₀)</h3>
+          <p>
+            Representa o valor estimado de Y quando X é igual a zero,
+            desde que essa interpretação faça sentido no contexto.
+          </p>
+        </div>
+
+        <div class="concept-card">
+          <h3>Inclinação (β̂₁)</h3>
+          <p>
+            Representa a variação esperada de Y para cada aumento
+            de uma unidade em X.
+          </p>
+        </div>
+
+      </div>
+
+      <h3>Pressupostos do modelo</h3>
+
+      <ul>
+        <li>Linearidade na relação entre X e o valor esperado de Y.</li>
+        <li>Independência dos erros.</li>
+        <li>Variância constante dos erros (homocedasticidade).</li>
+        <li>Esperança dos erros igual a zero.</li>
+        <li>Normalidade dos erros para os procedimentos clássicos
+          de inferência em pequenas amostras.</li>
+      </ul>
+
+    </section>
+
+    <!-- 05 MQO -->
+
+    <section id="mqos">
+
+      <div class="section-heading">
+        <small>05 · Estimação dos coeficientes</small>
+        <h2>Método dos Mínimos Quadrados Ordinários (MQO)</h2>
+      </div>
+
+      <p>
+        O Método dos Mínimos Quadrados Ordinários é utilizado para
+        determinar os coeficientes da reta de regressão.
+      </p>
+
+      <p>
+        O método procura minimizar a soma dos quadrados das diferenças
+        entre os valores observados e os valores estimados pelo modelo.
+      </p>
+
+      <h3>Função objetivo</h3>
+
+      <div class="formula">
+        \[
+          S(\beta_0,\beta_1)=
+          \sum_{i=1}^{n}
+          [y_i-(\beta_0+\beta_1x_i)]^2
+        \]
+      </div>
+
+      <h3>Coeficiente angular</h3>
+
+      <div class="formula">
+        \[
+          \hat{\beta}_1=
+          \frac{S_{xy}}{S_{xx}}
+        \]
+      </div>
+
+      <h3>Intercepto</h3>
+
+      <div class="formula">
+        \[
+          \hat{\beta}_0=
+          \bar{y}-\hat{\beta}_1\bar{x}
+        \]
+      </div>
+
+      <h3>Resíduos</h3>
+
+      <div class="formula">
+        \[
+          e_i=y_i-\hat{y}_i
+        \]
+      </div>
+
+      <p>
+        O resíduo representa a diferença entre o valor observado
+        e o valor estimado pelo modelo.
+      </p>
+
+      <div class="note">
+        <p>
+          <strong>Propriedade importante:</strong> em uma regressão
+          linear simples com intercepto, a reta ajustada passa
+          pelo ponto formado pelas médias amostrais (x̄, ȳ).
+          Além disso, a soma dos resíduos é igual a zero.
+        </p>
+      </div>
+
+      <h3>Coeficiente de determinação (R²)</h3>
+
+      <p>
+        O R² mede a proporção da variabilidade observada em Y
+        que é explicada pelo modelo de regressão.
+      </p>
+
+      <div class="formula">
+        \[
+          R^2=\frac{SQReg}{SQTotal}
+        \]
+      </div>
+
+      <p>Na regressão linear simples com intercepto:</p>
+
+      <div class="formula">
+        \[
+          R^2=r^2
+        \]
+      </div>
+
+      <div class="warning">
+        <p>
+          Um R² elevado não garante que o modelo seja adequado
+          para previsão ou que exista uma relação causal.
+          É necessário avaliar também os resíduos e os pressupostos.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- 06 REGRESSAO MULTIPLA -->
+
+    <section id="regressao-multipla">
+
+      <div class="section-heading">
+        <small>06 · Modelos com vários preditores</small>
+        <h2>Regressão Linear Múltipla (RLM)</h2>
+      </div>
+
+      <p>
+        A regressão linear múltipla amplia o modelo simples,
+        permitindo utilizar duas ou mais variáveis explicativas
+        para analisar simultaneamente uma variável dependente.
+      </p>
+
+      <p>
+        Em aplicações de engenharia, por exemplo, a resistência
+        do concreto pode depender simultaneamente do fator
+        água/cimento e do consumo de cimento.
+      </p>
+
+      <h3>Modelo com dois preditores</h3>
+
+      <div class="formula">
+        \[
+          Y_i=\beta_0+\beta_1X_{i1}+
+          \beta_2X_{i2}+\varepsilon_i
+        \]
+      </div>
+
+      <p>
+        A equação estimada é:
+      </p>
+
+      <div class="formula">
+        \[
+          \hat{Y}=
+          \hat{\beta}_0+
+          \hat{\beta}_1X_1+
+          \hat{\beta}_2X_2
+        \]
+      </div>
+
+      <h3>Interpretação dos coeficientes parciais</h3>
+
+      <div class="concept-card">
+        <h3>β̂₁</h3>
+        <p>
+          Representa a variação esperada em Y para cada aumento
+          de uma unidade em X₁, mantendo X₂ constante.
+        </p>
+      </div>
+
+      <div class="concept-card">
+        <h3>β̂₂</h3>
+        <p>
+          Representa a variação esperada em Y para cada aumento
+          de uma unidade em X₂, mantendo X₁ constante.
+        </p>
+      </div>
+
+      <h3>Representação matricial</h3>
+
+      <p>
+        A regressão múltipla também pode ser representada por meio
+        de matrizes, facilitando a resolução de modelos com vários
+        preditores.
+      </p>
+
+      <div class="formula">
+        \[
+          \mathbf{y}=\mathbf{X}\boldsymbol{\beta}
+          +\boldsymbol{\varepsilon}
+        \]
+      </div>
+
+      <p>
+        O estimador matricial dos mínimos quadrados é:
+      </p>
+
+      <div class="formula">
+        \[
+          \hat{\boldsymbol{\beta}}=
+          (X^TX)^{-1}X^Ty
+        \]
+      </div>
+
+      <p>
+        A matriz X contém uma coluna de uns, correspondente
+        ao intercepto, e as colunas das variáveis explicativas.
+      </p>
+
+      <div class="note">
+        <p>
+          <strong>Aplicação:</strong> a regressão múltipla permite
+          analisar o efeito parcial de cada variável explicativa,
+          considerando simultaneamente as demais variáveis
+          incluídas no modelo.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- 07 COLINEARIDADE -->
+
+    <section id="colinearidade">
+
+      <div class="section-heading">
+        <small>07 · Diagnóstico dos preditores</small>
+        <h2>Colinearidade e matriz de correlação</h2>
+      </div>
+
+      <p>
+        A colinearidade ocorre quando duas ou mais variáveis
+        explicativas apresentam associação linear entre si.
+      </p>
+
+      <p>
+        Quando dois preditores apresentam correlação elevada,
+        pode ser difícil separar estatisticamente a contribuição
+        individual de cada um para explicar a variável dependente.
+      </p>
+
+      <h3>Consequências da colinearidade</h3>
+
+      <ul>
+        <li>Aumento dos erros padrão dos coeficientes.</li>
+        <li>Maior instabilidade das estimativas.</li>
+        <li>Mudanças na magnitude dos coeficientes.</li>
+        <li>Possíveis alterações no sinal dos coeficientes.</li>
+        <li>Dificuldade de interpretar os efeitos individuais.</li>
+      </ul>
+
+      <h3>Matriz de correlação</h3>
+
+      <p>
+        Em um modelo com Y, X₁ e X₂, podemos construir:
+      </p>
+
+      <div class="formula">
+        \[
+          R=
+          \begin{bmatrix}
+          1&r_{yx_1}&r_{yx_2}\\
+          r_{yx_1}&1&r_{x_1x_2}\\
+          r_{yx_2}&r_{x_1x_2}&1
+          \end{bmatrix}
+        \]
+      </div>
+
+      <p>
+        O elemento rₓ₁ₓ₂ representa a correlação entre os dois
+        preditores e auxilia na identificação de redundância
+        de informações.
+      </p>
+
+      <div class="warning">
+        <p>
+          <strong>Referência prática:</strong> valores de
+          |rₓ₁ₓ₂| superiores a 0,70 podem indicar uma associação
+          elevada entre os preditores e merecem investigação.
+          Esse limite é apenas orientativo, não uma regra universal.
+        </p>
+      </div>
+
+      <h3>Coeficiente de determinação ajustado</h3>
+
+      <p>
+        O R² ajustado considera o número de variáveis explicativas
+        e o tamanho da amostra.
+      </p>
+
+      <div class="formula">
+        \[
+          R^2_{aj}=
+          1-
+          \frac{SQRes/(n-k-1)}
+          {SQTotal/(n-1)}
+        \]
+      </div>
+
+      <p>
+        Em que k representa o número de variáveis explicativas.
+      </p>
+
+      <div class="note">
+        <p>
+          Ao contrário do R² convencional, o R² ajustado pode diminuir
+          quando são adicionadas variáveis que não melhoram
+          suficientemente a qualidade do modelo.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- 08 ANOVA -->
+
+    <section id="anova">
+
+      <div class="section-heading">
+        <small>08 · Análise de variância</small>
+        <h2>ANOVA aplicada à regressão</h2>
+      </div>
+
+      <p>
+        ANOVA é a sigla de Analysis of Variance, ou Análise
+        de Variância. No contexto da regressão, ela permite
+        decompor a variabilidade total da variável dependente
+        em uma parcela explicada pelo modelo e outra não explicada.
+      </p>
+
+      <h3>Decomposição da variabilidade</h3>
+
+      <div class="formula">
+        \[
+          SQTotal=SQReg+SQRes
+        \]
+      </div>
+
+      <div class="grid-2">
+
+        <div class="concept-card">
+          <h3>SQTotal</h3>
+          <p>
+            Soma dos Quadrados Total: representa a variabilidade
+            dos valores observados em torno da média.
+          </p>
+        </div>
+
+        <div class="concept-card">
+          <h3>SQReg</h3>
+          <p>
+            Soma dos Quadrados da Regressão: representa
+            a variabilidade explicada pelo modelo.
+          </p>
+        </div>
+
+        <div class="concept-card">
+          <h3>SQRes</h3>
+          <p>
+            Soma dos Quadrados dos Resíduos: representa
+            a variabilidade não explicada pelo modelo.
+          </p>
+        </div>
+
+        <div class="concept-card">
+          <h3>QMRes</h3>
+          <p>
+            Quadrado Médio dos Resíduos: estimativa da variância
+            dos erros do modelo.
+          </p>
+        </div>
+
+      </div>
+
+      <h3>Fórmulas das somas de quadrados</h3>
+
+      <div class="formula">
+        \[
+          SQTotal=\sum_{i=1}^{n}(y_i-\bar{y})^2
+        \]
+        \[
+          SQReg=\sum_{i=1}^{n}(\hat{y}_i-\bar{y})^2
+        \]
+        \[
+          SQRes=\sum_{i=1}^{n}(y_i-\hat{y}_i)^2
+        \]
+      </div>
+
+      <h3>Quadrados médios</h3>
+
+      <div class="formula">
+        \[
+          QMReg=\frac{SQReg}{k}
+        \]
+        \[
+          QMRes=\frac{SQRes}{n-k-1}
+        \]
+      </div>
+
+      <h3>Estatística F</h3>
+
+      <div class="formula">
+        \[
+          F_0=\frac{QMReg}{QMRes}
+        \]
+      </div>
+
+      <p>
+        A estatística F compara a variabilidade explicada pelo modelo
+        com a variabilidade residual.
+      </p>
+
+      <h3>Tabela ANOVA da regressão múltipla com dois preditores</h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fonte</th>
+              <th>Graus de liberdade</th>
+              <th>Soma de quadrados</th>
+              <th>Quadrado médio</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Regressão</td>
+              <td>2</td>
+              <td>SQReg</td>
+              <td>SQReg / 2</td>
+            </tr>
+
+            <tr>
+              <td>Resíduos</td>
+              <td>n − 3</td>
+              <td>SQRes</td>
+              <td>SQRes / (n − 3)</td>
+            </tr>
+
+            <tr>
+              <td>Total</td>
+              <td>n − 1</td>
+              <td>SQTotal</td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Teste F de significância global</h3>
+
+      <p>
+        O teste F avalia se o conjunto das variáveis explicativas
+        contribui significativamente para explicar a variável
+        dependente.
+      </p>
+
+      <div class="formula">
+        \[
+          H_0:\beta_1=\beta_2=0
+        \]
+        \[
+          H_1:\text{pelo menos um }\beta_j\neq0
+        \]
+      </div>
+
+      <h3>Regra de decisão</h3>
+
+      <div class="formula">
+        \[
+          \text{Se }F_0>F_{\alpha;k,n-k-1},
+          \quad\text{rejeitar }H_0
+        \]
+      </div>
+
+      <p>
+        Também podemos utilizar o valor-P:
+      </p>
+
+      <div class="formula">
+        \[
+          \text{Se valor-P}\leq\alpha,
+          \quad\text{rejeitar }H_0
+        \]
+      </div>
+
+      <div class="note">
+        <p>
+          <strong>Interpretação:</strong> quando rejeitamos H₀,
+          concluímos que existe evidência de que pelo menos
+          um dos preditores possui contribuição linear
+          estatisticamente significativa no modelo.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- 09 DIAGNOSTICO -->
+
+    <section id="diagnostico">
+
+      <div class="section-heading">
+        <small>09 · Avaliação do modelo</small>
+        <h2>Diagnóstico dos resíduos</h2>
+      </div>
+
+      <p>
+        Após ajustar um modelo de regressão, é necessário avaliar
+        se as condições utilizadas na modelagem são razoáveis.
+      </p>
+
+      <p>
+        Os resíduos são fundamentais para identificar possíveis
+        problemas de especificação, variância não constante
+        e desvios de normalidade.
+      </p>
+
+      <h3>Gráfico de resíduos versus valores ajustados</h3>
+
+      <p>
+        O gráfico deve apresentar uma dispersão aproximadamente
+        aleatória ao redor de zero, sem padrões sistemáticos.
+      </p>
+
+      <div class="grid-2">
+
+        <div class="concept-card">
+          <h3>Dispersão aleatória</h3>
+          <p>
+            Indica um comportamento compatível com variância
+            aproximadamente constante e ausência de padrões
+            evidentes.
+          </p>
+        </div>
+
+        <div class="concept-card">
+          <h3>Formato de funil</h3>
+          <p>
+            Pode indicar heterocedasticidade, ou seja,
+            variância não constante dos erros.
+          </p>
+        </div>
+
+        <div class="concept-card">
+          <h3>Formato de parábola</h3>
+          <p>
+            Pode indicar uma relação não linear não capturada
+            pelo modelo.
+          </p>
+        </div>
+
+        <div class="concept-card">
+          <h3>Valores discrepantes</h3>
+          <p>
+            Podem indicar observações influentes ou situações
+            que precisam de investigação.
+          </p>
+        </div>
+
+      </div>
+
+      <h3>Gráfico Q-Q Normal</h3>
+
+      <p>
+        O gráfico Q-Q Normal compara os quantis dos resíduos
+        com os quantis teóricos de uma distribuição Normal.
+      </p>
+
+      <p>
+        Quando os pontos acompanham aproximadamente a reta diagonal,
+        há evidência visual compatível com a normalidade dos resíduos.
+      </p>
+
+      <div class="warning">
+        <p>
+          A avaliação dos resíduos não deve ser substituída
+          pela análise isolada do R². Um modelo pode apresentar
+          elevado poder explicativo e ainda violar pressupostos
+          importantes.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- EXEMPLOS -->
+
+    <section id="exemplos">
+
+      <div class="section-heading">
+        <small>Aplicação prática</small>
+        <h2>Exemplos resolvidos</h2>
+      </div>
+
+      <!-- EXEMPLO 1 -->
+
+      <div class="example">
+
+        <div class="example-title">
+          Exemplo 1 · Covariância amostral
+        </div>
+
+        <p>
+          Considere os dados referentes ao tempo de estudo (X),
+          em horas, e à nota obtida (Y):
+        </p>
+
+        <div class="formula">
+          \[
+            (1,3),(2,5),(3,6),(4,8),(5,8)
+          \]
+        </div>
+
+        <p>
+          Calcule a covariância amostral.
+        </p>
+
+        <p><strong>1. Calcular as médias:</strong></p>
+
+        <div class="formula">
+          \[
+            \bar{x}=\frac{1+2+3+4+5}{5}=3
+          \]
+          \[
+            \bar{y}=\frac{3+5+6+8+8}{5}=6
+          \]
+        </div>
+
+        <p><strong>2. Calcular o somatório dos produtos:</strong></p>
+
+        <div class="formula">
+          \[
+            \sum x_iy_i=3+10+18+32+40=103
+          \]
+        </div>
+
+        <p><strong>3. Aplicar a fórmula operacional:</strong></p>
+
+        <div class="formula">
+          \[
+            S_{xy}=
+            \frac{103-\frac{15(30)}{5}}{5-1}
+          \]
+          \[
+            S_{xy}=\frac{103-90}{4}
+            =3{,}25
+          \]
+        </div>
+
+        <p><strong>Conclusão:</strong></p>
+
+        <p>
+          A covariância é positiva, indicando que maiores tempos
+          de estudo tendem a acompanhar notas maiores.
+        </p>
+
+      </div>
+
+      <!-- EXEMPLO 2 -->
+
+      <div class="example">
+
+        <div class="example-title">
+          Exemplo 2 · Correlação de Pearson
+        </div>
+
+        <p>
+          Utilizando os mesmos dados do exemplo anterior,
+          determine o coeficiente de correlação de Pearson.
+        </p>
+
+        <p><strong>1. Calcular as somas quadráticas:</strong></p>
+
+        <div class="formula">
+          \[
+            S_{xx}=\sum x_i^2-\frac{(\sum x_i)^2}{n}
+          \]
+          \[
+            S_{xx}=55-\frac{225}{5}=10
+          \]
+          \[
+            S_{yy}=198-\frac{900}{5}=18
+          \]
+        </div>
+
+        <p><strong>2. Utilizar a covariância auxiliar:</strong></p>
+
+        <div class="formula">
+          \[
+            r=\frac{13}{\sqrt{10\cdot18}}
+          \]
+          \[
+            r=\frac{13}{\sqrt{180}}
+            \approx0{,}969
+          \]
+        </div>
+
+        <p><strong>Conclusão:</strong></p>
+
+        <p>
+          Existe uma associação linear positiva extremamente forte
+          entre o tempo de estudo e a nota obtida neste conjunto
+          de dados.
+        </p>
+
+      </div>
+
+      <!-- EXEMPLO 3 -->
+
+      <div class="example">
+
+        <div class="example-title">
+          Exemplo 3 · Regressão linear simples
+        </div>
+
+        <p>
+          Utilizando os resultados dos exemplos anteriores,
+          determine a equação de regressão e interprete o R².
+        </p>
+
+        <p><strong>Dados conhecidos:</strong></p>
+
+        <ul>
+          <li>Sxy = 13</li>
+          <li>Sxx = 10</li>
+          <li>x̄ = 3</li>
+          <li>ȳ = 6</li>
+          <li>r ≈ 0,969</li>
+        </ul>
+
+        <p><strong>1. Calcular a inclinação:</strong></p>
+
+        <div class="formula">
+          \[
+            \hat{\beta}_1=\frac{13}{10}=1{,}30
+          \]
+        </div>
+
+        <p><strong>2. Calcular o intercepto:</strong></p>
+
+        <div class="formula">
+          \[
+            \hat{\beta}_0=6-(1{,}30)(3)
+          \]
+          \[
+            \hat{\beta}_0=2{,}10
+          \]
+        </div>
+
+        <p><strong>3. Equação estimada:</strong></p>
+
+        <div class="formula">
+          \[
+            \hat{Y}=2{,}10+1{,}30X
+          \]
+        </div>
+
+        <p><strong>4. Coeficiente de determinação:</strong></p>
+
+        <div class="formula">
+          \[
+            R^2=(0{,}969)^2\approx0{,}939
+          \]
+        </div>
+
+        <p><strong>Conclusão:</strong></p>
+
+        <p>
+          Aproximadamente 93,9% da variabilidade das notas
+          é explicada linearmente pelo tempo de estudo neste
+          conjunto de dados.
+        </p>
+
+        <p>
+          A inclinação indica que cada hora adicional de estudo
+          está associada a um aumento estimado de 1,30 ponto
+          na nota.
+        </p>
+
+      </div>
+
+      <!-- EXEMPLO 4 -->
+
+      <div class="example">
+
+        <div class="example-title">
+          Exemplo 4 · Regressão linear múltipla
+        </div>
+
+        <p>
+          Considere um conjunto de seis observações de um processo
+          industrial, no qual Y representa uma resposta de produção
+          e X₁ e X₂ representam duas variáveis explicativas.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Observação</th>
+                <th>X₁</th>
+                <th>X₂</th>
+                <th>Y</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr><td>1</td><td>1</td><td>1</td><td>5</td></tr>
+              <tr><td>2</td><td>1</td><td>2</td><td>4</td></tr>
+              <tr><td>3</td><td>2</td><td>2</td><td>7</td></tr>
+              <tr><td>4</td><td>3</td><td>1</td><td>8</td></tr>
+              <tr><td>5</td><td>4</td><td>3</td><td>11</td></tr>
+              <tr><td>6</td><td>4</td><td>4</td><td>14</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          O objetivo é determinar a equação de regressão múltipla.
+        </p>
+
+        <p><strong>1. Modelo:</strong></p>
+
+        <div class="formula">
+          \[
+            \hat{Y}=\hat{\beta}_0+
+            \hat{\beta}_1X_1+
+            \hat{\beta}_2X_2
+          \]
+        </div>
+
+        <p><strong>2. Sistema de equações normais:</strong></p>
+
+        <div class="formula">
+          \[
+            6\hat{\beta}_0+
+            15\hat{\beta}_1+
+            13\hat{\beta}_2=49
+          \]
+          \[
+            15\hat{\beta}_0+
+            47\hat{\beta}_1+
+            38\hat{\beta}_2=147
+          \]
+          \[
+            13\hat{\beta}_0+
+            38\hat{\beta}_1+
+            35\hat{\beta}_2=124
+          \]
+        </div>
+
+        <p><strong>3. Resolução do sistema:</strong></p>
+
+        <p>
+          Resolvendo o sistema de equações, obtemos:
+        </p>
+
+        <div class="formula">
+          \[
+            \hat{\beta}_0=1
+          \]
+          \[
+            \hat{\beta}_1=2
+          \]
+          \[
+            \hat{\beta}_2=1
+          \]
+        </div>
+
+        <p><strong>4. Equação ajustada:</strong></p>
+
+        <div class="formula">
+          \[
+            \boxed{\hat{Y}=1+2X_1+X_2}
+          \]
+        </div>
+
+        <p><strong>5. Interpretação:</strong></p>
+
+        <ul>
+          <li>
+            O intercepto é igual a 1.
+          </li>
+          <li>
+            Mantendo X₂ constante, cada unidade adicional de X₁
+            aumenta o valor estimado de Y em 2 unidades.
+          </li>
+          <li>
+            Mantendo X₁ constante, cada unidade adicional de X₂
+            aumenta o valor estimado de Y em 1 unidade.
+          </li>
+        </ul>
+
+      </div>
+
+      <!-- EXEMPLO 5 -->
+
+      <div class="example">
+
+        <div class="example-title">
+          Exemplo 5 · ANOVA e teste F
+        </div>
+
+        <p>
+          Utilizando o modelo múltiplo do exemplo anterior,
+          considere os seguintes resultados:
+        </p>
+
+        <ul>
+          <li>SQTotal = 70,83</li>
+          <li>SQRes = 4,00</li>
+          <li>n = 6</li>
+          <li>k = 2</li>
+          <li>α = 0,05</li>
+        </ul>
+
+        <p><strong>1. Calcular a soma de quadrados da regressão:</strong></p>
+
+        <div class="formula">
+          \[
+            SQReg=SQTotal-SQRes
+          \]
+          \[
+            SQReg=70{,}83-4=66{,}83
+          \]
+        </div>
+
+        <p><strong>2. Calcular os quadrados médios:</strong></p>
+
+        <div class="formula">
+          \[
+            QMReg=\frac{66{,}83}{2}=33{,}415
+          \]
+          \[
+            QMRes=\frac{4}{6-3}=1{,}333
+          \]
+        </div>
+
+        <p><strong>3. Calcular a estatística F:</strong></p>
+
+        <div class="formula">
+          \[
+            F_0=\frac{33{,}415}{1{,}333}
+          \]
+          \[
+            F_0\approx25{,}07
+          \]
+        </div>
+
+        <p><strong>4. Tabela ANOVA:</strong></p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Fonte</th>
+                <th>GL</th>
+                <th>SQ</th>
+                <th>QM</th>
+                <th>F</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>Regressão</td>
+                <td>2</td>
+                <td>66,83</td>
+                <td>33,415</td>
+                <td>25,07</td>
+              </tr>
+
+              <tr>
+                <td>Resíduos</td>
+                <td>3</td>
+                <td>4,00</td>
+                <td>1,333</td>
+                <td>—</td>
+              </tr>
+
+              <tr>
+                <td>Total</td>
+                <td>5</td>
+                <td>70,83</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><strong>5. Decisão:</strong></p>
+
+        <p>
+          O valor crítico é aproximadamente 9,55, para dois
+          graus de liberdade no numerador e três no denominador.
+        </p>
+
+        <div class="formula">
+          \[
+            25{,}07>9{,}55
+          \]
+        </div>
+
+        <p>
+          O valor-P é aproximadamente 0,014, inferior a 0,05.
+        </p>
+
+        <p><strong>6. Conclusão:</strong></p>
+
+        <p>
+          Rejeitamos H₀. Existe evidência estatística de que
+          o conjunto dos preditores contribui significativamente
+          para explicar a variável Y.
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- GUIA COMPUTACIONAL -->
+
+    <section id="computacional">
+
+      <div class="section-heading">
+        <small>Aplicação computacional</small>
+        <h2>Guia prático: Planilhas e Python</h2>
+      </div>
+
+      <p>
+        A análise estatística pode ser realizada por meio de
+        ferramentas computacionais, que facilitam os cálculos,
+        a visualização dos dados e a interpretação dos resultados.
+      </p>
+
+      <h3>1. Google Planilhas e Excel</h3>
+
+      <p>
+        Considere uma planilha organizada da seguinte maneira:
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Coluna A</th>
+              <th>Coluna B</th>
+              <th>Coluna C</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>X₁</td>
+              <td>X₂</td>
+              <td>Y</td>
+            </tr>
+
+            <tr>
+              <td>Dados</td>
+              <td>Dados</td>
+              <td>Dados</td>
+            </tr>
+
+            <tr>
+              <td>A2:A49</td>
+              <td>B2:B49</td>
+              <td>C2:C49</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Funções estatísticas</h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Operação</th>
+              <th>Fórmula</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Covariância amostral</td>
+              <td><code>=COVARIANCE.S(A2:A49;C2:C49)</code></td>
+            </tr>
+
+            <tr>
+              <td>Correlação de Pearson</td>
+              <td><code>=CORREL(A2:A49;C2:C49)</code></td>
+            </tr>
+
+            <tr>
+              <td>Inclinação da reta</td>
+              <td><code>=SLOPE(C2:C49;A2:A49)</code></td>
+            </tr>
+
+            <tr>
+              <td>Intercepto</td>
+              <td><code>=INTERCEPT(C2:C49;A2:A49)</code></td>
+            </tr>
+
+            <tr>
+              <td>Coeficiente R²</td>
+              <td><code>=RSQ(C2:C49;A2:A49)</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <p>
+          <strong>Observação:</strong> os nomes das funções podem
+          variar conforme o idioma e a configuração regional
+          do software. No Excel e Google Planilhas em português,
+          algumas funções possuem nomes traduzidos. As fórmulas
+          acima apresentam a nomenclatura em inglês.
+        </p>
+      </div>
+
+      <h3>Regressão múltipla com PROJ.LIN / LINEST</h3>
+
+      <p>
+        Para estimar os coeficientes de uma regressão múltipla
+        utilizando dois preditores, podemos utilizar:
+      </p>
+
+      <pre><code>=LINEST(C2:C49;A2:B49;TRUE;TRUE)</code></pre>
+
+      <p>
+        A função retorna informações sobre os coeficientes,
+        erros padrão, R², estatística F, graus de liberdade
+        e somas de quadrados.
+      </p>
+
+      <div class="warning">
+        <p>
+          Na saída da função LINEST com múltiplos preditores,
+          os coeficientes das variáveis explicativas são
+          apresentados em ordem inversa, seguidos pelo intercepto.
+        </p>
+      </div>
+
+      <h3>2. Análise utilizando Python (Google Colab)</h3>
+
+      <p>
+        O Google Colab permite executar códigos Python diretamente
+        no navegador, sem a necessidade de instalar um ambiente
+        de programação no computador.
+      </p>
+
+      <h3>Passo 1 — Importação das bibliotecas</h3>
+
+      <pre><code>import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+import statsmodels.formula.api as smf
+import matplotlib.pyplot as plt
+import seaborn as sns</code></pre>
+
+      <h3>Passo 2 — Importação dos dados</h3>
+
+      <pre><code># Carregar a base de dados CSV
+df = pd.read_csv("Base_01.csv")
+
+# Visualizar as primeiras linhas
+print(df.head())
+
+# Verificar informações da base
+print(df.info())
+
+# Estatísticas descritivas
+print(df.describe())</code></pre>
+
+      <h3>Passo 3 — Diagramas de dispersão</h3>
+
+      <pre><code># Relação entre X1 e Y
+sns.scatterplot(data=df, x="X1", y="Y")
+plt.title("Dispersão: X1 e Y")
+plt.show()
+
+# Relação entre X2 e Y
+sns.scatterplot(data=df, x="X2", y="Y")
+plt.title("Dispersão: X2 e Y")
+plt.show()
+
+# Relação entre os preditores
+sns.scatterplot(data=df, x="X1", y="X2")
+plt.title("Dispersão: X1 e X2")
+plt.show()</code></pre>
+
+      <h3>Passo 4 — Covariância e correlação</h3>
+
+      <pre><code># Matriz de covariância
+print("Matriz de Covariância:")
+print(df[["X1", "X2", "Y"]].cov())
+
+# Matriz de correlação
+print("Matriz de Correlação:")
+print(df[["X1", "X2", "Y"]].corr())</code></pre>
+
+      <h3>Passo 5 — Regressões lineares simples</h3>
+
+      <pre><code># Regressão de Y em função de X1
+modelo_simples_1 = smf.ols(
+    "Y ~ X1", data=df
+).fit()
+
+print(modelo_simples_1.summary())
+
+# Regressão de Y em função de X2
+modelo_simples_2 = smf.ols(
+    "Y ~ X2", data=df
+).fit()
+
+print(modelo_simples_2.summary())</code></pre>
+
+      <h3>Passo 6 — Regressão múltipla</h3>
+
+      <pre><code># Modelo com dois preditores
+modelo = smf.ols(
+    "Y ~ X1 + X2", data=df
+).fit()
+
+# Resumo completo do modelo
+print(modelo.summary())</code></pre>
+
+      <h3>Passo 7 — Tabela ANOVA</h3>
+
+      <pre><code># ANOVA da regressão
+tabela_anova = sm.stats.anova_lm(
+    modelo, typ=1
+)
+
+print("Tabela ANOVA:")
+print(tabela_anova)</code></pre>
+
+      <h3>Passo 8 — Diagnóstico dos resíduos</h3>
+
+      <pre><code># Valores ajustados e resíduos
+ajustados = modelo.fittedvalues
+residuos = modelo.resid
+
+# Resíduos versus valores ajustados
+plt.scatter(ajustados, residuos)
+plt.axhline(y=0, linestyle="--")
+plt.xlabel("Valores ajustados")
+plt.ylabel("Resíduos")
+plt.title("Diagnóstico dos resíduos")
+plt.show()
+
+# Gráfico Q-Q Normal
+sm.qqplot(residuos, line="45")
+plt.title("Gráfico Q-Q dos resíduos")
+plt.show()</code></pre>
+
+      <h3>Interpretação dos resultados computacionais</h3>
+
+      <div class="card">
+
+        <ul>
+          <li>
+            <strong>coef:</strong> apresenta os coeficientes estimados
+            da regressão.
+          </li>
+
+          <li>
+            <strong>std err:</strong> apresenta os erros padrão
+            das estimativas.
+          </li>
+
+          <li>
+            <strong>R-squared:</strong> apresenta o coeficiente
+            de determinação.
+          </li>
+
+          <li>
+            <strong>Adj. R-squared:</strong> apresenta o R² ajustado.
+          </li>
+
+          <li>
+            <strong>F-statistic:</strong> apresenta a estatística
+            F do modelo.
+          </li>
+
+          <li>
+            <strong>Prob (F-statistic):</strong> apresenta o valor-P
+            do teste F global.
+          </li>
+
+          <li>
+            <strong>resid:</strong> representa os resíduos
+            do modelo.
+          </li>
+        </ul>
+
+      </div>
+
+      <h3>Roteiro operacional do trabalho prático</h3>
+
+      <div class="card">
+
+        <ol class="steps">
+          <li>
+            <strong>Importação:</strong> carregar o arquivo
+            Base_XX.csv no software escolhido.
+          </li>
+
+          <li>
+            <strong>Exploração:</strong> gerar os gráficos
+            X₁ × Y, X₂ × Y e X₁ × X₂.
+          </li>
+
+          <li>
+            <strong>Correlações:</strong> calcular a matriz
+            de covariância e a matriz de correlação de Pearson.
+          </li>
+
+          <li>
+            <strong>Regressões simples:</strong> ajustar
+            os modelos Ŷ(X₁) e Ŷ(X₂).
+          </li>
+
+          <li>
+            <strong>Regressão múltipla:</strong> ajustar
+            o modelo Ŷ = β̂₀ + β̂₁X₁ + β̂₂X₂.
+          </li>
+
+          <li>
+            <strong>ANOVA:</strong> extrair SQReg, SQRes,
+            estatística F, valor-P e R² ajustado.
+          </li>
+
+          <li>
+            <strong>Diagnóstico:</strong> analisar os resíduos
+            e verificar os pressupostos do modelo.
+          </li>
+
+          <li>
+            <strong>Conclusão:</strong> interpretar os resultados
+            e apresentar as descobertas da análise.
+          </li>
+        </ol>
+
+      </div>
+
+    </section>
+
+    <!-- REVISAO -->
+
+    <section id="revisao">
+
+      <div class="section-heading">
+        <small>Encerramento</small>
+        <h2>Revisão da unidade</h2>
+      </div>
+
+      <div class="card">
+
+        <p>
+          Antes de finalizar este módulo, verifique se você consegue:
+        </p>
+
+        <ul class="checklist">
+          <li>Interpretar diagramas de dispersão.</li>
+          <li>Calcular a covariância amostral.</li>
+          <li>Calcular o coeficiente de Pearson.</li>
+          <li>Identificar correlações positivas e negativas.</li>
+          <li>Explicar por que correlação não implica causalidade.</li>
+          <li>Construir uma regressão linear simples.</li>
+          <li>Calcular os coeficientes pelo método MQO.</li>
+          <li>Interpretar o intercepto e a inclinação.</li>
+          <li>Calcular e interpretar o R².</li>
+          <li>Compreender a regressão linear múltipla.</li>
+          <li>Interpretar os coeficientes parciais.</li>
+          <li>Identificar problemas de colinearidade.</li>
+          <li>Compreender a decomposição da variância.</li>
+          <li>Construir uma tabela ANOVA.</li>
+          <li>Aplicar e interpretar o teste F.</li>
+          <li>Avaliar os resíduos de uma regressão.</li>
+          <li>Executar análises em Planilhas e Python.</li>
+        </ul>
+
+      </div>
+
+      <div class="next-module">
+
+        <div>
+          <div class="eyebrow">Conteúdo concluído</div>
+
+          <strong>
+            Módulo 06 — Correlação, Regressão e ANOVA
+          </strong>
+
+          <p>
+            Você chegou ao final dos módulos de conteúdo
+            desta sequência de Probabilidade e Estatística.
+          </p>
+        </div>
+
+        <a href="../index.html">
+          Voltar à página inicial →
+        </a>
+
+      </div>
+
+    </section>
+
+    <footer class="footer">
+      <p>Probabilidade e Estatística · Projeto acadêmico 2026.2</p>
+      <p>Universidade Federal do Ceará — Campus de Crateús</p>
+      <p>Material de apoio para estudo e revisão.</p>
+      <p><a href="../index.html">Voltar à página inicial</a></p>
+    </footer>
+
+  </main>
+</div>
+
+</body>
+</html>
