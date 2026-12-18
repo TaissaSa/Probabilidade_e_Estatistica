@@ -1,0 +1,1784 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Módulo 03 - Variáveis e Distribuições. Material de estudo de Probabilidade e Estatística.">
+  <title>Módulo 03 | Variáveis e Distribuições</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111c2e;
+      --surface-2: #17243a;
+      --border: #263750;
+      --primary: #78a9f5;
+      --primary-soft: rgba(120,169,245,.12);
+      --text: #e6edf7;
+      --muted: #9aaac0;
+      --green: #65d6a0;
+      --yellow: #f1c777;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.75;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: #a8caff;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(11,17,32,.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1250px;
+      margin: auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand {
+      font-weight: 800;
+      color: var(--text);
+      font-size: 15px;
+    }
+
+    .brand span {
+      color: var(--primary);
+    }
+
+    .back-link {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .layout {
+      max-width: 1250px;
+      margin: auto;
+      padding: 35px 24px 70px;
+      display: grid;
+      grid-template-columns: 245px minmax(0, 1fr);
+      gap: 38px;
+      align-items: start;
+    }
+
+    aside {
+      position: sticky;
+      top: 85px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 18px;
+    }
+
+    .menu-title {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .menu {
+      list-style: none;
+    }
+
+    .menu li {
+      margin: 5px 0;
+    }
+
+    .menu a {
+      display: block;
+      padding: 8px 10px;
+      color: var(--muted);
+      font-size: 12px;
+      border-radius: 8px;
+      line-height: 1.5;
+    }
+
+    .menu a:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    main {
+      min-width: 0;
+    }
+
+    .breadcrumb {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 22px;
+    }
+
+    .hero {
+      padding: 35px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 90% 10%, rgba(120,169,245,.16), transparent 35%),
+        var(--surface);
+      margin-bottom: 30px;
+    }
+
+    .eyebrow {
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(27px, 4vw, 39px);
+      line-height: 1.2;
+      letter-spacing: -1.2px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 680px;
+      font-size: 14px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 23px;
+    }
+
+    .tag {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(120,169,245,.2);
+      border-radius: 30px;
+      padding: 5px 12px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    section {
+      margin-bottom: 35px;
+      scroll-margin-top: 90px;
+    }
+
+    .section-heading {
+      margin-bottom: 17px;
+    }
+
+    .section-heading small {
+      display: block;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
+      font-size: 10px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    h2 {
+      font-size: 23px;
+      letter-spacing: -.5px;
+      line-height: 1.35;
+    }
+
+    h3 {
+      font-size: 16px;
+      margin: 22px 0 9px;
+      color: var(--text);
+    }
+
+    p {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 10px 0;
+    }
+
+    ul, ol {
+      color: var(--muted);
+      padding-left: 22px;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+
+    li {
+      margin: 5px 0;
+    }
+
+    strong {
+      color: var(--text);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 23px;
+      margin: 15px 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 15px;
+    }
+
+    .concept-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 19px;
+    }
+
+    .concept-card h3 {
+      margin-top: 0;
+      color: var(--primary);
+    }
+
+    .formula {
+      background: #0d1728;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      border-radius: 9px;
+      padding: 18px;
+      margin: 17px 0;
+      overflow-x: auto;
+      color: var(--text);
+    }
+
+    .formula-label {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+    }
+
+    .note {
+      background: var(--primary-soft);
+      border: 1px solid rgba(120,169,245,.22);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin: 17px 0;
+    }
+
+    .note p {
+      margin: 0;
+      color: var(--text);
+    }
+
+    .warning {
+      background: rgba(241,199,119,.08);
+      border: 1px solid rgba(241,199,119,.22);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin: 17px 0;
+    }
+
+    .warning p {
+      color: var(--text);
+      margin: 0;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 17px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 430px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 11px 13px;
+      text-align: left;
+    }
+
+    th {
+      color: var(--primary);
+      background: var(--surface-2);
+    }
+
+    td {
+      color: var(--muted);
+    }
+
+    .example {
+      border: 1px solid rgba(101,214,160,.25);
+      background: rgba(101,214,160,.045);
+      border-radius: var(--radius);
+      padding: 21px;
+      margin: 18px 0;
+    }
+
+    .example-title {
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .example p {
+      color: var(--text);
+    }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+    }
+
+    .checklist li::before {
+      content: "✓";
+      color: var(--green);
+      font-weight: 800;
+      margin-right: 10px;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 25px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .next-module {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin: 30px 0;
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    @media (max-width: 850px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      aside {
+        position: static;
+      }
+
+      .menu {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0,1fr));
+        gap: 3px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .topbar-inner {
+        padding: 12px 16px;
+      }
+
+      .layout {
+        padding: 22px 15px 45px;
+      }
+
+      .hero {
+        padding: 24px 20px;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      h2 {
+        font-size: 20px;
+      }
+
+      .menu {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">∑ <span>Probabilidade</span> e Estatística</a>
+    <a class="back-link" href="../index.html">← Página inicial</a>
+  </div>
+</header>
+
+<div class="layout">
+
+  <aside>
+    <div class="menu-title">Nesta unidade</div>
+    <ul class="menu">
+      <li><a href="#inicio">Visão geral</a></li>
+      <li><a href="#introducao">01. Variáveis aleatórias</a></li>
+      <li><a href="#discretas">02. Variáveis discretas</a></li>
+      <li><a href="#momentos">03. Esperança e variância</a></li>
+      <li><a href="#uniforme-discreta">04. Uniforme discreta</a></li>
+      <li><a href="#distribuicoes-discretas">05. Distribuições discretas</a></li>
+      <li><a href="#continuas">06. Variáveis contínuas</a></li>
+      <li><a href="#distribuicoes-continuas">07. Distribuições contínuas</a></li>
+      <li><a href="#normal">08. Distribuição normal</a></li>
+      <li><a href="#multivariadas">09. Variáveis multivariadas</a></li>
+      <li><a href="#revisao">Revisão da unidade</a></li>
+    </ul>
+  </aside>
+
+  <main>
+
+    <div class="breadcrumb">
+      Início / Conteúdos / Módulo 03
+    </div>
+
+    <header class="hero" id="inicio">
+      <div class="eyebrow">Módulo 03 · Modelagem probabilística</div>
+      <h1>Variáveis e Distribuições</h1>
+      <p>
+        Compreenda como representar numericamente fenômenos aleatórios,
+        construir distribuições de probabilidade e utilizar modelos
+        matemáticos para descrever diferentes comportamentos.
+      </p>
+      <div class="hero-meta">
+        <span class="tag">Variáveis aleatórias</span>
+        <span class="tag">Distribuições discretas</span>
+        <span class="tag">Distribuições contínuas</span>
+        <span class="tag">Modelos probabilísticos</span>
+      </div>
+    </header>
+
+    <section>
+      <div class="section-heading">
+        <small>Apresentação</small>
+        <h2>Objetivos de aprendizagem</h2>
+      </div>
+      <div class="card">
+        <p>Ao concluir esta unidade, você deverá ser capaz de:</p>
+        <ul class="checklist">
+          <li>Compreender o conceito de variável aleatória.</li>
+          <li>Distinguir variáveis aleatórias discretas e contínuas.</li>
+          <li>Interpretar funções de massa, densidade e distribuição acumulada.</li>
+          <li>Calcular esperança matemática e variância.</li>
+          <li>Identificar e aplicar distribuições discretas clássicas.</li>
+          <li>Compreender distribuições contínuas e suas propriedades.</li>
+          <li>Aplicar a distribuição normal e a padronização por escore z.</li>
+          <li>Reconhecer conceitos introdutórios de variáveis multivariadas.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="introducao">
+      <div class="section-heading">
+        <small>01 · Fundamentos</small>
+        <h2>Variáveis aleatórias</h2>
+      </div>
+
+      <p>
+        Uma variável aleatória é uma função matemática que associa
+        cada resultado de um experimento aleatório a um número real.
+        Dessa forma, resultados que inicialmente podem ser qualitativos
+        ou complexos passam a ser representados numericamente.
+      </p>
+
+      <div class="formula">
+        <div class="formula-label">Definição matemática</div>
+        \[
+          X:S\rightarrow\mathbb{R}
+        \]
+      </div>
+
+      <p>Em que:</p>
+      <ul>
+        <li><strong>S:</strong> espaço amostral do experimento.</li>
+        <li><strong>X:</strong> variável aleatória.</li>
+        <li><strong>ℝ:</strong> conjunto dos números reais.</li>
+      </ul>
+
+      <div class="example">
+        <div class="example-title">Exemplo prático</div>
+        <p>
+          Considere o lançamento de duas moedas. Defina X como
+          o número de caras obtidas.
+        </p>
+        <div class="formula">
+          \[
+            S=\{CC,CK,KC,KK\}
+          \]
+        </div>
+        <p>A variável aleatória assume os seguintes valores:</p>
+        <div class="formula">
+          \[
+            X\in\{0,1,2\}
+          \]
+        </div>
+        <p>
+          O resultado KK corresponde a zero caras; CK e KC
+          correspondem a uma cara; CC corresponde a duas caras.
+        </p>
+      </div>
+
+      <div class="note">
+        <p>
+          <strong>Notação:</strong> utiliza-se geralmente uma letra
+          maiúscula, como X, para representar a variável aleatória,
+          e uma letra minúscula, como x, para representar um valor
+          específico que ela pode assumir.
+        </p>
+      </div>
+
+      <h3>Classificação das variáveis aleatórias</h3>
+
+      <div class="grid-2">
+        <div class="concept-card">
+          <h3>Discretas</h3>
+          <p>
+            Assumem valores finitos ou infinitamente enumeráveis.
+            São associadas a resultados que podem ser contados.
+          </p>
+          <p><strong>Exemplo:</strong> quantidade de erros em um programa.</p>
+        </div>
+        <div class="concept-card">
+          <h3>Contínuas</h3>
+          <p>
+            Podem assumir qualquer valor dentro de um intervalo
+            dos números reais.
+          </p>
+          <p><strong>Exemplo:</strong> tempo de execução de um algoritmo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="discretas">
+      <div class="section-heading">
+        <small>02 · Variáveis contáveis</small>
+        <h2>Variáveis aleatórias discretas</h2>
+      </div>
+
+      <p>
+        Uma variável aleatória discreta possui um conjunto de valores
+        possíveis finito ou infinito enumerável. Cada valor possível
+        está associado a uma probabilidade específica.
+      </p>
+
+      <h3>Função de massa de probabilidade (PMF)</h3>
+      <p>
+        A função de massa de probabilidade associa a cada valor
+        possível da variável discreta a probabilidade de sua ocorrência.
+      </p>
+
+      <div class="formula">
+        \[
+          f_X(x)=P(X=x)
+        \]
+      </div>
+
+      <p>Uma função de massa válida deve satisfazer:</p>
+
+      <div class="formula">
+        \[
+          f_X(x)\geq 0
+        \]
+        \[
+          \sum_x f_X(x)=1
+        \]
+      </div>
+
+      <div class="example">
+        <div class="example-title">Exemplo resolvido</div>
+        <p>
+          Considere uma variável X que representa o número de caras
+          obtidas no lançamento de duas moedas honestas.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Valor de X</th>
+                <th>Probabilidade</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>0</td><td>1/4</td></tr>
+              <tr><td>1</td><td>2/4</td></tr>
+              <tr><td>2</td><td>1/4</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>A soma das probabilidades é:</p>
+        <div class="formula">
+          \[
+            \frac{1}{4}+\frac{2}{4}+\frac{1}{4}=1
+          \]
+        </div>
+      </div>
+
+      <h3>Função de distribuição acumulada (CDF)</h3>
+      <p>
+        A função de distribuição acumulada representa a probabilidade
+        de que a variável aleatória assuma um valor menor ou igual
+        a determinado número x.
+      </p>
+
+      <div class="formula">
+        \[
+          F_X(x)=P(X\leq x)
+        \]
+      </div>
+
+      <p>Para variáveis discretas:</p>
+
+      <div class="formula">
+        \[
+          F_X(x)=\sum_{t\leq x}f_X(t)
+        \]
+      </div>
+
+      <div class="example">
+        <div class="example-title">Exemplo de aplicação</div>
+        <p>
+          Na variável X do exemplo anterior, qual é a probabilidade
+          de obter no máximo uma cara?
+        </p>
+        <div class="formula">
+          \[
+            P(X\leq1)=P(X=0)+P(X=1)
+          \]
+          \[
+            P(X\leq1)=\frac{1}{4}+\frac{2}{4}
+          \]
+          \[
+            P(X\leq1)=\frac{3}{4}=75\%
+          \]
+        </div>
+      </div>
+    </section>
+
+    <section id="momentos">
+      <div class="section-heading">
+        <small>03 · Medidas probabilísticas</small>
+        <h2>Esperança matemática e variância</h2>
+      </div>
+
+      <h3>Valor esperado ou esperança matemática</h3>
+      <p>
+        A esperança matemática representa o valor médio teórico
+        de uma variável aleatória quando o experimento é repetido
+        muitas vezes sob as mesmas condições.
+      </p>
+
+      <div class="formula">
+        <div class="formula-label">Variável discreta</div>
+        \[
+          E(X)=\sum_x x\cdot P(X=x)
+        \]
+      </div>
+
+      <h3>Variância</h3>
+      <p>
+        A variância mede a dispersão dos valores da variável
+        aleatória em relação à sua esperança matemática.
+      </p>
+
+      <div class="formula">
+        \[
+          Var(X)=E[(X-E(X))^2]
+        \]
+      </div>
+
+      <p>Uma forma equivalente de calcular é:</p>
+
+      <div class="formula">
+        \[
+          Var(X)=E(X^2)-[E(X)]^2
+        \]
+      </div>
+
+      <h3>Desvio padrão</h3>
+      <p>
+        O desvio padrão é a raiz quadrada positiva da variância
+        e apresenta a mesma unidade de medida da variável.
+      </p>
+
+      <div class="formula">
+        \[
+          \sigma_X=\sqrt{Var(X)}
+        \]
+      </div>
+
+      <div class="example">
+        <div class="example-title">Exemplo resolvido</div>
+        <p>
+          Considere uma variável X com a seguinte distribuição:
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>x</th>
+                <th>P(X = x)</th>
+                <th>x · P(X = x)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>0</td><td>0,25</td><td>0</td></tr>
+              <tr><td>1</td><td>0,50</td><td>0,50</td></tr>
+              <tr><td>2</td><td>0,25</td><td>0,50</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><strong>Esperança:</strong></p>
+        <div class="formula">
+          \[
+            E(X)=0(0{,}25)+1(0{,}50)+2(0{,}25)
+          \]
+          \[
+            E(X)=1
+          \]
+        </div>
+
+        <p><strong>Segundo momento:</strong></p>
+        <div class="formula">
+          \[
+            E(X^2)=0^2(0{,}25)+1^2(0{,}50)+2^2(0{,}25)
+          \]
+          \[
+            E(X^2)=1{,}5
+          \]
+        </div>
+
+        <p><strong>Variância:</strong></p>
+        <div class="formula">
+          \[
+            Var(X)=1{,}5-1^2=0{,}5
+          \]
+        </div>
+
+        <p><strong>Desvio padrão:</strong></p>
+        <div class="formula">
+          \[
+            \sigma_X=\sqrt{0{,}5}\approx0{,}7071
+          \]
+        </div>
+      </div>
+
+      <h3>Propriedades da esperança e variância</h3>
+
+      <div class="formula">
+        \[
+          E(aX+b)=aE(X)+b
+        \]
+        \[
+          Var(aX+b)=a^2Var(X)
+        \]
+      </div>
+
+      <div class="note">
+        <p>
+          <strong>Importante:</strong> somar uma constante à variável
+          altera sua esperança, mas não altera sua variância.
+          Multiplicar a variável por uma constante multiplica
+          a variância pelo quadrado dessa constante.
+        </p>
+      </div>
+    </section>
+
+    <section id="uniforme-discreta">
+      <div class="section-heading">
+        <small>04 · Modelo discreto</small>
+        <h2>Distribuição uniforme discreta</h2>
+      </div>
+
+      <p>
+        Uma variável aleatória possui distribuição uniforme discreta
+        quando todos os seus valores possíveis têm a mesma probabilidade
+        de ocorrência.
+      </p>
+
+      <p>
+        Para uma variável que assume os valores inteiros de a até b,
+        o número de valores possíveis é:
+      </p>
+
+      <div class="formula">
+        \[
+          k=b-a+1
+        \]
+      </div>
+
+      <h3>Função de probabilidade</h3>
+
+      <div class="formula">
+        \[
+          P(X=x)=\frac{1}{k}
+        \]
+      </div>
+
+      <h3>Esperança matemática</h3>
+
+      <div class="formula">
+        \[
+          E(X)=\frac{a+b}{2}
+        \]
+      </div>
+
+      <h3>Variância</h3>
+
+      <div class="formula">
+        \[
+          Var(X)=\frac{k^2-1}{12}
+        \]
+      </div>
+
+      <div class="example">
+        <div class="example-title">Exemplo resolvido</div>
+        <p>
+          Considere o lançamento de um dado honesto de seis faces.
+          A variável X representa o número obtido.
+        </p>
+        <div class="formula">
+          \[
+            X\in\{1,2,3,4,5,6\}
+          \]
+          \[
+            P(X=x)=\frac{1}{6}
+          \]
+        </div>
+        <p><strong>Esperança:</strong></p>
+        <div class="formula">
+          \[
+            E(X)=\frac{1+6}{2}=3{,}5
+          \]
+        </div>
+        <p><strong>Variância:</strong></p>
+        <div class="formula">
+          \[
+            Var(X)=\frac{6^2-1}{12}
+          \]
+          \[
+            Var(X)=\frac{35}{12}\approx2{,}9167
+          \]
+        </div>
+      </div>
+    </section>
+
+    <section id="distribuicoes-discretas">
+      <div class="section-heading">
+        <small>05 · Modelos probabilísticos</small>
+        <h2>Distribuições discretas clássicas</h2>
+      </div>
+
+      <p>
+        As distribuições discretas são modelos matemáticos utilizados
+        para representar fenômenos cujos resultados podem ser contados.
+        Cada modelo possui características e condições específicas
+        de aplicação.
+      </p>
+
+      <h3>Distribuição de Bernoulli</h3>
+      <p>
+        Representa um experimento com apenas dois resultados possíveis:
+        sucesso ou fracasso. O sucesso ocorre com probabilidade p,
+        enquanto o fracasso ocorre com probabilidade 1 − p.
+      </p>
+
+      <div class="formula">
+        \[
+          P(X=x)=p^x(1-p)^{1-x}
+        \]
+        \[
+          x\in\{0,1\}
+        \]
+      </div>
+
+      <div class="formula">
+        \[
+          E(X)=p
+        \]
+        \[
+          Var(X)=p(1-p)
+        \]
+      </div>
+
+      <div class="example">
+        <div class="example-title">Exemplo</div>
+        <p>
+          Um sistema apresenta probabilidade de 0,9 de executar
+          corretamente uma determinada operação.
+        </p>
+        <p>
+          Considerando sucesso como execução correta:
+        </p>
+        <div class="formula">
+          \[
+            P(X=1)=0{,}9
+          \]
+          \[
+            P(X=0)=0{,}1
+          \]
+        </div>
+      </div>
+
+      <h3>Distribuição binomial</h3>
+      <p>
+        A distribuição binomial representa o número de sucessos
+        em n tentativas independentes, quando cada tentativa possui
+        apenas dois resultados possíveis e a probabilidade de sucesso
+        permanece constante.
+      </p>
+
+      <div class="note">
+        <p><strong>Condições de aplicação:</strong></p>
+        <ul>
+          <li>Número fixo de tentativas.</li>
+          <li>Dois resultados possíveis em cada tentativa.</li>
+          <li>Tentativas independentes.</li>
+          <li>Probabilidade de sucesso constante.</li>
+        </ul>
+      </div>
+
+      <div class="formula">
+        <div class="formula-label">Função de probabilidade binomial</div>
+        \[
+          P(X=k)=
+          \binom{n}{k}p^k(1-p)^{n-k}
+        \]
+      </div>
+
+      <div class="formula">
+        \[
+          E(X)=np
+        \]
+        \[
+          Var(X)=np(1-p)
+        \]
+      </div>
+
+      <div class="example">
+        <div class="example-title">Exemplo resolvido</div>
+        <p>
+          Um servidor recebe 5 requisições independentes.
+          A probabilidade de cada requisição apresentar falha é 0,2.
+          Qual é a probabilidade de exatamente duas falhas?
+        </p>
+        <div class="formula">
+          \[
+            n=5,\quad k=2,\quad p=0{,}2
+          \]
+          \[
+            P(X=2)=
+            \binom{5}{2}(0{,}2)^2(0{,}8)^3
+          \]
+          \[
+            P(X=2)=10\cdot0{,}04\cdot0{,}512
+          \]
+          \[
+            P(X=2)=0{,}2048
+          \]
+        </div>
+        <p>A probabilidade é de 20,48%.</p>
+      </div>
+
+      <h3>Distribuição geométrica</h3>
+      <p>
+        A distribuição geométrica modela o número de tentativas
+        independentes necessárias até a ocorrência do primeiro sucesso.
+      </p>
+
+      <div class="formula">
+        \[
+          P(X=k)=(1-p)^{k-1}p
+        \]
+        \[
+          k=1,2,3,\ldots
+        \]
+      </div>
+
+      <div class="formula">
+        \[
+          E(X)=\frac{1}{p}
+        \]
+        \[
+          Var(X)=\frac{1-p}{p^2}
+        \]
+      </div>
+
+      <div class="example">
+        <div class="example-title">Exemplo resolvido</div>
+        <p>
+          Um teste automatizado possui probabilidade de sucesso
+          igual a 0,25 em cada execução. Qual é a probabilidade
+          de o primeiro sucesso ocorrer na terceira tentativa?
+        </p>
+        <div class="formula">
+          \[
+            P(X=3)=(1-0{,}25)^2(0{,}25)
+          \]
+          \[
+            P(X=3)=0{,}75^2\cdot0{,}25
+          \]
+          \[
+            P(X=3)=0{,}140625
+          \]
+        </div>
+        <p>A probabilidade é de 14,0625%.</p>
+      </div>
+
+      <h3>Distribuição binomial negativa</h3>
+      <p>
+        Generaliza a distribuição geométrica. Representa o número
+        de tentativas necessárias até alcançar uma quantidade r
+        de sucessos.
+      </p>
+
+      <div class="formula">
+        \[
+          P(X=k)=
+          \binom{k-1}{r-1}p^r(1-p)^{k-r}
+        \]
+        \[
+          k=r,r+1,\ldots
+        \]
+      </div>
+
+      <div class="formula">
+        \[
+          E(X)=\frac{r}{p}
+        \]
+        \[
+          Var(X)=\frac{r(1-p)}{p^2}
+        \]
+      </div>
+
+      <p>
+        Nessa parametrização, X representa o número total de
+        tentativas até o r-ésimo sucesso.
+      </p>
+
+      <h3>Distribuição hipergeométrica</h3>
+      <p>
+        A distribuição hipergeométrica representa o número de sucessos
+        obtidos em uma amostra retirada de uma população finita,
+        sem reposição.
+      </p>
+
+      <p>Considere:</p>
+      <ul>
+        <li><strong>N:</strong> tamanho da população.</li>
+        <li><strong>K:</strong> quantidade de elementos classificados como sucesso.</li>
+        <li><strong>n:</strong> tamanho da amostra.</li>
+        <li><strong>k:</strong> quantidade de sucessos observados na amostra.</li>
+      </ul>
+
+      <div class="formula">
+        \[
+          P(X=k)=
+          \frac{
+          \binom{K}{k}\binom{N-K}{n-k}
+          }{
+          \binom{N}{n}
+          }
+        \]
+      </div>
+
+      <div class="formula">
+        \[
+          E(X)=n\frac{K}{N}
+        \]
+        \[
+          Var(X)=
+          n\frac{K}{N}
+          \left(1-\frac{K}{N}\right)
+          \frac{N-n}{N-1}
+        \]
+      </div>
+
+      <div class="example">
+        <div class="example-title">Exemplo resolvido</div>
+        <p>
+          Uma caixa contém 10 componentes, dos quais 4 são defeituosos.
+          Uma amostra de 3 componentes é retirada sem reposição.
+          Qual é a probabilidade de encontrar exatamente 2 defeituosos?
+        </p>
+        <div class="formula">
+          \[
+            P(X=2)=
+            \frac{\binom{4}{2}\binom{6}{1}}
+            {\binom{10}{3}}
+          \]
+          \[
+            P(X=2)=\frac{6\cdot6}{120}
+          \]
+          \[
+            P(X=2)=0{,}30
+          \]
+        </div>
+        <p>A probabilidade é de 30%.</p>
+      </div>
+
+      <h3>Distribuição de Poisson</h3>
+      <p>
+        A distribuição de Poisson modela a quantidade de ocorrências
+        de um evento em determinado intervalo de tempo, espaço ou
+        outra unidade de exposição, quando existe uma taxa média
+        de ocorrência constante.
+      </p>
+
+      <div class="formula">
+        <div class="formula-label">Função de probabilidade de Poisson</div>
+        \[
+          P(X=k)=\frac{e^{-\lambda}\lambda^k}{k!}
+        \]
+        \[
+          k=0,1,2,\ldots
+        \]
+      </div>
+
+      <div class="formula">
+        \[
+          E(X)=\lambda
+        \]
+        \[
+          Var(X)=\lambda
+        \]
+      </div>
+
+      <div class="example">
+        <div class="example-title">Exemplo resolvido</div>
+        <p>
+          Um servidor recebe, em média, 3 requisições com erro
+          por hora. Qual é a probabilidade de ocorrerem exatamente
+          2 erros em uma hora?
+        </p>
+        <div class="formula">
+          \[
+            \lambda=3,\quad k=2
+          \]
+          \[
+            P(X=2)=\frac{e^{-3}3^2}{2!}
+          \]
+          \[
+            P(X=2)\approx0{,}2240
+          \]
+        </div>
+        <p>A probabilidade é de aproximadamente 22,40%.</p>
+      </div>
+
+      <h3>Comparação das distribuições discretas</h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Distribuição</th>
+              <th>Aplicação principal</th>
+              <th>Parâmetros</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Bernoulli</td>
+              <td>Uma tentativa com dois resultados</td>
+              <td>p</td>
+            </tr>
+            <tr>
+              <td>Binomial</td>
+              <td>Sucessos em n tentativas</td>
+              <td>n, p</td>
+            </tr>
+            <tr>
+              <td>Geométrica</td>
+              <td>Tentativas até o primeiro sucesso</td>
+              <td>p</td>
+            </tr>
+            <tr>
+              <td>Binomial negativa</td>
+              <td>Tentativas até r sucessos</td>
+              <td>r, p</td>
+            </tr>
+            <tr>
+              <td>Hipergeométrica</td>
+              <td>Amostragem sem reposição</td>
+              <td>N, K, n</td>
+            </tr>
+            <tr>
+              <td>Poisson</td>
+              <td>Contagem de ocorrências por intervalo</td>
+              <td>λ</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="warning">
+        <p>
+          <strong>Atenção:</strong> a escolha da distribuição
+          depende das características do experimento. A binomial
+          pressupõe tentativas independentes com probabilidade
+          constante; a hipergeométrica é utilizada quando a
+          amostragem ocorre sem reposição.
+        </p>
+      </div>
+    </section>
+
+    <section id="continuas">
+      <div class="section-heading">
+        <small>06 · Variáveis em intervalos reais</small>
+        <h2>Variáveis aleatórias contínuas</h2>
+      </div>
+
+      <p>
+        Uma variável aleatória contínua pode assumir qualquer valor
+        dentro de um ou mais intervalos dos números reais.
+        Exemplos comuns incluem tempo, temperatura, distância,
+        peso e duração de processos computacionais.
+      </p>
+
+      <h3>Função densidade de probabilidade (PDF)</h3>
+      <p>
+        A função densidade de probabilidade descreve como a
+        probabilidade está distribuída ao longo dos valores
+        possíveis de uma variável contínua.
+      </p>
+
+      <div class="formula">
+        \[
+          f_X(x)\geq0
+        \]
+        \[
+          \int_{-\infty}^{+\infty}f_X(x)\,dx=1
+        \]
+      </div>
+
+      <p>
+        A probabilidade de a variável assumir um valor dentro
+        de um intervalo [a,b] é calculada pela área sob a
+        função densidade:
+      </p>
+
+      <div class="formula">
+        \[
+          P(a\leq X\leq b)=
+          \int_a^b f_X(x)\,dx
+        \]
+      </div>
+
+      <div class="note">
+        <p>
+          <strong>Propriedade importante:</strong> para uma variável
+          aleatória contínua, a probabilidade de assumir exatamente
+          um único valor é zero.
+        </p>
+        <div class="formula">
+          \[
+            P(X=a)=0
+          \]
+        </div>
+      </div>
+
+      <h3>Função de distribuição acumulada (CDF)</h3>
+      <p>
+        A função acumulada representa a probabilidade de a variável
+        aleatória assumir um valor menor ou igual a x.
+      </p>
+
+      <div class="formula">
+        \[
+          F_X(x)=P(X\leq x)
+        \]
+        \[
+          F_X(x)=\int_{-\infty}^{x}f_X(t)\,dt
+        \]
+      </div>
+
+      <h3>Relação entre PDF e CDF</h3>
+      <p>
+        Quando a função acumulada é diferenciável, sua derivada
+        corresponde à função densidade.
+      </p>
+
+      <div class="formula">
+        \[
+          f_X(x)=\frac{d}{dx}F_X(x)
+        \]
+      </div>
+
+      <h3>Esperança e variância de variáveis contínuas</h3>
+
+      <div class="formula">
+        \[
+          E(X)=\int_{-\infty}^{+\infty}
+          x f_X(x)\,dx
+        \]
+      </div>
+
+      <div class="formula">
+        \[
+          Var(X)=E(X^2)-[E(X)]^2
+        \]
+      </div>
+
+      <div class="formula">
+        \[
+          E(X^2)=
+          \int_{-\infty}^{+\infty}
+          x^2 f_X(x)\,dx
+        \]
+      </div>
+    </section>
+
+    <section id="distribuicoes-continuas">
+      <div class="section-heading">
+        <small>07 · Modelos contínuos</small>
+        <h2>Distribuições contínuas especiais</h2>
+      </div>
+
+      <h3>Distribuição uniforme contínua</h3>
+      <p>
+        Na distribuição uniforme contínua, todos os intervalos
+        de mesma largura dentro do suporte possuem a mesma
+        probabilidade. A densidade é constante entre os limites
+        a e b.
+      </p>
+
+      <div class="formula">
+        \[
+          f_X(x)=
+          \begin{cases}
+            \frac{1}{b-a}, & a\leq x\leq b\\
+            0, & \text{caso contrário}
+          \end{cases}
+        \]
+      </div>
+
+      <div class="formula">
+        \[
+          E(X)=\frac{a+b}{2}
+        \]
+        \[
+          Var(X)=\frac{(b-a)^2}{12}
+        \]
+      </div>
+
+      <div class="example">
+        <div class="example-title">Exemplo resolvido</div>
+        <p>
+          O tempo de espera por um serviço varia uniformemente
+          entre 0 e 10 minutos. Qual é a probabilidade de esperar
+          entre 2 e 5 minutos?
+        </p>
+        <div class="formula">
+          \[
+            P(2\leq X\leq5)=\frac{5-2}{10-0}
+          \]
+          \[
+            P(2\leq X\leq5)=0{,}30
+          \]
+        </div>
+        <p>A probabilidade é de 30%.</p>
+      </div>
+
+      <h3>Distribuição exponencial</h3>
+      <p>
+        A distribuição exponencial é utilizada para modelar
+        o tempo de espera até a ocorrência de um evento em
+        processos que apresentam taxa de ocorrência constante.
+      </p>
+
+      <div class="formula">
+        <div class="formula-label">Função densidade</div>
+        \[
+          f_X(x)=
+          \begin{cases}
+            \lambda e^{-\lambda x}, & x\geq0\\
+            0, & x<0
+          \end{cases}
+        \]
+      </div>
+
+      <div class="formula">
+        \[
+          F_X(x)=1-e^{-\lambda x},\quad x\geq0
+        \]
+      </div>
+
+      <div class="formula">
+        \[
+          E(X)=\frac{1}{\lambda}
+        \]
+        \[
+          Var(X)=\frac{1}{\lambda^2}
+        \]
+      </div>
+
+      <div class="example">
+        <div class="example-title">Exemplo resolvido</div>
+        <p>
+          O tempo até a falha de um componente segue distribuição
+          exponencial com média de 5 anos. Qual é a probabilidade
+          de ocorrer uma falha antes de 3 anos?
+        </p>
+        <p>Primeiro, calculamos a taxa:</p>
+        <div class="formula">
+          \[
+            \lambda=\frac{1}{5}=0{,}2
+          \]
+        </div>
+        <p>Em seguida:</p>
+        <div class="formula">
+          \[
+            P(X<3)=1-e^{-0{,}2\cdot3}
+          \]
+          \[
+            P(X<3)=1-e^{-0{,}6}
+          \]
+          \[
+            P(X<3)\approx0{,}4512
+          \]
+        </div>
+        <p>A probabilidade é de aproximadamente 45,12%.</p>
+      </div>
+    </section>
+
+    <section id="normal">
+      <div class="section-heading">
+        <small>08 · Modelo contínuo fundamental</small>
+        <h2>Distribuição normal</h2>
+      </div>
+
+      <p>
+        A distribuição normal é uma das distribuições contínuas
+        mais importantes da Estatística. Sua representação gráfica
+        possui formato de sino e é simétrica em torno da média.
+      </p>
+
+      <div class="formula">
+        <div class="formula-label">Função densidade normal</div>
+        \[
+          f_X(x)=
+          \frac{1}{\sigma\sqrt{2\pi}}
+          e^{-\frac{(x-\mu)^2}{2\sigma^2}}
+        \]
+      </div>
+
+      <p>Seus parâmetros são:</p>
+      <ul>
+        <li><strong>μ:</strong> média da distribuição.</li>
+        <li><strong>σ:</strong> desvio padrão.</li>
+        <li><strong>σ²:</strong> variância.</li>
+      </ul>
+
+      <div class="formula">
+        \[
+          E(X)=\mu
+        \]
+        \[
+          Var(X)=\sigma^2
+        \]
+      </div>
+
+      <h3>Características da distribuição normal</h3>
+
+      <ul>
+        <li>É simétrica em torno da média.</li>
+        <li>Média, mediana e moda coincidem.</li>
+        <li>A área total sob a curva é igual a 1.</li>
+        <li>É determinada pela média e pelo desvio padrão.</li>
+      </ul>
+
+      <h3>Regra empírica da distribuição normal</h3>
+      <p>
+        Em uma distribuição normal, aproximadamente:
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Intervalo</th>
+              <th>Proporção aproximada</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>μ ± 1σ</td><td>68,27%</td></tr>
+            <tr><td>μ ± 2σ</td><td>95,45%</td></tr>
+            <tr><td>μ ± 3σ</td><td>99,73%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Distribuição normal padrão</h3>
+      <p>
+        A normal padrão é uma distribuição normal especial cuja
+        média é zero e cuja variância é igual a um.
+      </p>
+
+      <div class="formula">
+        \[
+          Z\sim N(0,1)
+        \]
+      </div>
+
+      <h3>Padronização: escore z</h3>
+      <p>
+        A padronização transforma uma variável normal X em uma
+        variável normal padrão Z. Isso permite utilizar tabelas
+        e ferramentas de cálculo da distribuição normal padrão.
+      </p>
+
+      <div class="formula">
+        \[
+          Z=\frac{X-\mu}{\sigma}
+        \]
+      </div>
+
+      <div class="example">
+        <div class="example-title">Exemplo resolvido</div>
+        <p>
+          O tempo de execução de um processo segue distribuição
+          normal com média de 500 segundos e desvio padrão de
+          40 segundos. Qual é a probabilidade de o processo
+          terminar em menos de 450 segundos?
+        </p>
+
+        <p><strong>Primeiro:</strong> padronizamos o valor.</p>
+        <div class="formula">
+          \[
+            Z=\frac{450-500}{40}
+          \]
+          \[
+            Z=-1{,}25
+          \]
+        </div>
+
+        <p>
+          Consultando a tabela da normal padrão:
+        </p>
+        <div class="formula">
+          \[
+            P(Z<-1{,}25)=0{,}1056
+          \]
+        </div>
+
+        <p>
+          Portanto, a probabilidade é de aproximadamente 10,56%.
+        </p>
+      </div>
+
+      <h3>Distribuição normal arbitrária</h3>
+      <p>
+        Uma variável X com distribuição normal arbitrária pode
+        ser representada por:
+      </p>
+
+      <div class="formula">
+        \[
+          X\sim N(\mu,\sigma^2)
+        \]
+      </div>
+
+      <p>
+        Qualquer variável com distribuição normal pode ser
+        padronizada por meio do escore z, permitindo comparar
+        valores de distribuições com médias e desvios padrão diferentes.
+      </p>
+
+      <div class="note">
+        <p>
+          <strong>Interpretação do escore z:</strong> o valor z
+          indica quantos desvios padrão uma observação está
+          acima ou abaixo da média.
+        </p>
+      </div>
+    </section>
+
+    <section id="multivariadas">
+      <div class="section-heading">
+        <small>09 · Mais de uma variável</small>
+        <h2>Introdução às variáveis multivariadas</h2>
+      </div>
+
+      <p>
+        Em muitos problemas reais, é necessário analisar mais de
+        uma variável aleatória simultaneamente. Nesse contexto,
+        utilizam-se variáveis aleatórias multivariadas.
+      </p>
+
+      <p>
+        Um vetor aleatório permite representar conjuntamente
+        diferentes características de um mesmo fenômeno.
+      </p>
+
+      <div class="formula">
+        \[
+          \mathbf{X}=(X_1,X_2,\ldots,X_n)
+        \]
+      </div>
+
+      <div class="example">
+        <div class="example-title">Exemplo prático</div>
+        <p>
+          Para analisar o desempenho de um sistema computacional,
+          podemos definir um vetor de variáveis:
+        </p>
+        <div class="formula">
+          \[
+            \mathbf{X}=
+            (X_1,X_2,X_3)
+          \]
+        </div>
+        <ul>
+          <li><strong>X₁:</strong> tempo de processamento.</li>
+          <li><strong>X₂:</strong> consumo de memória.</li>
+          <li><strong>X₃:</strong> quantidade de requisições.</li>
+        </ul>
+        <p>
+          A análise conjunta dessas variáveis permite compreender
+          relações entre diferentes aspectos do desempenho.
+        </p>
+      </div>
+
+      <h3>Distribuição conjunta</h3>
+      <p>
+        A distribuição conjunta descreve as probabilidades
+        associadas aos valores assumidos simultaneamente
+        por duas ou mais variáveis aleatórias.
+      </p>
+
+      <h3>Distribuições marginais</h3>
+      <p>
+        As distribuições marginais descrevem o comportamento
+        de cada variável individualmente, considerando a
+        distribuição conjunta.
+      </p>
+
+      <h3>Independência entre variáveis</h3>
+      <p>
+        Duas variáveis aleatórias são independentes quando
+        a distribuição conjunta pode ser fatorada no produto
+        das distribuições marginais.
+      </p>
+
+      <div class="formula">
+        \[
+          f_{X,Y}(x,y)=f_X(x)f_Y(y)
+        \]
+      </div>
+
+      <div class="note">
+        <p>
+          <strong>Aplicação:</strong> variáveis multivariadas
+          são importantes em problemas de computação, engenharia,
+          aprendizado de máquina e análise de dados.
+        </p>
+      </div>
+    </section>
+
+    <section id="revisao">
+      <div class="section-heading">
+        <small>Encerramento</small>
+        <h2>Revisão da unidade</h2>
+      </div>
+
+      <div class="card">
+        <p>Antes de avançar, verifique se você consegue:</p>
+        <ul class="checklist">
+          <li>Definir uma variável aleatória.</li>
+          <li>Distinguir variáveis discretas e contínuas.</li>
+          <li>Construir uma função de massa de probabilidade.</li>
+          <li>Interpretar uma função de distribuição acumulada.</li>
+          <li>Calcular esperança matemática e variância.</li>
+          <li>Identificar situações de aplicação das distribuições discretas.</li>
+          <li>Aplicar modelos binomial, geométrico e Poisson.</li>
+          <li>Distinguir amostragem com e sem reposição.</li>
+          <li>Interpretar funções densidade e distribuição acumulada contínuas.</li>
+          <li>Aplicar as distribuições uniforme e exponencial.</li>
+          <li>Calcular probabilidades utilizando a distribuição normal.</li>
+          <li>Realizar a padronização por meio do escore z.</li>
+          <li>Compreender o conceito de distribuição conjunta.</li>
+        </ul>
+      </div>
+
+      <div class="next-module">
+        <div>
+          <div class="eyebrow">Próxima unidade</div>
+          <strong>Módulo 04 — Amostragem e Distribuições Amostrais</strong>
+          <p>Avance para os fundamentos da amostragem e da inferência estatística.</p>
+        </div>
+        <a href="../04-amostragem-e-distribuicoes-amostrais/">Próximo módulo →</a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Probabilidade e Estatística · Material acadêmico de apoio</p>
+      <p>Universidade Federal do Ceará — Campus de Crateús</p>
+      <p><a href="../index.html">Voltar à página inicial</a></p>
+    </footer>
+
+  </main>
+</div>
+
+</body>
+</html>
