@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Módulo 04 — Amostragem e Distribuições Amostrais. Material de estudo de Probabilidade e Estatística.">
+  <meta name="description" content="Módulo 04 - Amostragem e Distribuições Amostrais. Material de estudo de Probabilidade e Estatística.">
   <title>Módulo 04 | Amostragem e Distribuições Amostrais</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <script>
-    window.MathJax = {
+    MathJax = {
       tex: {
         inlineMath: [['\\(', '\\)']],
         displayMath: [['\\[', '\\]']]
@@ -20,7 +20,7 @@
       svg: { fontCache: 'global' }
     };
   </script>
-  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 
   <style>
     :root {
@@ -38,9 +38,9 @@
     }
 
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
     }
 
     html {
@@ -61,14 +61,14 @@
     }
 
     a:hover {
-      text-decoration: underline;
+      color: #a9c9ff;
     }
 
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 10;
-      background: rgba(11,17,32,.92);
+      z-index: 100;
+      background: rgba(11,17,32,.94);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
@@ -76,7 +76,7 @@
     .topbar-inner {
       max-width: 1250px;
       margin: auto;
-      padding: 15px 24px;
+      padding: 16px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -84,44 +84,32 @@
     }
 
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
       font-weight: 800;
+      color: var(--text);
       letter-spacing: -.4px;
     }
 
-    .brand-icon {
-      width: 38px;
-      height: 38px;
-      display: grid;
-      place-items: center;
-      border-radius: 11px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 23px;
-    }
-
     .back-link {
+      font-size: .88rem;
       color: var(--muted);
-      font-size: .9rem;
     }
 
     .layout {
       max-width: 1250px;
       margin: auto;
-      padding: 35px 24px 70px;
+      padding: 30px 24px 60px;
       display: grid;
       grid-template-columns: 245px minmax(0, 1fr);
-      gap: 38px;
+      gap: 36px;
     }
 
     aside {
       position: sticky;
-      top: 92px;
+      top: 90px;
       align-self: start;
-      max-height: calc(100vh - 115px);
+      max-height: calc(100vh - 110px);
       overflow-y: auto;
+      padding-right: 8px;
     }
 
     .menu-title {
@@ -129,8 +117,8 @@
       font-size: .72rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 1.2px;
-      margin-bottom: 13px;
+      letter-spacing: 1.3px;
+      margin-bottom: 14px;
     }
 
     .menu {
@@ -142,16 +130,15 @@
     .menu a {
       display: block;
       padding: 9px 12px;
-      border-radius: 9px;
+      border-radius: 8px;
       color: var(--muted);
-      font-size: .88rem;
+      font-size: .86rem;
       transition: .2s;
     }
 
     .menu a:hover {
-      color: var(--text);
-      background: var(--surface);
-      text-decoration: none;
+      background: var(--surface-2);
+      color: var(--primary);
     }
 
     main {
@@ -165,34 +152,35 @@
     }
 
     .hero {
-      padding: 38px;
+      background:
+        radial-gradient(circle at 90% 10%, rgba(120,169,245,.16), transparent 35%),
+        var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      background:
-        radial-gradient(circle at 85% 15%, rgba(120,169,245,.15), transparent 35%),
-        var(--surface);
-      margin-bottom: 38px;
+      padding: 38px;
+      margin-bottom: 30px;
     }
 
     .eyebrow {
       color: var(--primary);
       font-size: .76rem;
       font-weight: 700;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
-      letter-spacing: 1.5px;
       margin-bottom: 12px;
     }
 
     h1 {
-      font-size: clamp(2rem, 5vw, 3rem);
+      font-size: clamp(2rem, 5vw, 2.8rem);
       line-height: 1.15;
-      letter-spacing: -1.5px;
+      letter-spacing: -1.3px;
       margin-bottom: 16px;
     }
 
     .hero p {
       color: var(--muted);
-      max-width: 700px;
+      max-width: 760px;
+      font-size: 1rem;
     }
 
     .hero-meta {
@@ -203,16 +191,17 @@
     }
 
     .tag {
-      padding: 6px 11px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      color: var(--muted);
       border-radius: 30px;
-      background: var(--primary-soft);
-      color: var(--primary);
+      padding: 6px 12px;
       font-size: .76rem;
-      font-weight: 600;
     }
 
     section {
-      margin-bottom: 42px;
+      margin-bottom: 38px;
+      scroll-margin-top: 95px;
     }
 
     .section-heading {
@@ -222,14 +211,8 @@
       margin-bottom: 18px;
     }
 
-    .section-heading small {
-      color: var(--primary);
-      font-size: .75rem;
-      font-weight: 700;
-    }
-
     h2 {
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       letter-spacing: -.5px;
     }
 
@@ -240,17 +223,13 @@
 
     p {
       color: var(--muted);
-      margin-bottom: 13px;
-    }
-
-    strong {
-      color: var(--text);
+      margin-bottom: 14px;
     }
 
     ul, ol {
       color: var(--muted);
       padding-left: 22px;
-      margin: 10px 0 16px;
+      margin-bottom: 16px;
     }
 
     li {
@@ -262,6 +241,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 22px;
+      margin-bottom: 16px;
     }
 
     .grid-2 {
@@ -271,54 +251,56 @@
     }
 
     .concept-card {
-      background: var(--surface);
+      background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 21px;
+      border-radius: 12px;
+      padding: 20px;
     }
 
-    .concept-card p:last-child {
-      margin-bottom: 0;
+    .concept-card h3 {
+      color: var(--primary);
     }
 
     .formula {
-      background: #0c1728;
+      background: #0b1425;
       border: 1px solid var(--border);
       border-left: 3px solid var(--primary);
       border-radius: 10px;
-      padding: 17px;
-      margin: 15px 0;
+      padding: 18px;
+      margin: 16px 0;
       overflow-x: auto;
       text-align: center;
       color: var(--text);
     }
 
     .formula-label {
-      display: block;
-      color: var(--primary);
-      font-size: .72rem;
+      color: var(--muted);
+      font-size: .76rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 1px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       text-align: left;
     }
 
-    .note, .warning {
-      padding: 17px 19px;
+    .note {
+      background: rgba(101,214,160,.08);
+      border: 1px solid rgba(101,214,160,.25);
       border-radius: 10px;
-      margin: 17px 0;
-      background: var(--primary-soft);
-      border: 1px solid rgba(120,169,245,.25);
+      padding: 16px 18px;
+      margin: 18px 0;
     }
 
-    .note p, .warning p {
-      margin: 0;
+    .note strong {
+      color: var(--green);
     }
 
     .warning {
       background: rgba(241,199,119,.08);
-      border-color: rgba(241,199,119,.3);
+      border: 1px solid rgba(241,199,119,.25);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin: 18px 0;
     }
 
     .warning strong {
@@ -327,7 +309,7 @@
 
     .table-wrap {
       overflow-x: auto;
-      margin: 17px 0;
+      margin: 18px 0;
       border: 1px solid var(--border);
       border-radius: 10px;
     }
@@ -335,19 +317,19 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 500px;
-      font-size: .88rem;
+      min-width: 520px;
     }
 
     th, td {
-      padding: 12px 15px;
-      text-align: left;
+      padding: 13px 15px;
       border-bottom: 1px solid var(--border);
+      text-align: left;
+      font-size: .9rem;
     }
 
     th {
-      color: var(--primary);
       background: var(--surface-2);
+      color: var(--primary);
       font-weight: 700;
     }
 
@@ -364,7 +346,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 22px;
-      margin-top: 16px;
+      margin: 18px 0;
     }
 
     .example-title {
@@ -379,47 +361,41 @@
     }
 
     .checklist li {
-      padding: 10px 0 10px 30px;
-      border-bottom: 1px solid var(--border);
+      padding-left: 28px;
       position: relative;
+      margin-bottom: 12px;
     }
 
     .checklist li::before {
       content: "✓";
       position: absolute;
-      left: 3px;
+      left: 0;
       color: var(--green);
       font-weight: 800;
     }
 
     .next-module {
-      padding: 24px;
+      background: var(--primary-soft);
+      border: 1px solid rgba(120,169,245,.25);
       border-radius: var(--radius);
-      border: 1px solid var(--border);
-      background: linear-gradient(120deg, var(--surface), var(--surface-2));
+      padding: 22px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 20px;
     }
 
     .next-module p {
-      margin: 5px 0 0;
+      margin: 4px 0 0;
       font-size: .88rem;
-    }
-
-    .next-module a {
-      white-space: nowrap;
-      font-weight: 700;
     }
 
     .footer {
       border-top: 1px solid var(--border);
-      padding-top: 22px;
-      margin-top: 45px;
+      padding: 25px 24px;
+      text-align: center;
       color: var(--muted);
       font-size: .8rem;
-      text-align: center;
     }
 
     @media (max-width: 850px) {
@@ -440,15 +416,15 @@
 
     @media (max-width: 560px) {
       .topbar-inner {
-        padding: 12px 16px;
+        padding: 14px 18px;
       }
 
       .layout {
-        padding: 24px 16px 50px;
+        padding: 22px 16px 45px;
       }
 
       .hero {
-        padding: 25px 21px;
+        padding: 26px 22px;
       }
 
       .grid-2 {
@@ -469,907 +445,825 @@
 
 <body>
 
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-icon">∑</div>
-        <span>Probabilidade e Estatística</span>
-      </div>
-      <a class="back-link" href="../index.html">← Página inicial</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">Probabilidade e Estatística</a>
+    <a class="back-link" href="../index.html">← Voltar ao início</a>
+  </div>
+</header>
+
+<div class="layout">
+
+  <aside>
+    <div class="menu-title">Neste módulo</div>
+    <ul class="menu">
+      <li><a href="#objetivos">Objetivos</a></li>
+      <li><a href="#introducao">Introdução</a></li>
+      <li><a href="#populacao-amostra">População e amostra</a></li>
+      <li><a href="#tipos-amostragem">Tipos de amostragem</a></li>
+      <li><a href="#tamanho-amostra">Tamanho da amostra</a></li>
+      <li><a href="#distribuicao-amostral">Distribuição amostral</a></li>
+      <li><a href="#teorema-central">Teorema Central do Limite</a></li>
+      <li><a href="#erro-padrao">Erro padrão</a></li>
+      <li><a href="#proporcoes">Proporções amostrais</a></li>
+      <li><a href="#exemplos">Exemplos resolvidos</a></li>
+      <li><a href="#revisao">Revisão</a></li>
+    </ul>
+  </aside>
+
+  <main>
+
+    <div class="breadcrumb">
+      <a href="../index.html">Início</a> / Conteúdos / Módulo 04
     </div>
-  </header>
 
-  <div class="layout">
+    <div class="hero">
+      <div class="eyebrow">Módulo 04 · Estatística Inferencial</div>
+      <h1>Amostragem e Distribuições Amostrais</h1>
+      <p>
+        Estudo dos métodos de seleção de amostras, dos princípios de
+        representatividade e das distribuições amostrais que permitem
+        compreender como estatísticas calculadas em amostras se comportam
+        em relação aos parâmetros populacionais.
+      </p>
 
-    <aside>
-      <div class="menu-title">Neste módulo</div>
-      <nav>
-        <ul class="menu">
-          <li><a href="#objetivos">Objetivos de aprendizagem</a></li>
-          <li><a href="#populacao">População e amostra</a></li>
-          <li><a href="#parametros">Parâmetros e estimadores</a></li>
-          <li><a href="#amostragem">Métodos de amostragem</a></li>
-          <li><a href="#distribuicao">Distribuição amostral</a></li>
-          <li><a href="#media">Distribuição da média</a></li>
-          <li><a href="#proporcao">Distribuição da proporção</a></li>
-          <li><a href="#erro">Erro padrão</a></li>
-          <li><a href="#clt">Teorema Central do Limite</a></li>
-          <li><a href="#revisao">Revisão</a></li>
+      <div class="hero-meta">
+        <span class="tag">População e amostra</span>
+        <span class="tag">Métodos de amostragem</span>
+        <span class="tag">Distribuições amostrais</span>
+      </div>
+    </div>
+
+    <section id="objetivos">
+      <div class="section-heading">
+        <h2>01. Objetivos de aprendizagem</h2>
+      </div>
+
+      <div class="card">
+        <p>Ao concluir este módulo, você deverá ser capaz de:</p>
+        <ul class="checklist">
+          <li>Diferenciar população, amostra, parâmetro e estatística.</li>
+          <li>Identificar os principais métodos de amostragem.</li>
+          <li>Compreender a importância da representatividade amostral.</li>
+          <li>Reconhecer fatores que influenciam o tamanho de uma amostra.</li>
+          <li>Compreender o conceito de distribuição amostral.</li>
+          <li>Calcular média, variância e erro padrão de distribuições amostrais.</li>
+          <li>Interpretar o Teorema Central do Limite.</li>
+          <li>Relacionar distribuições amostrais com os procedimentos de inferência estatística.</li>
         </ul>
-      </nav>
-    </aside>
+      </div>
+    </section>
 
-    <main>
-
-      <div class="breadcrumb">
-        <a href="../index.html">Início</a> /
-        Conteúdos /
-        Módulo 04
+    <section id="introducao">
+      <div class="section-heading">
+        <h2>02. Introdução à amostragem</h2>
       </div>
 
-      <div class="hero">
-        <div class="eyebrow">Módulo 04 · Probabilidade e Estatística</div>
-        <h1>Amostragem e Distribuições Amostrais</h1>
-        <p>
-          Estudo dos conceitos de população e amostra, dos principais métodos
-          de seleção de elementos e das distribuições amostrais utilizadas
-          para compreender a variabilidade das estatísticas.
-        </p>
+      <p>
+        Em muitas situações, investigar todos os elementos de uma população
+        é inviável devido ao custo, ao tempo ou à dificuldade de acesso.
+        A amostragem permite selecionar uma parte dessa população para
+        obter informações e realizar conclusões sobre o conjunto total.
+      </p>
 
-        <div class="hero-meta">
-          <span class="tag">População e amostra</span>
-          <span class="tag">Métodos de amostragem</span>
-          <span class="tag">Distribuições amostrais</span>
-          <span class="tag">Teorema Central do Limite</span>
-        </div>
-      </div>
-
-      <section id="objetivos">
-        <div class="section-heading">
-          <small>01</small>
-          <h2>Objetivos de aprendizagem</h2>
-        </div>
-
-        <div class="card">
-          <p>Ao concluir este módulo, espera-se que você consiga:</p>
-          <ul>
-            <li>Diferenciar população, amostra, censo e unidade amostral.</li>
-            <li>Reconhecer parâmetros populacionais e estatísticas amostrais.</li>
-            <li>Identificar os principais métodos de amostragem.</li>
-            <li>Compreender o conceito de distribuição amostral.</li>
-            <li>Interpretar a distribuição amostral da média e da proporção.</li>
-            <li>Calcular e interpretar o erro padrão.</li>
-            <li>Compreender o Teorema Central do Limite e suas aplicações.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="populacao">
-        <div class="section-heading">
-          <small>02</small>
-          <h2>População e amostra</h2>
-        </div>
-
-        <p>
-          Em Estatística, uma pesquisa pode envolver todos os elementos de
-          interesse ou apenas uma parte deles. A escolha depende do objetivo
-          do estudo, dos recursos disponíveis e das características da população.
-        </p>
-
-        <div class="grid-2">
-          <div class="concept-card">
-            <h3>População</h3>
-            <p>
-              É o conjunto completo de elementos que possuem as características
-              que se deseja estudar.
-            </p>
-            <p><strong>Exemplo:</strong> todos os estudantes de uma universidade.</p>
-          </div>
-
-          <div class="concept-card">
-            <h3>Amostra</h3>
-            <p>
-              É um subconjunto da população selecionado para participar
-              da pesquisa.
-            </p>
-            <p><strong>Exemplo:</strong> 200 estudantes selecionados para responder a um questionário.</p>
-          </div>
-
-          <div class="concept-card">
-            <h3>Censo</h3>
-            <p>
-              É a investigação realizada com todos os elementos da população.
-            </p>
-            <p><strong>Exemplo:</strong> consultar todos os estudantes matriculados.</p>
-          </div>
-
-          <div class="concept-card">
-            <h3>Unidade amostral</h3>
-            <p>
-              É cada elemento individual que pode ser selecionado para compor
-              a amostra.
-            </p>
-            <p><strong>Exemplo:</strong> cada estudante da universidade.</p>
-          </div>
-        </div>
-
-        <div class="note">
+      <div class="grid-2">
+        <div class="concept-card">
+          <h3>População</h3>
           <p>
-            <strong>Importante:</strong> uma amostra deve representar adequadamente
-            a população estudada. Uma seleção inadequada pode produzir resultados
-            enviesados, mesmo quando o número de participantes é elevado.
+            Conjunto completo de elementos que possuem uma característica
+            de interesse para a pesquisa.
           </p>
         </div>
-
-        <div class="example">
-          <div class="example-title">Exemplo prático</div>
-          <p>
-            Uma universidade possui 5.000 estudantes e deseja investigar
-            a quantidade média de horas semanais dedicadas aos estudos.
-            Para isso, seleciona 250 estudantes.
-          </p>
-          <ul>
-            <li><strong>População:</strong> os 5.000 estudantes.</li>
-            <li><strong>Amostra:</strong> os 250 estudantes selecionados.</li>
-            <li><strong>Unidade amostral:</strong> cada estudante.</li>
-            <li><strong>Variável estudada:</strong> horas semanais de estudo.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="parametros">
-        <div class="section-heading">
-          <small>03</small>
-          <h2>Parâmetros e estimadores</h2>
-        </div>
-
-        <p>
-          Os parâmetros descrevem características numéricas de uma população.
-          Como geralmente não é possível observar todos os elementos, utilizamos
-          estatísticas calculadas a partir da amostra para estimar esses parâmetros.
-        </p>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Característica</th>
-                <th>Parâmetro populacional</th>
-                <th>Estatística amostral</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Média</td>
-                <td>\(\mu\)</td>
-                <td>\(\bar{x}\)</td>
-              </tr>
-              <tr>
-                <td>Variância</td>
-                <td>\(\sigma^2\)</td>
-                <td>\(s^2\)</td>
-              </tr>
-              <tr>
-                <td>Desvio padrão</td>
-                <td>\(\sigma\)</td>
-                <td>\(s\)</td>
-              </tr>
-              <tr>
-                <td>Proporção</td>
-                <td>\(p\)</td>
-                <td>\(\hat{p}\)</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3>Média populacional e média amostral</h3>
-
-        <div class="grid-2">
-          <div class="concept-card">
-            <h3>Média populacional</h3>
-            <div class="formula">
-              \[
-                \mu=\frac{\sum_{i=1}^{N}x_i}{N}
-              \]
-            </div>
-            <p>
-              Representa a média de todos os valores da população.
-            </p>
-          </div>
-
-          <div class="concept-card">
-            <h3>Média amostral</h3>
-            <div class="formula">
-              \[
-                \bar{x}=\frac{\sum_{i=1}^{n}x_i}{n}
-              \]
-            </div>
-            <p>
-              Representa a média dos valores observados na amostra.
-            </p>
-          </div>
-        </div>
-
-        <h3>Variância amostral</h3>
-        <p>
-          A variância amostral mede a dispersão dos valores da amostra em
-          relação à sua média. Para estimar a variância populacional,
-          utiliza-se geralmente o denominador \(n-1\).
-        </p>
-
-        <div class="formula">
-          \[
-            s^2=\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}
-          \]
-        </div>
-
-        <div class="example">
-          <div class="example-title">Exemplo resolvido</div>
-          <p>
-            Considere uma amostra com os valores 4, 6 e 8.
-            Calcule a média amostral.
-          </p>
-
-          <div class="formula">
-            \[
-              \bar{x}=\frac{4+6+8}{3}
-            \]
-            \[
-              \bar{x}=\frac{18}{3}=6
-            \]
-          </div>
-
-          <p>
-            <strong>Resultado:</strong> a média amostral é igual a 6.
-          </p>
-        </div>
-
-        <div class="note">
-          <p>
-            <strong>Conceito importante:</strong> um estimador é uma regra
-            ou fórmula utilizada para estimar um parâmetro desconhecido.
-            O valor calculado a partir de uma amostra específica é chamado
-            de estimativa.
-          </p>
-        </div>
-      </section>
-
-      <section id="amostragem">
-        <div class="section-heading">
-          <small>04</small>
-          <h2>Métodos de amostragem</h2>
-        </div>
-
-        <p>
-          Os métodos de amostragem definem como os elementos serão selecionados
-          da população. Eles são divididos, de maneira geral, em amostragem
-          probabilística e não probabilística.
-        </p>
-
-        <h3>Amostragem probabilística</h3>
-        <p>
-          Nesse tipo de amostragem, os elementos são selecionados por um
-          mecanismo aleatório, e cada unidade da população possui uma
-          probabilidade conhecida e não nula de seleção.
-        </p>
-
-        <div class="grid-2">
-          <div class="concept-card">
-            <h3>Amostragem aleatória simples</h3>
-            <p>
-              Todos os elementos possuem a mesma probabilidade de serem
-              selecionados, em um processo de seleção aleatória.
-            </p>
-            <p><strong>Exemplo:</strong> sortear 100 nomes de uma lista com todos os estudantes.</p>
-          </div>
-
-          <div class="concept-card">
-            <h3>Amostragem sistemática</h3>
-            <p>
-              Os elementos são selecionados em intervalos regulares,
-              após a escolha aleatória de um ponto inicial.
-            </p>
-            <p><strong>Exemplo:</strong> selecionar cada décimo estudante de uma lista.</p>
-          </div>
-
-          <div class="concept-card">
-            <h3>Amostragem estratificada</h3>
-            <p>
-              A população é dividida em grupos homogêneos chamados estratos.
-              A amostra é selecionada dentro de cada estrato.
-            </p>
-            <p><strong>Exemplo:</strong> selecionar estudantes de cada curso da universidade.</p>
-          </div>
-
-          <div class="concept-card">
-            <h3>Amostragem por conglomerados</h3>
-            <p>
-              A população é dividida em grupos chamados conglomerados.
-              Alguns grupos são selecionados aleatoriamente para participar
-              da pesquisa.
-            </p>
-            <p><strong>Exemplo:</strong> sortear escolas e pesquisar os estudantes das escolas selecionadas.</p>
-          </div>
-        </div>
-
-        <h3>Amostragem não probabilística</h3>
-        <p>
-          Nesse tipo de amostragem, a seleção não é realizada por um mecanismo
-          aleatório com probabilidades conhecidas de inclusão.
-        </p>
-
-        <div class="grid-2">
-          <div class="concept-card">
-            <h3>Por conveniência</h3>
-            <p>
-              Os participantes são escolhidos pela facilidade de acesso
-              ou disponibilidade.
-            </p>
-            <p><strong>Exemplo:</strong> entrevistar pessoas que passam por determinado local.</p>
-          </div>
-
-          <div class="concept-card">
-            <h3>Por julgamento</h3>
-            <p>
-              Os elementos são escolhidos de acordo com critérios ou avaliação
-              do pesquisador.
-            </p>
-            <p><strong>Exemplo:</strong> selecionar profissionais com experiência específica.</p>
-          </div>
-
-          <div class="concept-card">
-            <h3>Por cotas</h3>
-            <p>
-              A amostra é formada para atingir quantidades previamente
-              estabelecidas de determinados grupos.
-            </p>
-            <p><strong>Exemplo:</strong> entrevistar uma quantidade definida de pessoas por faixa etária.</p>
-          </div>
-
-          <div class="concept-card">
-            <h3>Bola de neve</h3>
-            <p>
-              Os participantes iniciais indicam novos participantes,
-              que podem indicar outros.
-            </p>
-            <p><strong>Exemplo:</strong> pesquisas com grupos de difícil acesso.</p>
-          </div>
-        </div>
-
-        <div class="warning">
-          <p>
-            <strong>Atenção:</strong> amostras não probabilísticas podem ser
-            úteis em pesquisas exploratórias e situações específicas, mas
-            exigem cuidado na generalização dos resultados para toda a população.
-          </p>
-        </div>
-      </section>
-
-      <section id="distribuicao">
-        <div class="section-heading">
-          <small>05</small>
-          <h2>Distribuição amostral</h2>
-        </div>
-
-        <p>
-          Uma distribuição amostral é a distribuição de probabilidade de
-          uma estatística, como a média ou a proporção, considerando todas
-          as possíveis amostras de mesmo tamanho retiradas de uma população
-          segundo um plano de amostragem definido.
-        </p>
-
-        <p>
-          Diferentemente da distribuição dos dados individuais, a distribuição
-          amostral descreve como uma estatística varia de uma amostra para outra.
-        </p>
 
         <div class="concept-card">
-          <h3>Distribuição dos dados</h3>
+          <h3>Amostra</h3>
           <p>
-            Representa a variação dos valores individuais observados
-            na população ou em uma amostra.
+            Subconjunto da população selecionado para participar do estudo
+            e fornecer informações.
           </p>
         </div>
 
-        <div class="concept-card" style="margin-top: 14px;">
-          <h3>Distribuição amostral</h3>
+        <div class="concept-card">
+          <h3>Parâmetro</h3>
           <p>
-            Representa a variação de uma estatística calculada em todas
-            as possíveis amostras de determinado tamanho.
+            Medida numérica que descreve uma característica da população,
+            como a média populacional.
           </p>
         </div>
 
-        <div class="example">
-          <div class="example-title">Exemplo ilustrativo</div>
+        <div class="concept-card">
+          <h3>Estatística</h3>
           <p>
-            Imagine uma população de estudantes. Podemos retirar várias
-            amostras de 30 estudantes e calcular a média de horas de estudo
-            de cada amostra.
-          </p>
-          <p>
-            Cada amostra poderá apresentar uma média diferente. O conjunto
-            dessas médias forma uma distribuição amostral da média.
-          </p>
-          <div class="note">
-            <p>
-              <strong>Ideia central:</strong> a distribuição amostral permite
-              estudar a variabilidade das estatísticas e fundamenta os métodos
-              de inferência estatística.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section id="media">
-        <div class="section-heading">
-          <small>06</small>
-          <h2>Distribuição amostral da média</h2>
-        </div>
-
-        <p>
-          A distribuição amostral da média descreve o comportamento das médias
-          obtidas em todas as possíveis amostras de tamanho \(n\) de uma população.
-        </p>
-
-        <h3>Média da distribuição amostral</h3>
-        <p>
-          Quando a amostragem é realizada de forma aleatória e sob as condições
-          usuais, a média da distribuição amostral da média é igual à média
-          populacional.
-        </p>
-
-        <div class="formula">
-          \[
-            E(\bar{X})=\mu
-          \]
-        </div>
-
-        <h3>Desvio padrão da distribuição amostral</h3>
-        <p>
-          O desvio padrão da distribuição amostral da média é chamado de
-          erro padrão da média. Quando as observações são independentes
-          e a variância populacional é conhecida:
-        </p>
-
-        <div class="formula">
-          \[
-            \sigma_{\bar{X}}=\frac{\sigma}{\sqrt{n}}
-          \]
-        </div>
-
-        <p>Em que:</p>
-        <ul>
-          <li>\(\sigma_{\bar{X}}\): erro padrão da média.</li>
-          <li>\(\sigma\): desvio padrão populacional.</li>
-          <li>\(n\): tamanho da amostra.</li>
-        </ul>
-
-        <h3>Quando a população é Normal</h3>
-        <p>
-          Se a população possui distribuição Normal, a média amostral
-          também possui distribuição Normal para qualquer tamanho de
-          amostra, considerando amostragem aleatória e observações
-          independentes.
-        </p>
-
-        <div class="formula">
-          \[
-            \bar{X}\sim N\left(\mu,\frac{\sigma^2}{n}\right)
-          \]
-        </div>
-
-        <div class="example">
-          <div class="example-title">Exemplo resolvido</div>
-          <p>
-            Uma população possui média igual a 80 e desvio padrão igual a 12.
-            São retiradas amostras aleatórias de tamanho 36.
-            Determine a média e o erro padrão da distribuição amostral da média.
-          </p>
-
-          <p><strong>Identificando os dados:</strong></p>
-          <ul>
-            <li>\(\mu=80\)</li>
-            <li>\(\sigma=12\)</li>
-            <li>\(n=36\)</li>
-          </ul>
-
-          <p><strong>1. Média da distribuição amostral:</strong></p>
-          <div class="formula">
-            \[
-              E(\bar{X})=\mu=80
-            \]
-          </div>
-
-          <p><strong>2. Erro padrão:</strong></p>
-          <div class="formula">
-            \[
-              \sigma_{\bar{X}}=\frac{12}{\sqrt{36}}
-            \]
-            \[
-              \sigma_{\bar{X}}=\frac{12}{6}=2
-            \]
-          </div>
-
-          <p>
-            <strong>Resultado:</strong> a distribuição amostral possui média
-            80 e erro padrão igual a 2.
+            Medida calculada a partir dos dados da amostra, utilizada
+            para estimar parâmetros populacionais.
           </p>
         </div>
-      </section>
-
-      <section id="proporcao">
-        <div class="section-heading">
-          <small>07</small>
-          <h2>Distribuição amostral da proporção</h2>
-        </div>
-
-        <p>
-          A proporção amostral é utilizada quando a característica estudada
-          representa uma classificação, como possuir ou não determinada
-          característica, responder sim ou não ou apresentar sucesso ou fracasso.
-        </p>
-
-        <h3>Proporção amostral</h3>
-        <p>
-          A proporção amostral é calculada dividindo o número de elementos
-          com a característica de interesse pelo tamanho total da amostra.
-        </p>
-
-        <div class="formula">
-          \[
-            \hat{p}=\frac{x}{n}
-          \]
-        </div>
-
-        <p>Em que:</p>
-        <ul>
-          <li>\(\hat{p}\): proporção observada na amostra.</li>
-          <li>\(x\): quantidade de elementos com a característica estudada.</li>
-          <li>\(n\): tamanho da amostra.</li>
-        </ul>
-
-        <h3>Média e variância da proporção amostral</h3>
-
-        <div class="formula">
-          \[
-            E(\hat{p})=p
-          \]
-          \[
-            Var(\hat{p})=\frac{p(1-p)}{n}
-          \]
-        </div>
-
-        <h3>Erro padrão da proporção</h3>
-        <div class="formula">
-          \[
-            \sigma_{\hat{p}}=
-            \sqrt{\frac{p(1-p)}{n}}
-          \]
-        </div>
-
-        <p>
-          Quando as condições de aproximação Normal são atendidas,
-          a distribuição amostral da proporção pode ser aproximada
-          por uma distribuição Normal.
-        </p>
-
-        <div class="note">
-          <p>
-            <strong>Condição usual de aproximação:</strong> é comum verificar
-            se \(np\) e \(n(1-p)\) são suficientemente grandes. Um critério
-            frequentemente utilizado é que ambos sejam pelo menos iguais a 5,
-            embora alguns materiais adotem o valor 10.
-          </p>
-        </div>
-
-        <div class="example">
-          <div class="example-title">Exemplo resolvido</div>
-          <p>
-            Em uma população, 60% dos indivíduos possuem determinada
-            característica. Uma amostra aleatória de 100 indivíduos
-            é selecionada. Calcule o erro padrão da proporção amostral.
-          </p>
-
-          <p><strong>Identificando os dados:</strong></p>
-          <ul>
-            <li>\(p=0,60\)</li>
-            <li>\(1-p=0,40\)</li>
-            <li>\(n=100\)</li>
-          </ul>
-
-          <div class="formula">
-            \[
-              \sigma_{\hat{p}}=
-              \sqrt{\frac{0,60\cdot0,40}{100}}
-            \]
-            \[
-              \sigma_{\hat{p}}=
-              \sqrt{0,0024}
-            \]
-            \[
-              \sigma_{\hat{p}}\approx0,049
-            \]
-          </div>
-
-          <p>
-            <strong>Resultado:</strong> o erro padrão da proporção é
-            aproximadamente 0,049, ou 4,9 pontos percentuais.
-          </p>
-        </div>
-      </section>
-
-      <section id="erro">
-        <div class="section-heading">
-          <small>08</small>
-          <h2>Erro padrão</h2>
-        </div>
-
-        <p>
-          O erro padrão mede a variabilidade de uma estatística entre
-          diferentes amostras. Ele indica o quanto uma estimativa tende
-          a variar de uma amostra para outra.
-        </p>
-
-        <p>
-          Não deve ser confundido com o desvio padrão dos dados:
-          o desvio padrão descreve a dispersão dos valores individuais,
-          enquanto o erro padrão descreve a dispersão de uma estatística
-          amostral.
-        </p>
-
-        <div class="grid-2">
-          <div class="concept-card">
-            <h3>Desvio padrão</h3>
-            <p>
-              Mede a dispersão dos valores individuais em relação à média.
-            </p>
-          </div>
-
-          <div class="concept-card">
-            <h3>Erro padrão</h3>
-            <p>
-              Mede a variabilidade de uma estatística, como a média,
-              entre diferentes amostras.
-            </p>
-          </div>
-        </div>
-
-        <h3>Erro padrão da média</h3>
-        <div class="formula">
-          \[
-            EP(\bar{X})=\frac{\sigma}{\sqrt{n}}
-          \]
-        </div>
-
-        <p>
-          Quando o desvio padrão populacional é desconhecido, utiliza-se
-          frequentemente o desvio padrão amostral:
-        </p>
-
-        <div class="formula">
-          \[
-            EP(\bar{X})\approx\frac{s}{\sqrt{n}}
-          \]
-        </div>
-
-        <h3>Correção para população finita</h3>
-        <p>
-          Quando a amostragem é realizada sem reposição em uma população
-          finita e a fração amostral é relevante, pode ser necessário
-          aplicar o fator de correção para população finita.
-        </p>
-
-        <div class="formula">
-          \[
-            FPC=\sqrt{\frac{N-n}{N-1}}
-          \]
-        </div>
-
-        <p>
-          Assim, o erro padrão da média, com a correção, pode ser escrito como:
-        </p>
-
-        <div class="formula">
-          \[
-            EP(\bar{X})=
-            \frac{\sigma}{\sqrt{n}}
-            \sqrt{\frac{N-n}{N-1}}
-          \]
-        </div>
-
-        <p>Em que:</p>
-        <ul>
-          <li>\(N\): tamanho da população.</li>
-          <li>\(n\): tamanho da amostra.</li>
-          <li>\(FPC\): fator de correção para população finita.</li>
-        </ul>
-
-        <div class="warning">
-          <p>
-            <strong>Atenção:</strong> a correção para população finita
-            é aplicável em situações de amostragem sem reposição.
-            Em amostras pequenas em relação à população, seu efeito
-            pode ser desprezível.
-          </p>
-        </div>
-
-        <div class="example">
-          <div class="example-title">Exemplo resolvido</div>
-          <p>
-            Uma população possui desvio padrão igual a 20.
-            Uma amostra de tamanho 100 é selecionada.
-            Determine o erro padrão da média.
-          </p>
-
-          <div class="formula">
-            \[
-              EP(\bar{X})=\frac{20}{\sqrt{100}}
-            \]
-            \[
-              EP(\bar{X})=\frac{20}{10}=2
-            \]
-          </div>
-
-          <p>
-            <strong>Resultado:</strong> o erro padrão da média é igual a 2.
-          </p>
-        </div>
-
-        <div class="note">
-          <p>
-            <strong>Relação com o tamanho da amostra:</strong> quanto maior
-            o tamanho da amostra, menor tende a ser o erro padrão, desde
-            que as demais condições permaneçam iguais.
-          </p>
-        </div>
-      </section>
-
-      <section id="clt">
-        <div class="section-heading">
-          <small>09</small>
-          <h2>Teorema Central do Limite</h2>
-        </div>
-
-        <p>
-          O Teorema Central do Limite (TCL) é um dos resultados fundamentais
-          da Estatística. Ele estabelece que, sob condições gerais,
-          a distribuição amostral da média tende a se aproximar de uma
-          distribuição Normal à medida que o tamanho da amostra aumenta,
-          mesmo quando a população original não possui distribuição Normal.
-        </p>
-
-        <div class="formula">
-          <span class="formula-label">Padronização da média amostral</span>
-          \[
-            Z=\frac{\bar{X}-\mu}{\sigma/\sqrt{n}}
-          \]
-        </div>
-
-        <p>
-          Em que:
-        </p>
-        <ul>
-          <li>\(\bar{X}\): média amostral.</li>
-          <li>\(\mu\): média populacional.</li>
-          <li>\(\sigma\): desvio padrão populacional.</li>
-          <li>\(n\): tamanho da amostra.</li>
-          <li>\(Z\): variável padronizada.</li>
-        </ul>
-
-        <h3>Principais características</h3>
-        <ul>
-          <li>A média da distribuição amostral da média é igual a \(\mu\).</li>
-          <li>O erro padrão da média é \(\sigma/\sqrt{n}\), sob as condições usuais de independência.</li>
-          <li>À medida que o tamanho da amostra aumenta, a distribuição da média tende à Normal.</li>
-          <li>A aproximação pode ser utilizada mesmo quando a população não é Normal, desde que as condições do teorema sejam atendidas.</li>
-        </ul>
-
-        <div class="note">
-          <p>
-            <strong>Importante:</strong> não existe um tamanho mínimo universal
-            que garanta a aproximação Normal. A qualidade da aproximação depende
-            da distribuição populacional e de suas características.
-            Distribuições muito assimétricas ou com caudas pesadas podem exigir
-            amostras maiores.
-          </p>
-        </div>
-
-        <div class="example">
-          <div class="example-title">Exemplo resolvido</div>
-          <p>
-            Uma população possui média 50 e desvio padrão 12.
-            São selecionadas amostras de tamanho 36.
-            Determine o escore Z associado a uma média amostral igual a 54.
-          </p>
-
-          <p><strong>Identificando os valores:</strong></p>
-          <ul>
-            <li>\(\mu=50\)</li>
-            <li>\(\sigma=12\)</li>
-            <li>\(n=36\)</li>
-            <li>\(\bar{x}=54\)</li>
-          </ul>
-
-          <p><strong>1. Calculando o erro padrão:</strong></p>
-          <div class="formula">
-            \[
-              EP(\bar{X})=\frac{12}{\sqrt{36}}
-            \]
-            \[
-              EP(\bar{X})=2
-            \]
-          </div>
-
-          <p><strong>2. Calculando o escore Z:</strong></p>
-          <div class="formula">
-            \[
-              Z=\frac{54-50}{2}
-            \]
-            \[
-              Z=\frac{4}{2}=2
-            \]
-          </div>
-
-          <p>
-            <strong>Resultado:</strong> a média amostral 54 está a
-            2 erros padrão acima da média populacional.
-          </p>
-        </div>
-
-        <h3>Aplicações do Teorema Central do Limite</h3>
-        <ul>
-          <li>Estimar médias populacionais a partir de amostras.</li>
-          <li>Construir intervalos de confiança.</li>
-          <li>Realizar testes de hipóteses.</li>
-          <li>Compreender a variabilidade das estimativas amostrais.</li>
-          <li>Fundamentar procedimentos de inferência estatística.</li>
-        </ul>
-      </section>
-
-      <section id="revisao">
-        <div class="section-heading">
-          <small>10</small>
-          <h2>Checklist de revisão</h2>
-        </div>
-
-        <div class="card">
-          <p>Antes de avançar, verifique se você consegue:</p>
-          <ul class="checklist">
-            <li>Diferenciar população, amostra, censo e unidade amostral.</li>
-            <li>Reconhecer parâmetros populacionais e estatísticas amostrais.</li>
-            <li>Calcular média e variância amostrais.</li>
-            <li>Diferenciar amostragem probabilística e não probabilística.</li>
-            <li>Identificar amostragem aleatória simples, sistemática, estratificada e por conglomerados.</li>
-            <li>Compreender o conceito de distribuição amostral.</li>
-            <li>Interpretar a distribuição amostral da média.</li>
-            <li>Calcular a proporção amostral e seu erro padrão.</li>
-            <li>Diferenciar desvio padrão e erro padrão.</li>
-            <li>Reconhecer quando utilizar a correção para população finita.</li>
-            <li>Explicar o Teorema Central do Limite.</li>
-            <li>Calcular o escore Z de uma média amostral.</li>
-          </ul>
-        </div>
-      </section>
-
-      <div class="next-module">
-        <div>
-          <div class="eyebrow">Próximo conteúdo</div>
-          <h3>Módulo 05 — Inferência Estatística</h3>
-          <p>Estimação, intervalos de confiança e testes de hipóteses.</p>
-        </div>
-        <a href="../05-inferencia-estatistica/">
-          Próximo módulo →
-        </a>
       </div>
 
-      <div class="footer">
-        <p>Probabilidade e Estatística · Universidade Federal do Ceará — Campus de Crateús</p>
-        <p>Material de apoio acadêmico</p>
+      <div class="formula">
+        <div class="formula-label">Exemplo de notação</div>
+        \[
+          \mu = \text{média populacional}
+          \qquad
+          \bar{x} = \text{média amostral}
+        \]
       </div>
 
-    </main>
-  </div>
+      <div class="note">
+        <strong>Ideia central:</strong>
+        a amostra deve representar adequadamente a população para que
+        as conclusões obtidas sejam confiáveis.
+      </div>
+    </section>
+
+    <section id="populacao-amostra">
+      <div class="section-heading">
+        <h2>03. População e amostra na prática</h2>
+      </div>
+
+      <p>
+        A definição correta da população é uma etapa fundamental de qualquer
+        pesquisa estatística. A população deve ser delimitada de acordo com
+        o objetivo do estudo, considerando elementos, local e período.
+      </p>
+
+      <div class="example">
+        <div class="example-title">Exemplo aplicado</div>
+        <p>
+          Uma universidade deseja investigar o tempo médio diário de estudo
+          de seus estudantes.
+        </p>
+        <ul>
+          <li><strong>População:</strong> todos os estudantes da universidade.</li>
+          <li><strong>Amostra:</strong> 200 estudantes selecionados para responder à pesquisa.</li>
+          <li><strong>Parâmetro:</strong> verdadeiro tempo médio diário de estudo de todos os estudantes.</li>
+          <li><strong>Estatística:</strong> média do tempo de estudo calculada com os 200 participantes.</li>
+        </ul>
+      </div>
+
+      <div class="warning">
+        <strong>Atenção:</strong>
+        uma amostra numericamente grande não é necessariamente representativa.
+        O processo de seleção também influencia a qualidade dos resultados.
+      </div>
+    </section>
+
+    <section id="tipos-amostragem">
+      <div class="section-heading">
+        <h2>04. Tipos de amostragem</h2>
+      </div>
+
+      <p>
+        Os métodos de amostragem podem ser classificados em probabilísticos
+        e não probabilísticos. A principal diferença está na existência
+        de mecanismos conhecidos de seleção dos elementos.
+      </p>
+
+      <h3>4.1 Amostragem probabilística</h3>
+
+      <p>
+        Na amostragem probabilística, os elementos são selecionados por
+        mecanismos aleatórios, de modo que suas probabilidades de seleção
+        possam ser conhecidas.
+      </p>
+
+      <div class="card">
+        <h3>Amostragem aleatória simples</h3>
+        <p>
+          Todos os elementos da população possuem a mesma probabilidade
+          de serem selecionados em um sorteio simples.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Amostragem sistemática</h3>
+        <p>
+          Os elementos são selecionados em intervalos regulares após
+          a escolha aleatória de um ponto inicial.
+        </p>
+        <div class="formula">
+          \[
+            k = \frac{N}{n}
+          \]
+        </div>
+        <p>
+          Em que \(N\) representa o tamanho da população, \(n\) o tamanho
+          da amostra e \(k\) o intervalo de seleção.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Amostragem estratificada</h3>
+        <p>
+          A população é dividida em grupos homogêneos chamados estratos.
+          Em seguida, são selecionados elementos de cada estrato.
+        </p>
+        <div class="formula">
+          \[
+            n_h = n \cdot \frac{N_h}{N}
+          \]
+        </div>
+        <p>
+          Na alocação proporcional, \(N_h\) é o tamanho do estrato,
+          \(N\) é o tamanho da população e \(n\) é o tamanho total
+          da amostra.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Amostragem por conglomerados</h3>
+        <p>
+          A população é dividida em grupos naturais, chamados conglomerados.
+          Alguns grupos são selecionados aleatoriamente e seus elementos
+          são investigados, conforme o planejamento da pesquisa.
+        </p>
+      </div>
+
+      <h3>4.2 Amostragem não probabilística</h3>
+
+      <p>
+        Nesse tipo de amostragem, a seleção não depende de um mecanismo
+        aleatório com probabilidades conhecidas para todos os elementos.
+      </p>
+
+      <div class="grid-2">
+        <div class="concept-card">
+          <h3>Por conveniência</h3>
+          <p>
+            Seleciona participantes de acordo com a facilidade de acesso.
+          </p>
+        </div>
+
+        <div class="concept-card">
+          <h3>Por julgamento</h3>
+          <p>
+            A seleção é realizada com base na avaliação do pesquisador.
+          </p>
+        </div>
+
+        <div class="concept-card">
+          <h3>Por cotas</h3>
+          <p>
+            Os participantes são selecionados para preencher quantidades
+            previamente estabelecidas em determinados grupos.
+          </p>
+        </div>
+
+        <div class="concept-card">
+          <h3>Bola de neve</h3>
+          <p>
+            Participantes iniciais indicam outros participantes,
+            ampliando gradualmente o grupo pesquisado.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Método</th>
+              <th>Característica principal</th>
+              <th>Classificação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Aleatória simples</td>
+              <td>Sorteio dos elementos</td>
+              <td>Probabilística</td>
+            </tr>
+            <tr>
+              <td>Sistemática</td>
+              <td>Intervalos regulares</td>
+              <td>Probabilística</td>
+            </tr>
+            <tr>
+              <td>Estratificada</td>
+              <td>Seleção em estratos</td>
+              <td>Probabilística</td>
+            </tr>
+            <tr>
+              <td>Conglomerados</td>
+              <td>Seleção de grupos</td>
+              <td>Probabilística</td>
+            </tr>
+            <tr>
+              <td>Conveniência</td>
+              <td>Facilidade de acesso</td>
+              <td>Não probabilística</td>
+            </tr>
+            <tr>
+              <td>Bola de neve</td>
+              <td>Indicações entre participantes</td>
+              <td>Não probabilística</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tamanho-amostra">
+      <div class="section-heading">
+        <h2>05. Tamanho da amostra</h2>
+      </div>
+
+      <p>
+        O tamanho da amostra corresponde à quantidade de elementos
+        que serão investigados. Sua determinação depende do objetivo
+        da pesquisa, da variabilidade dos dados, do nível de confiança
+        desejado e da margem de erro tolerada.
+      </p>
+
+      <div class="grid-2">
+        <div class="concept-card">
+          <h3>Nível de confiança</h3>
+          <p>
+            Indica o nível de confiança associado ao procedimento
+            de estimação, como 90%, 95% ou 99%.
+          </p>
+        </div>
+
+        <div class="concept-card">
+          <h3>Margem de erro</h3>
+          <p>
+            Representa a precisão desejada para a estimativa,
+            expressa como uma tolerância em torno do valor estimado.
+          </p>
+        </div>
+
+        <div class="concept-card">
+          <h3>Variabilidade</h3>
+          <p>
+            Quanto maior a dispersão dos dados, maior tende a ser
+            a amostra necessária para obter determinada precisão.
+          </p>
+        </div>
+
+        <div class="concept-card">
+          <h3>Tamanho da população</h3>
+          <p>
+            Em populações finitas, o tamanho total pode influenciar
+            o cálculo da amostra, especialmente quando a fração
+            amostral é relevante.
+          </p>
+        </div>
+      </div>
+
+      <h3>5.1 Dimensionamento para estimar uma proporção</h3>
+
+      <p>
+        Para uma população suficientemente grande, uma expressão
+        frequentemente utilizada é:
+      </p>
+
+      <div class="formula">
+        \[
+          n_0 = \frac{z^2 \cdot p \cdot (1-p)}{E^2}
+        \]
+      </div>
+
+      <p>Em que:</p>
+      <ul>
+        <li>\(n_0\): tamanho inicial estimado da amostra;</li>
+        <li>\(z\): valor crítico associado ao nível de confiança;</li>
+        <li>\(p\): proporção esperada de ocorrência;</li>
+        <li>\(1-p\): proporção complementar;</li>
+        <li>\(E\): margem de erro desejada.</li>
+      </ul>
+
+      <p>
+        Quando a proporção é desconhecida, utiliza-se frequentemente
+        \(p=0,5\), pois essa escolha produz a maior variabilidade
+        para uma proporção.
+      </p>
+
+      <h3>5.2 Correção para população finita</h3>
+
+      <p>
+        Quando a população possui tamanho conhecido e a amostra representa
+        uma parcela relevante dela, pode ser aplicada a correção:
+      </p>
+
+      <div class="formula">
+        \[
+          n = \frac{N \cdot n_0}{N+n_0-1}
+        \]
+      </div>
+
+      <p>
+        Em que \(N\) é o tamanho da população e \(n_0\) é o tamanho
+        inicial calculado para uma população grande.
+      </p>
+
+      <div class="warning">
+        <strong>Importante:</strong>
+        essas expressões pressupõem condições específicas de amostragem
+        e planejamento. O cálculo deve considerar o método de seleção,
+        possíveis perdas de participantes e o tipo de estimativa desejada.
+      </div>
+    </section>
+
+    <section id="distribuicao-amostral">
+      <div class="section-heading">
+        <h2>06. Distribuições amostrais</h2>
+      </div>
+
+      <p>
+        Uma distribuição amostral descreve o comportamento de uma
+        estatística quando consideramos todas as amostras possíveis
+        de determinado tamanho, retiradas de uma mesma população
+        segundo um plano de amostragem.
+      </p>
+
+      <p>
+        Por exemplo, se diferentes amostras forem retiradas de uma
+        população e a média de cada uma for calculada, teremos
+        uma distribuição das médias amostrais.
+      </p>
+
+      <div class="card">
+        <h3>Distribuição amostral da média</h3>
+        <p>
+          É a distribuição de probabilidade dos valores que a média
+          amostral pode assumir em amostras de tamanho fixo.
+        </p>
+        <div class="formula">
+          \[
+            \bar{X} = \frac{X_1+X_2+\cdots+X_n}{n}
+          \]
+        </div>
+      </div>
+
+      <h3>6.1 Média da distribuição amostral</h3>
+
+      <p>
+        Quando a amostragem é realizada de forma adequada, sob as
+        condições usuais de amostragem aleatória, a média amostral
+        é um estimador não viesado da média populacional.
+      </p>
+
+      <div class="formula">
+        \[
+          E(\bar{X}) = \mu
+        \]
+      </div>
+
+      <h3>6.2 Variância da distribuição amostral</h3>
+
+      <p>
+        Para observações independentes e identicamente distribuídas,
+        com variância populacional finita:
+      </p>
+
+      <div class="formula">
+        \[
+          Var(\bar{X}) = \frac{\sigma^2}{n}
+        \]
+      </div>
+
+      <p>
+        O aumento do tamanho da amostra reduz a variabilidade
+        da média amostral.
+      </p>
+
+      <div class="note">
+        <strong>Interpretação:</strong>
+        médias calculadas em amostras maiores tendem a apresentar
+        menor dispersão em torno da média populacional.
+      </div>
+    </section>
+
+    <section id="teorema-central">
+      <div class="section-heading">
+        <h2>07. Teorema Central do Limite</h2>
+      </div>
+
+      <p>
+        O Teorema Central do Limite (TCL) é um dos resultados fundamentais
+        da Estatística. Ele estabelece que, sob condições adequadas,
+        a distribuição da média amostral, devidamente padronizada,
+        aproxima-se de uma distribuição normal à medida que o tamanho
+        da amostra aumenta.
+      </p>
+
+      <div class="formula">
+        \[
+          Z = \frac{\bar{X}-\mu}{\sigma/\sqrt{n}}
+        \]
+      </div>
+
+      <p>
+        Para amostras suficientemente grandes, essa variável padronizada
+        possui distribuição aproximadamente normal padrão:
+      </p>
+
+      <div class="formula">
+        \[
+          Z \approx N(0,1)
+        \]
+      </div>
+
+      <div class="card">
+        <h3>Condições e interpretação</h3>
+        <ul>
+          <li>As observações devem atender às condições de independência ou ao plano de amostragem utilizado.</li>
+          <li>A população deve possuir variância finita para a formulação clássica.</li>
+          <li>O tamanho necessário para uma boa aproximação depende da distribuição original dos dados.</li>
+          <li>Uma população já normalmente distribuída permite que a média amostral tenha distribuição normal para qualquer tamanho de amostra, sob as condições usuais.</li>
+        </ul>
+      </div>
+
+      <div class="warning">
+        <strong>Atenção:</strong>
+        não existe um tamanho único que garanta uma aproximação normal
+        adequada em todos os problemas. Distribuições muito assimétricas
+        ou com valores extremos podem exigir amostras maiores.
+      </div>
+    </section>
+
+    <section id="erro-padrao">
+      <div class="section-heading">
+        <h2>08. Erro padrão</h2>
+      </div>
+
+      <p>
+        O erro padrão mede a variabilidade de uma estatística entre
+        diferentes amostras. Ele indica o quanto os valores da estatística
+        tendem a variar em torno do parâmetro que estimam.
+      </p>
+
+      <h3>8.1 Erro padrão da média</h3>
+
+      <div class="formula">
+        \[
+          EP(\bar{X}) = \frac{\sigma}{\sqrt{n}}
+        \]
+      </div>
+
+      <p>
+        Quando o desvio padrão populacional é desconhecido, utiliza-se
+        o desvio padrão amostral para estimar o erro padrão:
+      </p>
+
+      <div class="formula">
+        \[
+          \widehat{EP}(\bar{X}) = \frac{s}{\sqrt{n}}
+        \]
+      </div>
+
+      <h3>8.2 Correção para população finita</h3>
+
+      <p>
+        Em amostragem aleatória simples sem reposição, pode-se utilizar
+        o fator de correção para população finita:
+      </p>
+
+      <div class="formula">
+        \[
+          FPC = \sqrt{\frac{N-n}{N-1}}
+        \]
+      </div>
+
+      <p>
+        Assim, o erro padrão da média fica:
+      </p>
+
+      <div class="formula">
+        \[
+          EP(\bar{X}) =
+          \frac{\sigma}{\sqrt{n}}
+          \sqrt{\frac{N-n}{N-1}}
+        \]
+      </div>
+
+      <div class="note">
+        <strong>Diferença importante:</strong>
+        desvio padrão descreve a dispersão dos valores individuais;
+        erro padrão descreve a variabilidade de uma estatística
+        entre diferentes amostras.
+      </div>
+    </section>
+
+    <section id="proporcoes">
+      <div class="section-heading">
+        <h2>09. Distribuição amostral da proporção</h2>
+      </div>
+
+      <p>
+        A proporção amostral representa a fração de elementos da amostra
+        que apresenta determinada característica.
+      </p>
+
+      <div class="formula">
+        \[
+          \hat{p} = \frac{x}{n}
+        \]
+      </div>
+
+      <p>
+        Em que \(x\) é o número de elementos que apresentam a característica
+        estudada e \(n\) é o tamanho da amostra.
+      </p>
+
+      <h3>9.1 Média e variância</h3>
+
+      <div class="formula">
+        \[
+          E(\hat{p}) = p
+        \]
+        \[
+          Var(\hat{p}) = \frac{p(1-p)}{n}
+        \]
+      </div>
+
+      <h3>9.2 Erro padrão da proporção</h3>
+
+      <div class="formula">
+        \[
+          EP(\hat{p}) =
+          \sqrt{\frac{p(1-p)}{n}}
+        \]
+      </div>
+
+      <p>
+        Na prática, quando \(p\) é desconhecido, ele pode ser estimado
+        pela proporção amostral \(\hat{p}\), conforme o procedimento
+        estatístico adotado.
+      </p>
+
+      <div class="warning">
+        <strong>Condição de aproximação normal:</strong>
+        para utilizar a aproximação normal da proporção amostral,
+        é necessário que o número esperado de sucessos e fracassos
+        seja suficientemente grande, conforme os critérios do método.
+      </div>
+    </section>
+
+    <section id="exemplos">
+      <div class="section-heading">
+        <h2>10. Exemplos resolvidos</h2>
+      </div>
+
+      <div class="example">
+        <div class="example-title">Exemplo 1 — Amostragem sistemática</div>
+        <p>
+          Uma escola possui 1.000 estudantes e deseja selecionar
+          uma amostra de 100 estudantes por amostragem sistemática.
+          Determine o intervalo de seleção.
+        </p>
+
+        <p><strong>Resolução:</strong></p>
+
+        <div class="formula">
+          \[
+            k = \frac{N}{n} = \frac{1000}{100} = 10
+          \]
+        </div>
+
+        <p>
+          Portanto, após sortear um ponto inicial entre os primeiros
+          10 elementos, seleciona-se um estudante a cada 10 posições.
+        </p>
+
+        <p><strong>Resposta:</strong> o intervalo de seleção é 10.</p>
+      </div>
+
+      <div class="example">
+        <div class="example-title">Exemplo 2 — Média amostral e erro padrão</div>
+        <p>
+          Uma população possui média igual a 80 e desvio padrão igual
+          a 12. Considere amostras aleatórias de tamanho 36.
+          Determine a média e o erro padrão da distribuição amostral
+          da média.
+        </p>
+
+        <p><strong>Resolução:</strong></p>
+
+        <div class="formula">
+          \[
+            E(\bar{X}) = \mu = 80
+          \]
+        </div>
+
+        <div class="formula">
+          \[
+            EP(\bar{X}) =
+            \frac{12}{\sqrt{36}} =
+            \frac{12}{6} = 2
+          \]
+        </div>
+
+        <p>
+          <strong>Resposta:</strong> a média da distribuição amostral
+          é 80 e o erro padrão é 2.
+        </p>
+      </div>
+
+      <div class="example">
+        <div class="example-title">Exemplo 3 — Proporção amostral</div>
+        <p>
+          Em uma pesquisa com 200 pessoas, 120 afirmaram utilizar
+          determinado serviço. Calcule a proporção amostral.
+        </p>
+
+        <p><strong>Resolução:</strong></p>
+
+        <div class="formula">
+          \[
+            \hat{p} = \frac{120}{200} = 0,60
+          \]
+        </div>
+
+        <p>
+          Convertendo para porcentagem:
+        </p>
+
+        <div class="formula">
+          \[
+            0,60 \times 100 = 60\%
+          \]
+        </div>
+
+        <p>
+          <strong>Resposta:</strong> a proporção amostral é 0,60,
+          ou seja, 60% dos participantes.
+        </p>
+      </div>
+
+      <div class="example">
+        <div class="example-title">Exemplo 4 — Erro padrão de uma proporção</div>
+        <p>
+          Considere uma população com proporção esperada de 0,60
+          e amostras de tamanho 200. Calcule o erro padrão da
+          proporção amostral.
+        </p>
+
+        <p><strong>Resolução:</strong></p>
+
+        <div class="formula">
+          \[
+            EP(\hat{p}) =
+            \sqrt{\frac{0,60(1-0,60)}{200}}
+          \]
+        </div>
+
+        <div class="formula">
+          \[
+            EP(\hat{p}) =
+            \sqrt{\frac{0,24}{200}}
+            \approx 0,0346
+          \]
+        </div>
+
+        <p>
+          <strong>Resposta:</strong> o erro padrão é aproximadamente
+          0,0346, ou 3,46 pontos percentuais.
+        </p>
+      </div>
+    </section>
+
+    <section id="revisao">
+      <div class="section-heading">
+        <h2>11. Revisão do módulo</h2>
+      </div>
+
+      <div class="card">
+        <p>Antes de avançar, verifique se você consegue:</p>
+        <ul class="checklist">
+          <li>Explicar a diferença entre população e amostra.</li>
+          <li>Diferenciar parâmetro e estatística.</li>
+          <li>Identificar métodos probabilísticos e não probabilísticos.</li>
+          <li>Explicar como funciona a amostragem aleatória simples, sistemática, estratificada e por conglomerados.</li>
+          <li>Reconhecer os fatores que influenciam o tamanho da amostra.</li>
+          <li>Definir distribuição amostral.</li>
+          <li>Calcular a média e o erro padrão da distribuição amostral da média.</li>
+          <li>Explicar o Teorema Central do Limite.</li>
+          <li>Calcular uma proporção amostral e seu erro padrão.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="next-module">
+      <div>
+        <strong>Próximo módulo: Inferência Estatística</strong>
+        <p>Intervalos de confiança, estimação e testes de hipóteses.</p>
+      </div>
+      <a href="../05-inferencia-estatistica/">Acessar módulo 05 →</a>
+    </div>
+
+    <div style="margin-top: 18px; text-align: right;">
+      <a href="../03-variaveis-e-distribuicoes/">← Módulo anterior</a>
+    </div>
+
+  </main>
+</div>
+
+<footer class="footer">
+  <p>Probabilidade e Estatística · Material acadêmico de apoio</p>
+  <p>Universidade Federal do Ceará — Campus de Crateús</p>
+  <a href="../index.html">Voltar à página inicial</a>
+</footer>
 
 </body>
 </html>
