@@ -1,0 +1,945 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Módulo 01 - Introdução e Estatística Descritiva. Material de estudo de Probabilidade e Estatística.">
+  <title>Módulo 01 | Estatística Descritiva</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111c2e;
+      --surface-2: #17243a;
+      --border: #263750;
+      --primary: #78a9f5;
+      --primary-soft: rgba(120,169,245,.12);
+      --text: #e6edf7;
+      --muted: #9aaac0;
+      --green: #65d6a0;
+      --yellow: #f1c777;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.75;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: #a8caff;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(11,17,32,.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1250px;
+      margin: auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand {
+      font-weight: 800;
+      color: var(--text);
+      font-size: 15px;
+    }
+
+    .brand span {
+      color: var(--primary);
+    }
+
+    .back-link {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .layout {
+      max-width: 1250px;
+      margin: auto;
+      padding: 35px 24px 70px;
+      display: grid;
+      grid-template-columns: 245px minmax(0, 1fr);
+      gap: 38px;
+      align-items: start;
+    }
+
+    aside {
+      position: sticky;
+      top: 85px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 18px;
+    }
+
+    .menu-title {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .menu {
+      list-style: none;
+    }
+
+    .menu li {
+      margin: 5px 0;
+    }
+
+    .menu a {
+      display: block;
+      padding: 8px 10px;
+      color: var(--muted);
+      font-size: 12px;
+      border-radius: 8px;
+      line-height: 1.5;
+    }
+
+    .menu a:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    main {
+      min-width: 0;
+    }
+
+    .breadcrumb {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 22px;
+    }
+
+    .hero {
+      padding: 35px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 90% 10%, rgba(120,169,245,.16), transparent 35%),
+        var(--surface);
+      margin-bottom: 30px;
+    }
+
+    .eyebrow {
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(27px, 4vw, 39px);
+      line-height: 1.2;
+      letter-spacing: -1.2px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 680px;
+      font-size: 14px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 23px;
+    }
+
+    .tag {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(120,169,245,.2);
+      border-radius: 30px;
+      padding: 5px 12px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    section {
+      margin-bottom: 35px;
+      scroll-margin-top: 90px;
+    }
+
+    .section-heading {
+      margin-bottom: 17px;
+    }
+
+    .section-heading small {
+      display: block;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
+      font-size: 10px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    h2 {
+      font-size: 23px;
+      letter-spacing: -.5px;
+      line-height: 1.35;
+    }
+
+    h3 {
+      font-size: 16px;
+      margin: 22px 0 9px;
+      color: var(--text);
+    }
+
+    p {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 10px 0;
+    }
+
+    ul, ol {
+      color: var(--muted);
+      padding-left: 22px;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+
+    li {
+      margin: 5px 0;
+    }
+
+    strong {
+      color: var(--text);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 23px;
+      margin: 15px 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 15px;
+    }
+
+    .concept-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 19px;
+    }
+
+    .concept-card h3 {
+      margin-top: 0;
+      color: var(--primary);
+    }
+
+    .formula {
+      background: #0d1728;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      border-radius: 9px;
+      padding: 18px;
+      margin: 17px 0;
+      overflow-x: auto;
+      color: var(--text);
+    }
+
+    .formula-label {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+    }
+
+    .note {
+      background: var(--primary-soft);
+      border: 1px solid rgba(120,169,245,.22);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin: 17px 0;
+    }
+
+    .note p {
+      margin: 0;
+      color: var(--text);
+    }
+
+    .warning {
+      background: rgba(241,199,119,.08);
+      border: 1px solid rgba(241,199,119,.22);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin: 17px 0;
+    }
+
+    .warning p {
+      color: var(--text);
+      margin: 0;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 17px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 430px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 11px 13px;
+      text-align: left;
+    }
+
+    th {
+      color: var(--primary);
+      background: var(--surface-2);
+    }
+
+    td {
+      color: var(--muted);
+    }
+
+    .example {
+      border: 1px solid rgba(101,214,160,.25);
+      background: rgba(101,214,160,.045);
+      border-radius: var(--radius);
+      padding: 21px;
+      margin: 18px 0;
+    }
+
+    .example-title {
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .example p {
+      color: var(--text);
+    }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+    }
+
+    .checklist li::before {
+      content: "✓";
+      color: var(--green);
+      font-weight: 800;
+      margin-right: 10px;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 25px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .next-module {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin: 30px 0;
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    @media (max-width: 850px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      aside {
+        position: static;
+      }
+
+      .menu {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0,1fr));
+        gap: 3px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .topbar-inner {
+        padding: 12px 16px;
+      }
+
+      .layout {
+        padding: 22px 15px 45px;
+      }
+
+      .hero {
+        padding: 24px 20px;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      h2 {
+        font-size: 20px;
+      }
+
+      .menu {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">∑ <span>Probabilidade</span> e Estatística</a>
+    <a class="back-link" href="../index.html">← Página inicial</a>
+  </div>
+</header>
+
+<div class="layout">
+
+  <aside>
+    <div class="menu-title">Nesta unidade</div>
+    <ul class="menu">
+      <li><a href="#inicio">Visão geral</a></li>
+      <li><a href="#introducao">01. Introdução</a></li>
+      <li><a href="#populacao">02. População e amostra</a></li>
+      <li><a href="#momentos">03. Momentos amostrais</a></li>
+      <li><a href="#tendencia">04. Tendência central</a></li>
+      <li><a href="#dispersao">05. Dispersão</a></li>
+      <li><a href="#forma">06. Medidas de forma</a></li>
+      <li><a href="#graficos">07. Representação gráfica</a></li>
+      <li><a href="#revisao">Revisão da unidade</a></li>
+    </ul>
+  </aside>
+
+  <main>
+
+    <div class="breadcrumb">
+      Início / Conteúdos / Módulo 01
+    </div>
+
+    <header class="hero" id="inicio">
+      <div class="eyebrow">Módulo 01 · Fundamentos estatísticos</div>
+      <h1>Introdução e Estatística Descritiva</h1>
+      <p>
+        Aprenda a organizar, resumir e interpretar conjuntos de dados.
+        Conheça as principais medidas estatísticas e compreenda como
+        transformar observações em informações.
+      </p>
+      <div class="hero-meta">
+        <span class="tag">Estatística descritiva</span>
+        <span class="tag">Medidas de resumo</span>
+        <span class="tag">Visualização de dados</span>
+      </div>
+    </header>
+
+    <section>
+      <div class="section-heading">
+        <small>Apresentação</small>
+        <h2>Objetivos de aprendizagem</h2>
+      </div>
+      <div class="card">
+        <p>Ao concluir esta unidade, você deverá ser capaz de:</p>
+        <ul class="checklist">
+          <li>Compreender os conceitos básicos de Estatística Descritiva.</li>
+          <li>Distinguir população e amostra.</li>
+          <li>Calcular e interpretar medidas de tendência central.</li>
+          <li>Calcular e interpretar medidas de dispersão.</li>
+          <li>Compreender assimetria e curtose.</li>
+          <li>Construir e interpretar distribuições de frequência e histogramas.</li>
+          <li>Interpretar diagramas de caixa e gráficos de dispersão.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="introducao">
+      <div class="section-heading">
+        <small>01 · Conceitos fundamentais</small>
+        <h2>Introdução à Estatística Descritiva</h2>
+      </div>
+
+      <p>
+        A Estatística Descritiva é o ramo da Estatística responsável por
+        organizar, resumir e apresentar dados de maneira compreensível.
+        Seu objetivo é transformar dados brutos em informações que
+        permitam identificar características e padrões.
+      </p>
+
+      <div class="grid-2">
+        <div class="concept-card">
+          <h3>Organização</h3>
+          <p>Classificação e estruturação dos dados para facilitar sua análise.</p>
+        </div>
+        <div class="concept-card">
+          <h3>Resumo</h3>
+          <p>Uso de medidas numéricas para sintetizar características importantes.</p>
+        </div>
+        <div class="concept-card">
+          <h3>Visualização</h3>
+          <p>Representação gráfica para facilitar a identificação de padrões.</p>
+        </div>
+        <div class="concept-card">
+          <h3>Interpretação</h3>
+          <p>Compreensão dos resultados dentro do contexto em que os dados foram obtidos.</p>
+        </div>
+      </div>
+
+      <div class="note">
+        <p><strong>Ideia central:</strong> descrever um conjunto de dados não significa apenas apresentar números, mas compreender o que eles revelam.</p>
+      </div>
+    </section>
+
+    <section id="populacao">
+      <div class="section-heading">
+        <small>02 · Conjuntos de dados</small>
+        <h2>População e amostra</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="concept-card">
+          <h3>População</h3>
+          <p>
+            É o conjunto completo de elementos ou observações que possuem
+            uma característica de interesse para determinado estudo.
+          </p>
+        </div>
+        <div class="concept-card">
+          <h3>Amostra</h3>
+          <p>
+            É um subconjunto da população, selecionado para representar
+            suas características.
+          </p>
+        </div>
+      </div>
+
+      <h3>Notação de uma amostra</h3>
+      <p>Uma amostra de tamanho n pode ser representada por:</p>
+
+      <div class="formula">
+        \[
+          X = \{x_1, x_2, \ldots, x_n\}
+        \]
+      </div>
+
+      <ul>
+        <li><strong>n:</strong> tamanho da amostra.</li>
+        <li><strong>xᵢ:</strong> observação na posição i.</li>
+        <li><strong>X:</strong> conjunto de observações amostrais.</li>
+      </ul>
+
+      <div class="example">
+        <div class="example-title">Exemplo prático</div>
+        <p>
+          Uma universidade possui 2.000 estudantes e deseja investigar
+          o tempo médio diário de estudo.
+        </p>
+        <p>
+          Se todos os estudantes forem considerados, temos uma população.
+          Se apenas 200 forem selecionados para participar da pesquisa,
+          temos uma amostra.
+        </p>
+      </div>
+    </section>
+
+    <section id="momentos">
+      <div class="section-heading">
+        <small>03 · Resumo numérico</small>
+        <h2>Momentos amostrais</h2>
+      </div>
+
+      <p>
+        Os momentos amostrais são medidas utilizadas para descrever
+        características fundamentais de um conjunto de dados, como
+        localização, variabilidade e forma.
+      </p>
+
+      <h3>Momento amostral bruto</h3>
+      <p>O momento de ordem r em torno de zero é definido por:</p>
+
+      <div class="formula">
+        \[
+          M'_r = \frac{1}{n}\sum_{i=1}^{n}x_i^r
+        \]
+      </div>
+
+      <h3>Momento amostral central</h3>
+      <p>O momento de ordem r em torno da média amostral é:</p>
+
+      <div class="formula">
+        \[
+          m_r = \frac{1}{n}\sum_{i=1}^{n}(x_i-\bar{x})^r
+        \]
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ordem</th>
+              <th>Característica</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1º momento</td><td>Localização</td></tr>
+            <tr><td>2º momento</td><td>Variabilidade</td></tr>
+            <tr><td>3º momento</td><td>Assimetria</td></tr>
+            <tr><td>4º momento</td><td>Curtose</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tendencia">
+      <div class="section-heading">
+        <small>04 · Medidas de localização</small>
+        <h2>Medidas de tendência central</h2>
+      </div>
+
+      <p>
+        As medidas de tendência central procuram representar o centro
+        de um conjunto de dados por meio de um valor característico.
+      </p>
+
+      <h3>Média amostral</h3>
+      <p>
+        É a soma de todas as observações dividida pela quantidade
+        de elementos da amostra.
+      </p>
+
+      <div class="formula">
+        \[
+          \bar{x} = \frac{1}{n}\sum_{i=1}^{n}x_i
+        \]
+      </div>
+
+      <h3>Mediana amostral</h3>
+      <p>
+        É o valor central de um conjunto de dados organizado em
+        ordem crescente.
+      </p>
+
+      <div class="card">
+        <p><strong>Quando n é ímpar:</strong></p>
+        <div class="formula">
+          \[
+            \tilde{x}=x_{\frac{n+1}{2}}
+          \]
+        </div>
+        <p><strong>Quando n é par:</strong></p>
+        <div class="formula">
+          \[
+            \tilde{x} =
+            \frac{x_{\frac{n}{2}}+x_{\frac{n}{2}+1}}{2}
+          \]
+        </div>
+      </div>
+
+      <h3>Moda</h3>
+      <p>
+        É o valor que aparece com maior frequência em um conjunto
+        de observações. Um conjunto pode ser amodal, unimodal ou
+        apresentar mais de uma moda.
+      </p>
+
+      <div class="example">
+        <div class="example-title">Exemplo resolvido</div>
+        <p>Considere os valores:</p>
+        <div class="formula">
+          \[
+            X=\{2,4,4,6,9\}
+          \]
+        </div>
+        <p><strong>Média:</strong></p>
+        <div class="formula">
+          \[
+            \bar{x}=\frac{2+4+4+6+9}{5}=5
+          \]
+        </div>
+        <p><strong>Mediana:</strong> 4, pois é o elemento central.</p>
+        <p><strong>Moda:</strong> 4, pois é o valor mais frequente.</p>
+      </div>
+
+      <div class="warning">
+        <p>
+          <strong>Atenção:</strong> a média é sensível a valores extremos.
+          A mediana costuma ser mais robusta quando existem observações
+          muito distantes das demais.
+        </p>
+      </div>
+    </section>
+
+    <section id="dispersao">
+      <div class="section-heading">
+        <small>05 · Variabilidade</small>
+        <h2>Variância e desvio padrão</h2>
+      </div>
+
+      <p>
+        As medidas de dispersão indicam o quanto os valores se afastam
+        de uma medida central, geralmente a média.
+      </p>
+
+      <h3>Variância amostral</h3>
+      <p>
+        A variância mede a dispersão quadrática dos valores em relação
+        à média amostral.
+      </p>
+
+      <div class="formula">
+        \[
+          s^2 = \frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}
+        \]
+      </div>
+
+      <h3>Desvio padrão amostral</h3>
+      <p>
+        É a raiz quadrada da variância e apresenta a mesma unidade
+        de medida dos dados originais.
+      </p>
+
+      <div class="formula">
+        \[
+          s=\sqrt{s^2}
+        \]
+      </div>
+
+      <div class="note">
+        <p>
+          <strong>Correção de Bessel:</strong> na variância amostral
+          utiliza-se n − 1 no denominador para corrigir o viés do
+          estimador da variância populacional.
+        </p>
+      </div>
+    </section>
+
+    <section id="forma">
+      <div class="section-heading">
+        <small>06 · Características da distribuição</small>
+        <h2>Assimetria e curtose</h2>
+      </div>
+
+      <h3>Assimetria</h3>
+      <p>
+        A assimetria descreve o grau de simetria de uma distribuição
+        em relação ao seu centro.
+      </p>
+
+      <div class="formula">
+        \[
+          \gamma_1 = \frac{m_3}{\sigma^3}
+        \]
+      </div>
+
+      <ul>
+        <li><strong>Assimetria positiva:</strong> cauda mais alongada à direita.</li>
+        <li><strong>Assimetria negativa:</strong> cauda mais alongada à esquerda.</li>
+        <li><strong>Assimetria próxima de zero:</strong> indica simetria aproximada.</li>
+      </ul>
+
+      <h3>Curtose</h3>
+      <p>
+        A curtose está relacionada à concentração dos dados e ao
+        comportamento das caudas da distribuição.
+      </p>
+
+      <div class="formula">
+        \[
+          \gamma_2 = \frac{m_4}{\sigma^4}-3
+        \]
+      </div>
+
+      <p>
+        Na definição acima, utiliza-se o excesso de curtose, em que
+        a distribuição normal possui valor de referência igual a zero.
+      </p>
+    </section>
+
+    <section id="graficos">
+      <div class="section-heading">
+        <small>07 · Representação visual</small>
+        <h2>Gráficos e distribuição de dados</h2>
+      </div>
+
+      <h3>Distribuição de frequência</h3>
+      <p>
+        Organiza os dados em categorias ou classes e apresenta a
+        quantidade de observações em cada uma delas.
+      </p>
+
+      <h3>Histograma</h3>
+      <p>
+        É uma representação gráfica da distribuição de frequências
+        de uma variável quantitativa. As barras representam intervalos
+        de valores.
+      </p>
+
+      <h3>Box Plot — diagrama de caixa</h3>
+      <p>
+        O box plot representa visualmente a distribuição dos dados
+        por meio dos quartis, mediana e possíveis valores discrepantes.
+      </p>
+
+      <div class="formula">
+        \[
+          AIQ = Q_3-Q_1
+        \]
+      </div>
+
+      <p>Os limites usuais para identificação de possíveis outliers são:</p>
+
+      <div class="formula">
+        \[
+          L_{\text{inf}}=Q_1-1{,}5\cdot AIQ
+        \]
+        \[
+          L_{\text{sup}}=Q_3+1{,}5\cdot AIQ
+        \]
+      </div>
+
+      <div class="example">
+        <div class="example-title">Exemplo de interpretação</div>
+        <p>
+          Considere uma amostra com os valores ordenados:
+        </p>
+        <div class="formula">
+          \[
+            X=\{10,12,14,15,17,18,20,22,25,29,45\}
+          \]
+        </div>
+        <p>Utilizando os quartis do exemplo:</p>
+        <ul>
+          <li>Q₁ = 14</li>
+          <li>Q₂ = 18</li>
+          <li>Q₃ = 25</li>
+          <li>AIQ = 11</li>
+        </ul>
+        <p>
+          O limite superior é 41,5. Como 45 ultrapassa esse limite,
+          ele é identificado como possível valor discrepante.
+        </p>
+      </div>
+
+      <h3>Gráfico de dispersão</h3>
+      <p>
+        Representa pares de observações de duas variáveis quantitativas
+        e auxilia na identificação de associações, tendências e possíveis
+        valores discrepantes.
+      </p>
+
+      <h3>Séries temporais</h3>
+      <p>
+        Permitem acompanhar a evolução de uma variável ao longo do tempo,
+        facilitando a identificação de tendências e padrões temporais.
+      </p>
+    </section>
+
+    <section id="revisao">
+      <div class="section-heading">
+        <small>Encerramento</small>
+        <h2>Revisão da unidade</h2>
+      </div>
+
+      <div class="card">
+        <p>Antes de avançar, verifique se você consegue:</p>
+        <ul class="checklist">
+          <li>Explicar a diferença entre população e amostra.</li>
+          <li>Calcular média, mediana e moda.</li>
+          <li>Calcular variância e desvio padrão amostrais.</li>
+          <li>Interpretar assimetria e curtose.</li>
+          <li>Compreender histogramas e distribuições de frequência.</li>
+          <li>Interpretar quartis e identificar possíveis outliers.</li>
+          <li>Reconhecer padrões em gráficos de dispersão e séries temporais.</li>
+        </ul>
+      </div>
+
+      <div class="next-module">
+        <div>
+          <div class="eyebrow">Próxima unidade</div>
+          <strong>Módulo 02 — Análise Combinatória e Probabilidade</strong>
+          <p>Continue sua jornada pelos fundamentos da Estatística.</p>
+        </div>
+        <a href="../02-analise-combinatoria-e-probabilidade/">Próximo módulo →</a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Probabilidade e Estatística · Material acadêmico de apoio</p>
+      <p>Universidade Federal do Ceará — Campus de Crateús</p>
+      <p><a href="../index.html">Voltar à página inicial</a></p>
+    </footer>
+
+  </main>
+</div>
+
+</body>
+</html>
