@@ -4,239 +4,490 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Módulo 02 - Análise Combinatória e Probabilidade.">
-  <title>Módulo 02 | Análise Combinatória e Probabilidade</title>
+  <meta name="description" content="Módulo 01 - Introdução e Estatística Descritiva. Material de estudo de Probabilidade e Estatística.">
+  <title>Módulo 01 | Estatística Descritiva</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <script>
-    MathJax = {
-      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      svg: { fontCache: 'global' }
     };
   </script>
-  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 
   <style>
     :root {
       --bg: #0b1120;
-      --panel: #111c30;
-      --panel2: #16243b;
-      --blue: #60a5fa;
-      --blue2: #2563eb;
-      --text: #e5edf8;
-      --muted: #9aabc2;
+      --surface: #111c2e;
+      --surface-2: #17243a;
       --border: #263750;
-      --green: #34d399;
+      --primary: #78a9f5;
+      --primary-soft: rgba(120,169,245,.12);
+      --text: #e6edf7;
+      --muted: #9aaac0;
+      --green: #65d6a0;
+      --yellow: #f1c777;
+      --radius: 14px;
     }
 
-    * { box-sizing: border-box; scroll-behavior: smooth; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
 
     body {
-      margin: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: Inter, Arial, sans-serif;
-      line-height: 1.7;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.75;
     }
 
-    a { color: var(--blue); text-decoration: none; }
-    a:hover { color: #93c5fd; }
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
 
-    header {
-      padding: 18px 7%;
+    a:hover {
+      color: #a8caff;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(11,17,32,.94);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      background: #0d1729;
+    }
+
+    .topbar-inner {
+      max-width: 1250px;
+      margin: auto;
+      padding: 14px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
+      gap: 20px;
     }
 
-    .brand { font-weight: 800; letter-spacing: .4px; }
-    .brand span { color: var(--blue); }
+    .brand {
+      font-weight: 800;
+      color: var(--text);
+      font-size: 15px;
+    }
+
+    .brand span {
+      color: var(--primary);
+    }
+
+    .back-link {
+      font-size: 13px;
+      font-weight: 600;
+    }
 
     .layout {
-      display: grid;
-      grid-template-columns: 250px minmax(0, 1fr);
-      max-width: 1400px;
+      max-width: 1250px;
       margin: auto;
+      padding: 35px 24px 70px;
+      display: grid;
+      grid-template-columns: 245px minmax(0, 1fr);
+      gap: 38px;
+      align-items: start;
     }
 
     aside {
-      padding: 30px 20px;
-      border-right: 1px solid var(--border);
-    }
-
-    aside nav {
       position: sticky;
-      top: 20px;
+      top: 85px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 18px;
     }
 
-    aside h3 {
+    .menu-title {
       color: var(--muted);
-      font-size: .78rem;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
-      letter-spacing: 1.5px;
+      margin-bottom: 14px;
     }
 
-    aside a {
+    .menu {
+      list-style: none;
+    }
+
+    .menu li {
+      margin: 5px 0;
+    }
+
+    .menu a {
       display: block;
       padding: 8px 10px;
-      margin: 4px 0;
-      border-radius: 8px;
       color: var(--muted);
-      font-size: .9rem;
+      font-size: 12px;
+      border-radius: 8px;
+      line-height: 1.5;
     }
 
-    aside a:hover {
-      background: var(--panel2);
-      color: var(--blue);
+    .menu a:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
     }
 
     main {
-      padding: 42px 6%;
       min-width: 0;
     }
 
+    .breadcrumb {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 22px;
+    }
+
     .hero {
-      background: linear-gradient(135deg, #142b4b, #111c30 70%);
-      border: 1px solid #29466c;
-      border-radius: 20px;
-      padding: 38px;
-      margin-bottom: 32px;
+      padding: 35px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 90% 10%, rgba(120,169,245,.16), transparent 35%),
+        var(--surface);
+      margin-bottom: 30px;
+    }
+
+    .eyebrow {
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(27px, 4vw, 39px);
+      line-height: 1.2;
+      letter-spacing: -1.2px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 680px;
+      font-size: 14px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 23px;
     }
 
     .tag {
-      display: inline-block;
-      color: var(--green);
-      background: #12352f;
-      padding: 5px 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(120,169,245,.2);
       border-radius: 30px;
-      font-size: .78rem;
+      padding: 5px 12px;
+      font-size: 11px;
       font-weight: 700;
     }
 
-    h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2; margin: 18px 0; }
-    h2 { color: var(--blue); margin-top: 0; }
-    h3 { color: #c6dcff; }
-    p, li { color: var(--muted); }
-
     section {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px;
-      margin: 22px 0;
+      margin-bottom: 35px;
+      scroll-margin-top: 90px;
     }
 
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-      margin: 18px 0;
+    .section-heading {
+      margin-bottom: 17px;
+    }
+
+    .section-heading small {
+      display: block;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
+      font-size: 10px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    h2 {
+      font-size: 23px;
+      letter-spacing: -.5px;
+      line-height: 1.35;
+    }
+
+    h3 {
+      font-size: 16px;
+      margin: 22px 0 9px;
+      color: var(--text);
+    }
+
+    p {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 10px 0;
+    }
+
+    ul, ol {
+      color: var(--muted);
+      padding-left: 22px;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+
+    li {
+      margin: 5px 0;
+    }
+
+    strong {
+      color: var(--text);
     }
 
     .card {
-      background: var(--panel2);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
+      border-radius: var(--radius);
+      padding: 23px;
+      margin: 15px 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 15px;
+    }
+
+    .concept-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 19px;
+    }
+
+    .concept-card h3 {
+      margin-top: 0;
+      color: var(--primary);
     }
 
     .formula {
-      background: #0b1628;
-      border-left: 3px solid var(--blue);
-      border-radius: 8px;
+      background: #0d1728;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      border-radius: 9px;
       padding: 18px;
-      margin: 16px 0;
+      margin: 17px 0;
       overflow-x: auto;
       color: var(--text);
     }
 
-    .example {
-      border-left: 3px solid var(--green);
-      background: #102820;
-      padding: 16px 20px;
-      border-radius: 8px;
-      margin: 16px 0;
+    .formula-label {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: .8px;
     }
-
-    .example p { color: #b8d9ce; }
 
     .note {
-      border-left: 3px solid #fbbf24;
-      background: #302817;
-      padding: 15px 18px;
-      border-radius: 8px;
-      margin: 16px 0;
+      background: var(--primary-soft);
+      border: 1px solid rgba(120,169,245,.22);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin: 17px 0;
     }
 
-    .note p { color: #e8d7aa; }
+    .note p {
+      margin: 0;
+      color: var(--text);
+    }
 
-    .navigation {
+    .warning {
+      background: rgba(241,199,119,.08);
+      border: 1px solid rgba(241,199,119,.22);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin: 17px 0;
+    }
+
+    .warning p {
+      color: var(--text);
+      margin: 0;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 17px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 430px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 11px 13px;
+      text-align: left;
+    }
+
+    th {
+      color: var(--primary);
+      background: var(--surface-2);
+    }
+
+    td {
+      color: var(--muted);
+    }
+
+    .example {
+      border: 1px solid rgba(101,214,160,.25);
+      background: rgba(101,214,160,.045);
+      border-radius: var(--radius);
+      padding: 21px;
+      margin: 18px 0;
+    }
+
+    .example-title {
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .example p {
+      color: var(--text);
+    }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+    }
+
+    .checklist li::before {
+      content: "✓";
+      color: var(--green);
+      font-weight: 800;
+      margin-right: 10px;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 25px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .next-module {
       display: flex;
       justify-content: space-between;
-      gap: 16px;
+      align-items: center;
+      gap: 15px;
       flex-wrap: wrap;
-      margin-top: 32px;
+      margin: 30px 0;
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
     }
 
-    .button {
-      display: inline-block;
-      padding: 11px 17px;
-      border-radius: 9px;
-      background: var(--blue2);
-      color: white;
-      font-weight: 700;
+    @media (max-width: 850px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      aside {
+        position: static;
+      }
+
+      .menu {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0,1fr));
+        gap: 3px;
+      }
     }
 
-    footer {
-      text-align: center;
-      padding: 28px;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: .85rem;
-    }
+    @media (max-width: 560px) {
+      .topbar-inner {
+        padding: 12px 16px;
+      }
 
-    @media (max-width: 800px) {
-      .layout { grid-template-columns: 1fr; }
-      aside { border-right: 0; border-bottom: 1px solid var(--border); padding: 16px 6%; }
-      aside nav { position: static; }
-      aside nav div { display: flex; flex-wrap: wrap; gap: 4px; }
-      main { padding: 25px 5%; }
-      .hero { padding: 25px; }
-      section { padding: 21px; }
+      .layout {
+        padding: 22px 15px 45px;
+      }
+
+      .hero {
+        padding: 24px 20px;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      h2 {
+        font-size: 20px;
+      }
+
+      .menu {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 
 <body>
 
-<header>
-  <div class="brand">PROBABILIDADE <span>&</span> ESTATÍSTICA</div>
-  <a href="../index.html">← Página inicial</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">∑ <span>Probabilidade</span> e Estatística</a>
+    <a class="back-link" href="../index.html">← Página inicial</a>
+  </div>
 </header>
 
 <div class="layout">
 
-  <aside>
-    <nav>
-      <h3>Neste módulo</h3>
-      <div>
-        <a href="#introducao">Introdução</a>
-        <a href="#principios">Princípios de contagem</a>
-        <a href="#fatorial">Fatorial</a>
-        <a href="#permutacao">Permutação</a>
-        <a href="#arranjo">Arranjo</a>
-        <a href="#combinacao">Combinação</a>
-        <a href="#probabilidade">Probabilidade</a>
-        <a href="#eventos">Eventos</a>
-        <a href="#teoremas">Teoremas fundamentais</a>
-        <a href="#revisao">Revisão</a>
-      </div>
-    </nav>
+<aside>
+    <div class="menu-title">Nesta unidade</div>
+    <ul class="menu">
+      <li><a href="#introducao">01. Introdução</a></li>
+      <li><a href=#principios">Princípios de contagem</a></li>
+      <li><a href="#fatorial">Fatorial</a></li>
+      <li><a href="#permutacao">Permutação</a></li>
+      <li><a href="#arranjo">Arranjo</a></li>
+      <li><a href="#combinacao">Combinação</a></li>
+      <li><a href="#probabilidade">Probabilidade</a></li>
+      <li><a href="#eventos">Eventos</a></li>
+      <li><a href="#teoremas">Teoremas fundamentais</a></li>
+      <li><a href="#revisao">Revisão</a></li>
+    </ul>
   </aside>
 
   <main>
+
+    <div class="breadcrumb">
+      Início / Conteúdos / Módulo 02
+    </div>
 
     <div class="hero">
       <span class="tag">MÓDULO 02</span>
