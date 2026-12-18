@@ -1,0 +1,445 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Módulo 02 - Análise Combinatória e Probabilidade.">
+  <title>Módulo 02 | Análise Combinatória e Probabilidade</title>
+
+  <script>
+    MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111c30;
+      --panel2: #16243b;
+      --blue: #60a5fa;
+      --blue2: #2563eb;
+      --text: #e5edf8;
+      --muted: #9aabc2;
+      --border: #263750;
+      --green: #34d399;
+    }
+
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, Arial, sans-serif;
+      line-height: 1.7;
+    }
+
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { color: #93c5fd; }
+
+    header {
+      padding: 18px 7%;
+      border-bottom: 1px solid var(--border);
+      background: #0d1729;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand { font-weight: 800; letter-spacing: .4px; }
+    .brand span { color: var(--blue); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      max-width: 1400px;
+      margin: auto;
+    }
+
+    aside {
+      padding: 30px 20px;
+      border-right: 1px solid var(--border);
+    }
+
+    aside nav {
+      position: sticky;
+      top: 20px;
+    }
+
+    aside h3 {
+      color: var(--muted);
+      font-size: .78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    aside a {
+      display: block;
+      padding: 8px 10px;
+      margin: 4px 0;
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    aside a:hover {
+      background: var(--panel2);
+      color: var(--blue);
+    }
+
+    main {
+      padding: 42px 6%;
+      min-width: 0;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #142b4b, #111c30 70%);
+      border: 1px solid #29466c;
+      border-radius: 20px;
+      padding: 38px;
+      margin-bottom: 32px;
+    }
+
+    .tag {
+      display: inline-block;
+      color: var(--green);
+      background: #12352f;
+      padding: 5px 12px;
+      border-radius: 30px;
+      font-size: .78rem;
+      font-weight: 700;
+    }
+
+    h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2; margin: 18px 0; }
+    h2 { color: var(--blue); margin-top: 0; }
+    h3 { color: #c6dcff; }
+    p, li { color: var(--muted); }
+
+    section {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin: 22px 0;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin: 18px 0;
+    }
+
+    .card {
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .formula {
+      background: #0b1628;
+      border-left: 3px solid var(--blue);
+      border-radius: 8px;
+      padding: 18px;
+      margin: 16px 0;
+      overflow-x: auto;
+      color: var(--text);
+    }
+
+    .example {
+      border-left: 3px solid var(--green);
+      background: #102820;
+      padding: 16px 20px;
+      border-radius: 8px;
+      margin: 16px 0;
+    }
+
+    .example p { color: #b8d9ce; }
+
+    .note {
+      border-left: 3px solid #fbbf24;
+      background: #302817;
+      padding: 15px 18px;
+      border-radius: 8px;
+      margin: 16px 0;
+    }
+
+    .note p { color: #e8d7aa; }
+
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 32px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 11px 17px;
+      border-radius: 9px;
+      background: var(--blue2);
+      color: white;
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    @media (max-width: 800px) {
+      .layout { grid-template-columns: 1fr; }
+      aside { border-right: 0; border-bottom: 1px solid var(--border); padding: 16px 6%; }
+      aside nav { position: static; }
+      aside nav div { display: flex; flex-wrap: wrap; gap: 4px; }
+      main { padding: 25px 5%; }
+      .hero { padding: 25px; }
+      section { padding: 21px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">PROBABILIDADE <span>&</span> ESTATÍSTICA</div>
+  <a href="../index.html">← Página inicial</a>
+</header>
+
+<div class="layout">
+
+  <aside>
+    <nav>
+      <h3>Neste módulo</h3>
+      <div>
+        <a href="#introducao">Introdução</a>
+        <a href="#principios">Princípios de contagem</a>
+        <a href="#fatorial">Fatorial</a>
+        <a href="#permutacao">Permutação</a>
+        <a href="#arranjo">Arranjo</a>
+        <a href="#combinacao">Combinação</a>
+        <a href="#probabilidade">Probabilidade</a>
+        <a href="#eventos">Eventos</a>
+        <a href="#teoremas">Teoremas fundamentais</a>
+        <a href="#revisao">Revisão</a>
+      </div>
+    </nav>
+  </aside>
+
+  <main>
+
+    <div class="hero">
+      <span class="tag">MÓDULO 02</span>
+      <h1>Análise Combinatória e Probabilidade</h1>
+      <p>Estudo dos métodos de contagem e dos fundamentos matemáticos para compreender e calcular a ocorrência de eventos aleatórios.</p>
+    </div>
+
+    <section id="introducao">
+      <h2>01. Introdução</h2>
+      <p>A análise combinatória estuda técnicas de contagem. Ela permite determinar quantas possibilidades existem em uma situação sem precisar enumerar individualmente todos os resultados.</p>
+      <p>A probabilidade utiliza esses princípios para analisar a chance de ocorrência de eventos em experimentos aleatórios.</p>
+    </section>
+
+    <section id="principios">
+      <h2>02. Princípios de contagem</h2>
+
+      <h3>Princípio aditivo</h3>
+      <p>Quando uma escolha pode ser realizada por caminhos mutuamente exclusivos, somamos as possibilidades.</p>
+      <div class="formula">
+        \[N = m+n\]
+      </div>
+
+      <h3>Princípio multiplicativo</h3>
+      <p>Quando uma atividade ocorre em etapas sucessivas, multiplicamos o número de possibilidades de cada etapa.</p>
+      <div class="formula">
+        \[N = n_1 \cdot n_2 \cdot \ldots \cdot n_k\]
+      </div>
+
+      <div class="example">
+        <strong>Exemplo:</strong>
+        <p>Uma pessoa possui 3 camisetas e 2 calças. O número de combinações possíveis de roupas é:</p>
+        \[3 \times 2 = 6\]
+      </div>
+    </section>
+
+    <section id="fatorial">
+      <h2>03. Fatorial</h2>
+      <p>O fatorial de um número natural é o produto desse número por todos os seus antecessores positivos.</p>
+      <div class="formula">
+        \[n! = n \cdot (n-1) \cdot \ldots \cdot 2 \cdot 1\]
+        \[0! = 1\]
+      </div>
+      <div class="example">
+        <strong>Exemplo:</strong>
+        \[5! = 5 \cdot 4 \cdot 3 \cdot 2 \cdot 1 = 120\]
+      </div>
+    </section>
+
+    <section id="permutacao">
+      <h2>04. Permutação</h2>
+      <p>A permutação corresponde à organização de todos os elementos de um conjunto, considerando que a ordem importa.</p>
+      <div class="formula">
+        \[P_n = n!\]
+      </div>
+      <div class="example">
+        <strong>Exemplo:</strong>
+        <p>De quantas maneiras 4 pessoas podem se organizar em uma fila?</p>
+        \[P_4 = 4! = 24\]
+      </div>
+    </section>
+
+    <section id="arranjo">
+      <h2>05. Arranjo</h2>
+      <p>O arranjo seleciona parte dos elementos de um conjunto, considerando a ordem dos elementos escolhidos.</p>
+      <div class="formula">
+        \[A_{n,p} = \frac{n!}{(n-p)!}\]
+      </div>
+      <div class="example">
+        <strong>Exemplo:</strong>
+        <p>Em uma competição com 5 participantes, de quantas maneiras podem ser ocupados o primeiro e o segundo lugar?</p>
+        \[A_{5,2} = \frac{5!}{3!} = 20\]
+      </div>
+    </section>
+
+    <section id="combinacao">
+      <h2>06. Combinação</h2>
+      <p>A combinação seleciona elementos de um conjunto sem considerar a ordem da escolha.</p>
+      <div class="formula">
+        \[C_{n,p} = \binom{n}{p} = \frac{n!}{p!(n-p)!}\]
+      </div>
+      <div class="example">
+        <strong>Exemplo:</strong>
+        <p>De quantas maneiras podemos escolher 2 pessoas entre 5 para formar uma equipe?</p>
+        \[C_{5,2} = \frac{5!}{2!3!} = 10\]
+      </div>
+    </section>
+
+    <section id="probabilidade">
+      <h2>07. Fundamentos da probabilidade</h2>
+      <p>Probabilidade é uma medida numérica da possibilidade de ocorrência de um evento.</p>
+
+      <h3>Espaço amostral</h3>
+      <p>É o conjunto de todos os resultados possíveis de um experimento aleatório, representado por \(\Omega\).</p>
+
+      <h3>Evento</h3>
+      <p>É qualquer subconjunto do espaço amostral.</p>
+
+      <h3>Probabilidade clássica</h3>
+      <p>Quando todos os resultados são equiprováveis, a probabilidade de um evento A é:</p>
+      <div class="formula">
+        \[P(A) = \frac{n(A)}{n(\Omega)}\]
+      </div>
+
+      <div class="example">
+        <strong>Exemplo:</strong>
+        <p>Ao lançar um dado honesto, qual a probabilidade de obter um número par?</p>
+        \[P(A) = \frac{3}{6} = \frac{1}{2} = 50\%\]
+      </div>
+    </section>
+
+    <section id="eventos">
+      <h2>08. Operações com eventos</h2>
+
+      <div class="cards">
+        <div class="card">
+          <h3>União</h3>
+          <p>Ocorre A ou B, incluindo a possibilidade de ambos.</p>
+          \[A \cup B\]
+        </div>
+
+        <div class="card">
+          <h3>Interseção</h3>
+          <p>Ocorrem A e B simultaneamente.</p>
+          \[A \cap B\]
+        </div>
+
+        <div class="card">
+          <h3>Complementar</h3>
+          <p>O evento A não ocorre.</p>
+          \[A^c\]
+        </div>
+
+        <div class="card">
+          <h3>Eventos mutuamente exclusivos</h3>
+          <p>Não podem ocorrer simultaneamente.</p>
+          \[A \cap B = \varnothing\]
+        </div>
+      </div>
+    </section>
+
+    <section id="teoremas">
+      <h2>09. Teoremas fundamentais</h2>
+
+      <h3>Regra da adição</h3>
+      <div class="formula">
+        \[P(A \cup B) = P(A) + P(B) - P(A \cap B)\]
+      </div>
+
+      <h3>Probabilidade condicional</h3>
+      <p>Representa a probabilidade de A ocorrer sabendo que B já ocorreu.</p>
+      <div class="formula">
+        \[P(A|B) = \frac{P(A \cap B)}{P(B)}, \quad P(B)>0\]
+      </div>
+
+      <h3>Regra da multiplicação</h3>
+      <div class="formula">
+        \[P(A \cap B) = P(A|B) \cdot P(B)\]
+      </div>
+
+      <h3>Eventos independentes</h3>
+      <p>Dois eventos são independentes quando a ocorrência de um não altera a probabilidade do outro.</p>
+      <div class="formula">
+        \[P(A \cap B) = P(A)\cdot P(B)\]
+      </div>
+
+      <h3>Teorema de Bayes</h3>
+      <div class="formula">
+        \[P(A|B) = \frac{P(B|A)\cdot P(A)}{P(B)}\]
+      </div>
+
+      <div class="note">
+        <strong>Atenção:</strong>
+        <p>Probabilidade condicional e independência são conceitos diferentes. Dois eventos independentes não alteram as probabilidades um do outro; eventos condicionais são analisados considerando uma informação prévia.</p>
+      </div>
+    </section>
+
+    <section id="revisao">
+      <h2>10. Revisão do módulo</h2>
+      <p>Ao concluir este módulo, você deverá compreender:</p>
+      <ul>
+        <li>Princípios aditivo e multiplicativo da contagem;</li>
+        <li>Cálculo de fatorial;</li>
+        <li>Diferenças entre permutação, arranjo e combinação;</li>
+        <li>Espaço amostral e eventos;</li>
+        <li>Cálculo de probabilidades;</li>
+        <li>União, interseção e complementar;</li>
+        <li>Probabilidade condicional e independência;</li>
+        <li>Teoremas fundamentais da probabilidade.</li>
+      </ul>
+      <p>Use os exercícios do repositório para consolidar os conceitos e praticar a resolução de problemas.</p>
+    </section>
+
+    <div class="navigation">
+      <a class="button" href="../01-introducao-e-estatistica-descritiva/">← Módulo 01</a>
+      <a class="button" href="../03-variaveis-e-distribuicoes/">Próximo módulo →</a>
+    </div>
+
+  </main>
+</div>
+
+<footer>
+  Repositório de Probabilidade e Estatística · Material de estudo acadêmico
+</footer>
+
+</body>
+</html>
