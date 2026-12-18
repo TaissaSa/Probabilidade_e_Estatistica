@@ -1,48 +1,97 @@
 # Probabilidade e Estatística
 
-Repositório acadêmico dedicado ao estudo da disciplina **Probabilidade e Estatística**.
+**Repositório Acadêmico | Estudo, Análise e Aplicação de Dados**
+
+Um ambiente digital de aprendizagem dedicado à disciplina de **Probabilidade e Estatística**, reunindo fundamentos matemáticos, conceitos teóricos, demonstrações, exemplos resolvidos e aplicações computacionais.
+
+O projeto busca conectar o conhecimento estatístico à interpretação de dados e à resolução de problemas práticos.
+
+---
 
 ## Sobre o projeto
 
-Este projeto tem como objetivo organizar, documentar e aplicar os conhecimentos desenvolvidos ao longo da disciplina, reunindo conteúdos teóricos, fórmulas matemáticas, exemplos resolvidos, exercícios e aplicações computacionais.
+Este repositório tem como objetivo organizar, documentar e aplicar os conhecimentos desenvolvidos ao longo da disciplina de Probabilidade e Estatística.
 
-A proposta é construir um ambiente de aprendizagem que conecte os fundamentos matemáticos da estatística às suas aplicações.
+A proposta é construir um espaço de aprendizagem estruturado, que integre:
+
+- Fundamentação teórica e conceitos matemáticos;
+- Fórmulas, propriedades e demonstrações;
+- Exemplos resolvidos passo a passo;
+- Exercícios de fixação e revisão;
+- Aplicações práticas e estudos de caso;
+- Calculadoras, gráficos e simuladores interativos.
 
 ## Conteúdo programático
 
-1. Introdução à Probabilidade e Estatística
-2. Estatística descritiva e análise exploratória
-3. Análise combinatória
-4. Fundamentos da probabilidade
-5. Probabilidade condicional e Teorema de Bayes
-6. Variáveis aleatórias discretas
-7. Distribuições de probabilidade discretas
-8. Variáveis aleatórias contínuas
-9. Distribuição normal
-10. Distribuições contínuas e variáveis multivariadas
-11. Amostragem e distribuições amostrais
-12. Teorema Central do Limite
-13. Teoria da estimação
-14. Intervalos de confiança
-15. Testes de hipóteses
-16. Correlação e regressão linear
-17. Análise de Variância (ANOVA)
+### Módulos de estudo
 
-## Organização
+| Módulo | Conteúdo |
+|---|---|
+| 01 | Introdução e Estatística Descritiva |
+| 02 | Análise Combinatória e Probabilidade |
+| 03 | Variáveis Aleatórias e Distribuições |
+| 04 | Amostragem e Distribuições Amostrais |
+| 05 | Inferência Estatística |
+| 06 | Correlação, Regressão e ANOVA |
 
-O repositório será desenvolvido progressivamente, com módulos independentes para facilitar a consulta e a manutenção dos conteúdos.
+### Conteúdos complementares
 
-## Tecnologias
+- Exercícios e revisões;
+- Projetos e aplicações;
+- Referências bibliográficas.
 
-- Git e GitHub
-- GitHub Pages
-- HTML5
-- CSS3
-- JavaScript
-- Ferramentas de visualização e análise de dados
+## Organização do repositório
+
+```text
+Probabilidade_e_Estatistica/
+│
+├── 01-introducao-e-estatistica-descritiva/
+├── 02-analise-combinatoria-e-probabilidade/
+├── 03-variaveis-e-distribuicoes/
+├── 04-amostragem-e-distribuicoes-amostrais/
+├── 05-inferencia-estatistica/
+├── 06-correlacao-regressao-e-anova/
+│
+├── exercicios/
+├── projetos/
+├── referencias/
+│
+├── index.html
+└── README.md
+```
+
+## Laboratório interativo
+
+O projeto também contempla o desenvolvimento de ferramentas computacionais para auxiliar na compreensão dos conceitos estatísticos.
+
+Entre os recursos previstos estão:
+
+- Calculadoras estatísticas;
+- Simuladores de experimentos probabilísticos;
+- Visualizações de distribuições;
+- Gráficos dinâmicos;
+- Ferramentas de análise e interpretação de dados.
+
+## Tecnologias utilizadas
+
+- **HTML5:** estrutura das páginas;
+- **CSS3:** identidade visual e apresentação;
+- **JavaScript:** funcionalidades e interatividade;
+- **MathJax:** representação de expressões matemáticas;
+- **Chart.js:** visualização gráfica de dados;
+- **Git e GitHub:** versionamento e documentação;
+- **GitHub Pages:** publicação do ambiente digital.
+
+## Referências acadêmicas
+
+Os conteúdos serão desenvolvidos com base no plano de ensino, nos materiais disponibilizados durante a disciplina e em referências bibliográficas complementares.
+
+As fontes utilizadas serão documentadas na pasta [`referencias/`](referencias/README.md).
 
 ## Objetivo final
 
-Desenvolver um repositório de aprendizagem e consulta que demonstre a compreensão dos conceitos estatísticos e suas aplicações práticas e computacionais.
+Construir um repositório acadêmico que demonstre a compreensão dos fundamentos da Probabilidade e Estatística, desenvolvendo a capacidade de analisar dados, aplicar métodos estatísticos e interpretar resultados por meio de recursos matemáticos e computacionais.
 
 ---
+
+**Projeto acadêmico em desenvolvimento.**
