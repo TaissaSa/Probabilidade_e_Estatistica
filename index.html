@@ -1,0 +1,580 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Probabilidade e Estatística | 2026.2</title>
+
+  <meta name="description" content="Repositório acadêmico de Probabilidade e Estatística: teoria, fórmulas, exemplos, exercícios e aplicações.">
+
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111c2e;
+      --surface-hover: #192840;
+      --border: #26364e;
+      --primary: #78a9f5;
+      --primary-soft: #203b61;
+      --text: #edf3fc;
+      --muted: #9aaac0;
+      --green: #6ec6a0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    /* NAVEGAÇÃO */
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 17, 32, 0.96);
+    }
+
+    nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      background: var(--primary-soft);
+      border-radius: 10px;
+      color: var(--primary);
+      font-size: 21px;
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 1.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* APRESENTAÇÃO */
+
+    .hero {
+      padding: 95px 0 65px;
+      background:
+        radial-gradient(ellipse at 80% 20%, #203b6140, transparent 45%);
+    }
+
+    .eyebrow {
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 58px);
+      line-height: 1.12;
+      max-width: 760px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 650px;
+      font-size: 17px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .btn {
+      padding: 12px 21px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: 0.2s;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #101827;
+    }
+
+    .btn-primary:hover {
+      background: #a0c5ff;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+    }
+
+    /* INDICADORES */
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 15px 0 85px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 23px;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 29px;
+      color: var(--primary);
+    }
+
+    .stat-card span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* SEÇÕES */
+
+    .section {
+      padding: 35px 0 75px;
+    }
+
+    .section-label {
+      color: var(--primary);
+      font-size: 11px;
+      letter-spacing: 2px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 29px;
+      margin-bottom: 10px;
+    }
+
+    .section-description {
+      color: var(--muted);
+      margin-bottom: 30px;
+      max-width: 650px;
+    }
+
+    /* MÓDULOS */
+
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 17px;
+    }
+
+    .module-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 25px;
+      transition: 0.2s;
+    }
+
+    .module-card:hover {
+      background: var(--surface-hover);
+      border-color: var(--primary);
+      transform: translateY(-3px);
+    }
+
+    .module-number {
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .module-card h3 {
+      margin: 12px 0 8px;
+      font-size: 19px;
+    }
+
+    .module-card p {
+      color: var(--muted);
+      font-size: 14px;
+      min-height: 48px;
+    }
+
+    .module-link {
+      display: inline-block;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 18px;
+    }
+
+    /* RECURSOS */
+
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .resource {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .resource .symbol {
+      font-size: 25px;
+      margin-bottom: 12px;
+    }
+
+    .resource h3 {
+      font-size: 16px;
+      margin-bottom: 7px;
+    }
+
+    .resource p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* RODAPÉ */
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 0;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    footer strong {
+      color: var(--text);
+    }
+
+    /* RESPONSIVIDADE */
+
+    @media (max-width: 700px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding: 65px 0 45px;
+      }
+
+      .stats {
+        gap: 9px;
+        margin-bottom: 55px;
+      }
+
+      .stat-card {
+        padding: 14px;
+      }
+
+      .stat-card strong {
+        font-size: 23px;
+      }
+
+      .stat-card span {
+        font-size: 11px;
+      }
+
+      .modules-grid,
+      .resources-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title {
+        font-size: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVEGAÇÃO -->
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="brand">
+          <div class="brand-icon">∑</div>
+          <div>
+            PROBABILIDADE & ESTATÍSTICA
+            <small>REPOSITÓRIO ACADÊMICO</small>
+          </div>
+        </a>
+
+        <div class="nav-links">
+          <a href="#inicio">Início</a>
+          <a href="#conteudos">Conteúdos</a>
+          <a href="#recursos">Recursos</a>
+          <a href="#sobre">Sobre</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- APRESENTAÇÃO -->
+    <section class="hero" id="inicio">
+      <div class="container">
+
+        <div class="eyebrow">
+          MATEMÁTICA · ANÁLISE DE DADOS · COMPUTAÇÃO
+        </div>
+
+        <h1>
+          Compreender dados.
+          <span>Interpretar o mundo.</span>
+        </h1>
+
+        <p>
+          Um espaço de aprendizagem dedicado à Probabilidade
+          e Estatística, reunindo fundamentos matemáticos,
+          demonstrações, exemplos resolvidos e aplicações práticas.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#conteudos" class="btn btn-primary">
+            Explorar conteúdos →
+          </a>
+
+          <a href="#sobre" class="btn btn-outline">
+            Conhecer o projeto
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- INDICADORES -->
+    <section class="container">
+      <div class="stats">
+
+        <div class="stat-card">
+          <strong>05</strong>
+          <span>Módulos de aprendizagem</span>
+        </div>
+
+        <div class="stat-card">
+          <strong>17</strong>
+          <span>Tópicos centrais previstos</span>
+        </div>
+
+        <div class="stat-card">
+          <strong>2026.2</strong>
+          <span>Período acadêmico</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTEÚDOS -->
+    <section class="section" id="conteudos">
+      <div class="container">
+
+        <div class="section-label">TRILHA DE APRENDIZAGEM</div>
+
+        <h2 class="section-title">Explore os módulos</h2>
+
+        <p class="section-description">
+          Uma jornada progressiva pelos principais conceitos
+          da estatística, dos fundamentos à modelagem matemática.
+        </p>
+
+        <div class="modules-grid">
+
+          <a href="./01-fundamentos/README.md" class="module-card">
+            <span class="module-number">MÓDULO 01</span>
+            <h3>Fundamentos da Estatística</h3>
+            <p>
+              Conceitos introdutórios, variáveis, métodos
+              descritivos e análise exploratória.
+            </p>
+            <span class="module-link">Explorar módulo →</span>
+          </a>
+
+          <a href="./02-probabilidade/README.md" class="module-card">
+            <span class="module-number">MÓDULO 02</span>
+            <h3>Fundamentos da Probabilidade</h3>
+            <p>
+              Análise combinatória, eventos, axiomas,
+              probabilidade condicional e Bayes.
+            </p>
+            <span class="module-link">Explorar módulo →</span>
+          </a>
+
+          <a href="./03-variaveis-e-distribuicoes/README.md" class="module-card">
+            <span class="module-number">MÓDULO 03</span>
+            <h3>Variáveis e Distribuições</h3>
+            <p>
+              Variáveis aleatórias, distribuições discretas,
+              contínuas e distribuição normal.
+            </p>
+            <span class="module-link">Explorar módulo →</span>
+          </a>
+
+          <a href="./04-inferencia-estatistica/README.md" class="module-card">
+            <span class="module-number">MÓDULO 04</span>
+            <h3>Inferência Estatística</h3>
+            <p>
+              Amostragem, estimação, intervalos de confiança
+              e testes de hipóteses.
+            </p>
+            <span class="module-link">Explorar módulo →</span>
+          </a>
+
+          <a href="./05-modelagem-estatistica/README.md" class="module-card">
+            <span class="module-number">MÓDULO 05</span>
+            <h3>Modelagem Estatística</h3>
+            <p>
+              Correlação, regressão linear e análise
+              de variância (ANOVA).
+            </p>
+            <span class="module-link">Explorar módulo →</span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- RECURSOS -->
+    <section class="section" id="recursos">
+      <div class="container">
+
+        <div class="section-label">MATERIAL DE APOIO</div>
+
+        <h2 class="section-title">Aprenda na prática</h2>
+
+        <p class="section-description">
+          Além da teoria, o repositório reunirá materiais
+          para exercitar e aplicar os conhecimentos.
+        </p>
+
+        <div class="resources-grid">
+
+          <a href="./exercicios/README.md" class="resource">
+            <div class="symbol">✎</div>
+            <h3>Exercícios</h3>
+            <p>
+              Atividades, questões e resoluções comentadas.
+            </p>
+          </a>
+
+          <a href="./projetos/README.md" class="resource">
+            <div class="symbol">⌘</div>
+            <h3>Projetos</h3>
+            <p>
+              Simulações, análises e aplicações computacionais.
+            </p>
+          </a>
+
+          <a href="./referencias/README.md" class="resource">
+            <div class="symbol">▤</div>
+            <h3>Referências</h3>
+            <p>
+              Bibliografia, artigos e materiais de consulta.
+            </p>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="section" id="sobre">
+      <div class="container">
+
+        <div class="section-label">SOBRE O PROJETO</div>
+
+        <h2 class="section-title">
+          Conhecimento organizado e aplicado.
+        </h2>
+
+        <p class="section-description">
+          Este repositório é um projeto acadêmico desenvolvido
+          como apoio ao estudo da disciplina de Probabilidade
+          e Estatística. Seu propósito é documentar a aprendizagem,
+          conectar teoria e prática e construir um material
+          de consulta acessível e organizado.
+        </p>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <div class="container">
+      <strong>Probabilidade e Estatística</strong>
+      <p>Projeto acadêmico · 2026.2</p>
+      <p>Desenvolvido com HTML, CSS e GitHub Pages.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
