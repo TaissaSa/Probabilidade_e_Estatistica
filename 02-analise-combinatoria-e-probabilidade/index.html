@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Módulo 01 - Introdução e Estatística Descritiva. Material de estudo de Probabilidade e Estatística.">
-  <title>Módulo 01 | Estatística Descritiva</title>
+  <meta name="description" content="Módulo 02 - Análise Combinatória e Probabilidade. Material de estudo de Probabilidade e Estatística.">
+  <title>Módulo 02 | Análise Combinatória e Probabilidade</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -467,19 +467,20 @@
 
 <div class="layout">
 
-<aside>
+  <aside>
     <div class="menu-title">Nesta unidade</div>
     <ul class="menu">
+      <li><a href="#inicio">Visão geral</a></li>
       <li><a href="#introducao">01. Introdução</a></li>
-      <li><a href=#principios">Princípios de contagem</a></li>
-      <li><a href="#fatorial">Fatorial</a></li>
-      <li><a href="#permutacao">Permutação</a></li>
-      <li><a href="#arranjo">Arranjo</a></li>
-      <li><a href="#combinacao">Combinação</a></li>
-      <li><a href="#probabilidade">Probabilidade</a></li>
-      <li><a href="#eventos">Eventos</a></li>
-      <li><a href="#teoremas">Teoremas fundamentais</a></li>
-      <li><a href="#revisao">Revisão</a></li>
+      <li><a href="#contagem">02. Princípios de contagem</a></li>
+      <li><a href="#fatorial">03. Fatorial</a></li>
+      <li><a href="#permutacao">04. Permutação</a></li>
+      <li><a href="#arranjo">05. Arranjo</a></li>
+      <li><a href="#combinacao">06. Combinação</a></li>
+      <li><a href="#probabilidade">07. Fundamentos da probabilidade</a></li>
+      <li><a href="#eventos">08. Operações com eventos</a></li>
+      <li><a href="#teoremas">09. Teoremas fundamentais</a></li>
+      <li><a href="#revisao">Revisão da unidade</a></li>
     </ul>
   </aside>
 
@@ -489,208 +490,814 @@
       Início / Conteúdos / Módulo 02
     </div>
 
-    <div class="hero">
-      <span class="tag">MÓDULO 02</span>
+    <header class="hero" id="inicio">
+      <div class="eyebrow">Módulo 02 · Fundamentos matemáticos</div>
       <h1>Análise Combinatória e Probabilidade</h1>
-      <p>Estudo dos métodos de contagem e dos fundamentos matemáticos para compreender e calcular a ocorrência de eventos aleatórios.</p>
-    </div>
+      <p>
+        Estude os princípios matemáticos de contagem e os fundamentos
+        da probabilidade. Aprenda a identificar possibilidades, calcular
+        chances e interpretar situações que envolvem fenômenos aleatórios.
+      </p>
+      <div class="hero-meta">
+        <span class="tag">Análise combinatória</span>
+        <span class="tag">Princípios de contagem</span>
+        <span class="tag">Teoria das probabilidades</span>
+      </div>
+    </header>
 
-    <section id="introducao">
-      <h2>01. Introdução</h2>
-      <p>A análise combinatória estuda técnicas de contagem. Ela permite determinar quantas possibilidades existem em uma situação sem precisar enumerar individualmente todos os resultados.</p>
-      <p>A probabilidade utiliza esses princípios para analisar a chance de ocorrência de eventos em experimentos aleatórios.</p>
+    <section>
+      <div class="section-heading">
+        <small>Apresentação</small>
+        <h2>Objetivos de aprendizagem</h2>
+      </div>
+      <div class="card">
+        <p>Ao concluir esta unidade, você deverá ser capaz de:</p>
+        <ul class="checklist">
+          <li>Aplicar os princípios aditivo e multiplicativo da contagem.</li>
+          <li>Compreender o conceito de fatorial.</li>
+          <li>Distinguir permutação, arranjo e combinação.</li>
+          <li>Identificar espaços amostrais e eventos.</li>
+          <li>Calcular probabilidades em experimentos aleatórios.</li>
+          <li>Compreender operações entre eventos.</li>
+          <li>Resolver problemas envolvendo probabilidade condicional.</li>
+          <li>Aplicar os teoremas fundamentais da probabilidade.</li>
+        </ul>
+      </div>
     </section>
 
-    <section id="principios">
-      <h2>02. Princípios de contagem</h2>
+    <section id="introducao">
+      <div class="section-heading">
+        <small>01 · Conceitos fundamentais</small>
+        <h2>Introdução à Análise Combinatória e à Probabilidade</h2>
+      </div>
+
+      <p>
+        A Análise Combinatória é a área da Matemática que estuda
+        métodos de contagem. Ela permite determinar quantas maneiras
+        diferentes uma situação pode ocorrer sem que seja necessário
+        listar individualmente todas as possibilidades.
+      </p>
+
+      <p>
+        A Probabilidade, por sua vez, é o ramo da Matemática que
+        estuda os fenômenos aleatórios e quantifica a possibilidade
+        de ocorrência de determinados resultados.
+      </p>
+
+      <div class="grid-2">
+        <div class="concept-card">
+          <h3>Análise Combinatória</h3>
+          <p>
+            Desenvolve técnicas para contar possibilidades,
+            organizar elementos e formar agrupamentos.
+          </p>
+        </div>
+        <div class="concept-card">
+          <h3>Probabilidade</h3>
+          <p>
+            Analisa experimentos aleatórios e determina a chance
+            de ocorrência de eventos.
+          </p>
+        </div>
+      </div>
+
+      <div class="note">
+        <p>
+          <strong>Ideia central:</strong> a Análise Combinatória
+          permite contar resultados possíveis, enquanto a
+          Probabilidade utiliza essas possibilidades para
+          estudar a ocorrência de eventos.
+        </p>
+      </div>
+    </section>
+
+    <section id="contagem">
+      <div class="section-heading">
+        <small>02 · Técnicas de contagem</small>
+        <h2>Princípios de contagem</h2>
+      </div>
 
       <h3>Princípio aditivo</h3>
-      <p>Quando uma escolha pode ser realizada por caminhos mutuamente exclusivos, somamos as possibilidades.</p>
+      <p>
+        O princípio aditivo é utilizado quando uma atividade pode
+        ser realizada por alternativas mutuamente exclusivas.
+        Nesse caso, somamos o número de possibilidades de cada alternativa.
+      </p>
+
       <div class="formula">
-        \[N = m+n\]
+        <div class="formula-label">Representação matemática</div>
+        \[
+          N = n_1+n_2+\cdots+n_k
+        \]
       </div>
 
       <h3>Princípio multiplicativo</h3>
-      <p>Quando uma atividade ocorre em etapas sucessivas, multiplicamos o número de possibilidades de cada etapa.</p>
+      <p>
+        Também conhecido como princípio fundamental da contagem,
+        é aplicado quando uma atividade é realizada em etapas sucessivas.
+        O total de possibilidades é obtido multiplicando as opções
+        disponíveis em cada etapa.
+      </p>
+
       <div class="formula">
-        \[N = n_1 \cdot n_2 \cdot \ldots \cdot n_k\]
+        <div class="formula-label">Representação matemática</div>
+        \[
+          N = n_1\cdot n_2\cdot \ldots \cdot n_k
+        \]
       </div>
 
       <div class="example">
-        <strong>Exemplo:</strong>
-        <p>Uma pessoa possui 3 camisetas e 2 calças. O número de combinações possíveis de roupas é:</p>
-        \[3 \times 2 = 6\]
+        <div class="example-title">Exemplo resolvido</div>
+        <p>
+          Uma pessoa possui 3 camisetas e 2 calças.
+          Quantas combinações diferentes de roupas ela pode formar,
+          utilizando uma camiseta e uma calça?
+        </p>
+        <div class="formula">
+          \[
+            N = 3\cdot 2 = 6
+          \]
+        </div>
+        <p>
+          Portanto, existem 6 combinações possíveis.
+        </p>
+      </div>
+
+      <div class="warning">
+        <p>
+          <strong>Atenção:</strong> a escolha entre adição e
+          multiplicação depende da estrutura do problema.
+          Alternativas exclusivas indicam soma; etapas sucessivas
+          indicam multiplicação.
+        </p>
       </div>
     </section>
 
     <section id="fatorial">
-      <h2>03. Fatorial</h2>
-      <p>O fatorial de um número natural é o produto desse número por todos os seus antecessores positivos.</p>
-      <div class="formula">
-        \[n! = n \cdot (n-1) \cdot \ldots \cdot 2 \cdot 1\]
-        \[0! = 1\]
+      <div class="section-heading">
+        <small>03 · Operações matemáticas</small>
+        <h2>Fatorial</h2>
       </div>
+
+      <p>
+        O fatorial de um número natural n, representado por n!,
+        corresponde ao produto de todos os números naturais
+        positivos menores ou iguais a n.
+      </p>
+
+      <div class="formula">
+        <div class="formula-label">Definição de fatorial</div>
+        \[
+          n! = n\cdot(n-1)\cdot(n-2)\cdots 2\cdot 1
+        \]
+      </div>
+
+      <p>Por convenção matemática:</p>
+
+      <div class="formula">
+        \[
+          0! = 1
+        \]
+      </div>
+
       <div class="example">
-        <strong>Exemplo:</strong>
-        \[5! = 5 \cdot 4 \cdot 3 \cdot 2 \cdot 1 = 120\]
+        <div class="example-title">Exemplo resolvido</div>
+        <p>Calcule o fatorial de 5.</p>
+        <div class="formula">
+          \[
+            5! = 5\cdot4\cdot3\cdot2\cdot1
+          \]
+          \[
+            5! = 120
+          \]
+        </div>
+      </div>
+
+      <h3>Propriedade do fatorial</h3>
+      <p>
+        Para n maior ou igual a 1, o fatorial também pode ser
+        representado de forma recursiva:
+      </p>
+
+      <div class="formula">
+        \[
+          n! = n\cdot(n-1)!
+        \]
+      </div>
+
+      <div class="note">
+        <p>
+          <strong>Aplicação:</strong> o fatorial é utilizado
+          nas fórmulas de permutação, arranjo e combinação.
+        </p>
       </div>
     </section>
 
     <section id="permutacao">
-      <h2>04. Permutação</h2>
-      <p>A permutação corresponde à organização de todos os elementos de um conjunto, considerando que a ordem importa.</p>
-      <div class="formula">
-        \[P_n = n!\]
+      <div class="section-heading">
+        <small>04 · Agrupamentos ordenados</small>
+        <h2>Permutação</h2>
       </div>
+
+      <p>
+        A permutação corresponde à organização de todos os elementos
+        de um conjunto em diferentes ordens.
+        Nesse tipo de agrupamento, a ordem dos elementos importa.
+      </p>
+
+      <h3>Permutação simples</h3>
+      <p>
+        Quando todos os elementos são distintos, o número de
+        permutações de n elementos é:
+      </p>
+
+      <div class="formula">
+        <div class="formula-label">Fórmula da permutação simples</div>
+        \[
+          P_n = n!
+        \]
+      </div>
+
       <div class="example">
-        <strong>Exemplo:</strong>
-        <p>De quantas maneiras 4 pessoas podem se organizar em uma fila?</p>
-        \[P_4 = 4! = 24\]
+        <div class="example-title">Exemplo resolvido</div>
+        <p>
+          De quantas maneiras diferentes 4 pessoas podem se
+          organizar em uma fila?
+        </p>
+        <div class="formula">
+          \[
+            P_4 = 4!
+          \]
+          \[
+            P_4 = 4\cdot3\cdot2\cdot1 = 24
+          \]
+        </div>
+        <p>
+          Portanto, existem 24 maneiras diferentes de organizar
+          as quatro pessoas.
+        </p>
+      </div>
+
+      <h3>Permutação com elementos repetidos</h3>
+      <p>
+        Quando existem elementos repetidos, o número de permutações
+        distintas é calculado dividindo o fatorial do total de
+        elementos pelos fatoriais das quantidades repetidas.
+      </p>
+
+      <div class="formula">
+        \[
+          P_n^{a,b,\ldots} =
+          \frac{n!}{a!\cdot b!\cdots}
+        \]
+      </div>
+
+      <div class="example">
+        <div class="example-title">Exemplo resolvido</div>
+        <p>
+          Quantos anagramas distintos podem ser formados com
+          as letras da palavra ARARA?
+        </p>
+        <p>
+          São 5 letras, sendo 3 letras A e 2 letras R.
+        </p>
+        <div class="formula">
+          \[
+            P_5^{3,2} = \frac{5!}{3!\cdot2!}
+          \]
+          \[
+            P_5^{3,2} = \frac{120}{12}=10
+          \]
+        </div>
+        <p>Existem 10 anagramas distintos.</p>
       </div>
     </section>
 
     <section id="arranjo">
-      <h2>05. Arranjo</h2>
-      <p>O arranjo seleciona parte dos elementos de um conjunto, considerando a ordem dos elementos escolhidos.</p>
-      <div class="formula">
-        \[A_{n,p} = \frac{n!}{(n-p)!}\]
+      <div class="section-heading">
+        <small>05 · Seleção ordenada</small>
+        <h2>Arranjo</h2>
       </div>
+
+      <p>
+        O arranjo consiste em selecionar uma quantidade de elementos
+        de um conjunto, considerando a ordem em que são escolhidos.
+        Diferentemente da permutação, não é necessário utilizar
+        todos os elementos disponíveis.
+      </p>
+
+      <div class="formula">
+        <div class="formula-label">Fórmula do arranjo simples</div>
+        \[
+          A_{n,p} = \frac{n!}{(n-p)!}
+        \]
+      </div>
+
+      <p>Em que:</p>
+      <ul>
+        <li><strong>n:</strong> quantidade total de elementos disponíveis.</li>
+        <li><strong>p:</strong> quantidade de elementos selecionados.</li>
+        <li><strong>Aₙ,ₚ:</strong> número de arranjos possíveis.</li>
+      </ul>
+
       <div class="example">
-        <strong>Exemplo:</strong>
-        <p>Em uma competição com 5 participantes, de quantas maneiras podem ser ocupados o primeiro e o segundo lugar?</p>
-        \[A_{5,2} = \frac{5!}{3!} = 20\]
+        <div class="example-title">Exemplo resolvido</div>
+        <p>
+          Em uma competição com 5 participantes, de quantas maneiras
+          diferentes podem ser ocupados o primeiro e o segundo lugar?
+        </p>
+        <div class="formula">
+          \[
+            A_{5,2} = \frac{5!}{(5-2)!}
+          \]
+          \[
+            A_{5,2} = \frac{120}{6}=20
+          \]
+        </div>
+        <p>
+          Existem 20 possibilidades, pois a posição ocupada por
+          cada participante altera o resultado.
+        </p>
+      </div>
+
+      <div class="note">
+        <p>
+          <strong>Como identificar:</strong> se a ordem dos elementos
+          escolhidos altera o resultado e nem todos precisam ser
+          utilizados, o problema pode envolver arranjo.
+        </p>
       </div>
     </section>
 
     <section id="combinacao">
-      <h2>06. Combinação</h2>
-      <p>A combinação seleciona elementos de um conjunto sem considerar a ordem da escolha.</p>
-      <div class="formula">
-        \[C_{n,p} = \binom{n}{p} = \frac{n!}{p!(n-p)!}\]
+      <div class="section-heading">
+        <small>06 · Seleção não ordenada</small>
+        <h2>Combinação</h2>
       </div>
+
+      <p>
+        A combinação consiste em selecionar uma quantidade de
+        elementos de um conjunto sem considerar a ordem da escolha.
+        Agrupamentos formados pelos mesmos elementos são considerados
+        iguais, independentemente da sequência.
+      </p>
+
+      <div class="formula">
+        <div class="formula-label">Fórmula da combinação simples</div>
+        \[
+          C_{n,p} = \binom{n}{p}
+          = \frac{n!}{p!(n-p)!}
+        \]
+      </div>
+
+      <p>Em que:</p>
+      <ul>
+        <li><strong>n:</strong> quantidade total de elementos disponíveis.</li>
+        <li><strong>p:</strong> quantidade de elementos selecionados.</li>
+        <li><strong>Cₙ,ₚ:</strong> número de combinações possíveis.</li>
+      </ul>
+
       <div class="example">
-        <strong>Exemplo:</strong>
-        <p>De quantas maneiras podemos escolher 2 pessoas entre 5 para formar uma equipe?</p>
-        \[C_{5,2} = \frac{5!}{2!3!} = 10\]
+        <div class="example-title">Exemplo resolvido</div>
+        <p>
+          De quantas maneiras podemos escolher 2 pessoas entre
+          5 para formar uma equipe?
+        </p>
+        <div class="formula">
+          \[
+            C_{5,2} = \frac{5!}{2!(5-2)!}
+          \]
+          \[
+            C_{5,2} = \frac{120}{2\cdot6}=10
+          \]
+        </div>
+        <p>Existem 10 equipes possíveis.</p>
+      </div>
+
+      <h3>Comparação entre os agrupamentos</h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tipo</th>
+              <th>Utiliza todos?</th>
+              <th>A ordem importa?</th>
+              <th>Fórmula</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Permutação</td>
+              <td>Sim</td>
+              <td>Sim</td>
+              <td>n!</td>
+            </tr>
+            <tr>
+              <td>Arranjo</td>
+              <td>Não necessariamente</td>
+              <td>Sim</td>
+              <td>n!/(n-p)!</td>
+            </tr>
+            <tr>
+              <td>Combinação</td>
+              <td>Não necessariamente</td>
+              <td>Não</td>
+              <td>n!/[p!(n-p)!]</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="warning">
+        <p>
+          <strong>Atenção:</strong> a principal diferença entre
+          arranjo e combinação está na importância da ordem.
+          Se trocar a posição dos elementos modifica o resultado,
+          a ordem importa.
+        </p>
       </div>
     </section>
 
     <section id="probabilidade">
-      <h2>07. Fundamentos da probabilidade</h2>
-      <p>Probabilidade é uma medida numérica da possibilidade de ocorrência de um evento.</p>
+      <div class="section-heading">
+        <small>07 · Experimentos aleatórios</small>
+        <h2>Fundamentos da Probabilidade</h2>
+      </div>
+
+      <p>
+        A probabilidade é uma medida numérica que representa a
+        possibilidade de ocorrência de um evento em um experimento
+        aleatório.
+      </p>
+
+      <h3>Experimento aleatório</h3>
+      <p>
+        É um procedimento cujo resultado não pode ser determinado
+        com certeza antes de sua realização, embora os resultados
+        possíveis sejam conhecidos.
+      </p>
 
       <h3>Espaço amostral</h3>
-      <p>É o conjunto de todos os resultados possíveis de um experimento aleatório, representado por \(\Omega\).</p>
+      <p>
+        É o conjunto de todos os resultados possíveis de um
+        experimento aleatório, geralmente representado pela letra
+        grega ômega (Ω).
+      </p>
+
+      <div class="example">
+        <div class="example-title">Exemplo prático</div>
+        <p>
+          Ao lançar um dado comum de seis faces, o espaço amostral é:
+        </p>
+        <div class="formula">
+          \[
+            \Omega = \{1,2,3,4,5,6\}
+          \]
+        </div>
+      </div>
 
       <h3>Evento</h3>
-      <p>É qualquer subconjunto do espaço amostral.</p>
+      <p>
+        Um evento é qualquer subconjunto do espaço amostral.
+        Ele representa um resultado ou conjunto de resultados
+        de interesse.
+      </p>
+
+      <div class="example">
+        <div class="example-title">Exemplo prático</div>
+        <p>
+          No lançamento de um dado, considere o evento A:
+          obter um número par.
+        </p>
+        <div class="formula">
+          \[
+            A = \{2,4,6\}
+          \]
+        </div>
+      </div>
 
       <h3>Probabilidade clássica</h3>
-      <p>Quando todos os resultados são equiprováveis, a probabilidade de um evento A é:</p>
+      <p>
+        Quando todos os resultados possíveis possuem a mesma
+        chance de ocorrência, a probabilidade de um evento A
+        é calculada pela razão entre os resultados favoráveis
+        e o total de resultados possíveis.
+      </p>
+
       <div class="formula">
-        \[P(A) = \frac{n(A)}{n(\Omega)}\]
+        <div class="formula-label">Fórmula da probabilidade clássica</div>
+        \[
+          P(A)=\frac{n(A)}{n(\Omega)}
+        \]
       </div>
 
       <div class="example">
-        <strong>Exemplo:</strong>
-        <p>Ao lançar um dado honesto, qual a probabilidade de obter um número par?</p>
-        \[P(A) = \frac{3}{6} = \frac{1}{2} = 50\%\]
+        <div class="example-title">Exemplo resolvido</div>
+        <p>
+          Qual é a probabilidade de obter um número par no
+          lançamento de um dado honesto?
+        </p>
+        <p>Existem 3 resultados favoráveis entre 6 possíveis.</p>
+        <div class="formula">
+          \[
+            P(A)=\frac{3}{6}=\frac{1}{2}=0{,}5
+          \]
+        </div>
+        <p>A probabilidade é de 50%.</p>
+      </div>
+
+      <h3>Propriedades básicas</h3>
+      <div class="formula">
+        \[
+          0 \leq P(A) \leq 1
+        \]
+        \[
+          P(\Omega)=1
+        \]
+        \[
+          P(\varnothing)=0
+        \]
+      </div>
+
+      <div class="note">
+        <p>
+          <strong>Interpretação:</strong> uma probabilidade igual
+          a zero indica um evento impossível, enquanto uma
+          probabilidade igual a um indica um evento certo.
+        </p>
       </div>
     </section>
 
     <section id="eventos">
-      <h2>08. Operações com eventos</h2>
+      <div class="section-heading">
+        <small>08 · Relações entre eventos</small>
+        <h2>Operações com eventos</h2>
+      </div>
 
-      <div class="cards">
-        <div class="card">
-          <h3>União</h3>
-          <p>Ocorre A ou B, incluindo a possibilidade de ambos.</p>
-          \[A \cup B\]
+      <p>
+        Os eventos podem ser relacionados por operações de conjuntos.
+        Essas operações permitem representar situações em que
+        diferentes acontecimentos podem ocorrer simultaneamente
+        ou alternativamente.
+      </p>
+
+      <h3>União de eventos</h3>
+      <p>
+        A união de dois eventos A e B representa a ocorrência
+        de pelo menos um deles.
+      </p>
+
+      <div class="formula">
+        \[
+          A\cup B
+        \]
+      </div>
+
+      <h3>Interseção de eventos</h3>
+      <p>
+        A interseção representa a ocorrência simultânea dos
+        eventos A e B.
+      </p>
+
+      <div class="formula">
+        \[
+          A\cap B
+        \]
+      </div>
+
+      <h3>Evento complementar</h3>
+      <p>
+        O complementar de A representa todos os resultados
+        do espaço amostral que não pertencem ao evento A.
+      </p>
+
+      <div class="formula">
+        \[
+          A^c = \Omega-A
+        \]
+        \[
+          P(A^c)=1-P(A)
+        \]
+      </div>
+
+      <h3>Eventos mutuamente exclusivos</h3>
+      <p>
+        Dois eventos são mutuamente exclusivos quando não podem
+        ocorrer simultaneamente.
+      </p>
+
+      <div class="formula">
+        \[
+          A\cap B=\varnothing
+        \]
+      </div>
+
+      <div class="grid-2">
+        <div class="concept-card">
+          <h3>Evento certo</h3>
+          <p>É aquele que corresponde ao próprio espaço amostral.</p>
+          \[
+            P(\Omega)=1
+          \]
         </div>
-
-        <div class="card">
-          <h3>Interseção</h3>
-          <p>Ocorrem A e B simultaneamente.</p>
-          \[A \cap B\]
-        </div>
-
-        <div class="card">
-          <h3>Complementar</h3>
-          <p>O evento A não ocorre.</p>
-          \[A^c\]
-        </div>
-
-        <div class="card">
-          <h3>Eventos mutuamente exclusivos</h3>
-          <p>Não podem ocorrer simultaneamente.</p>
-          \[A \cap B = \varnothing\]
+        <div class="concept-card">
+          <h3>Evento impossível</h3>
+          <p>É aquele que não possui resultados possíveis.</p>
+          \[
+            P(\varnothing)=0
+          \]
         </div>
       </div>
     </section>
 
     <section id="teoremas">
-      <h2>09. Teoremas fundamentais</h2>
+      <div class="section-heading">
+        <small>09 · Regras e teoremas</small>
+        <h2>Teoremas fundamentais da Probabilidade</h2>
+      </div>
 
       <h3>Regra da adição</h3>
+      <p>
+        A regra da adição permite calcular a probabilidade da união
+        de dois eventos, evitando contar duas vezes os resultados
+        que pertencem simultaneamente a ambos.
+      </p>
+
       <div class="formula">
-        \[P(A \cup B) = P(A) + P(B) - P(A \cap B)\]
+        \[
+          P(A\cup B)=P(A)+P(B)-P(A\cap B)
+        \]
+      </div>
+
+      <p>
+        Quando os eventos são mutuamente exclusivos,
+        a interseção é vazia e a fórmula pode ser simplificada:
+      </p>
+
+      <div class="formula">
+        \[
+          P(A\cup B)=P(A)+P(B)
+        \]
       </div>
 
       <h3>Probabilidade condicional</h3>
-      <p>Representa a probabilidade de A ocorrer sabendo que B já ocorreu.</p>
+      <p>
+        A probabilidade condicional representa a chance de ocorrência
+        de um evento A sabendo que outro evento B já ocorreu.
+      </p>
+
       <div class="formula">
-        \[P(A|B) = \frac{P(A \cap B)}{P(B)}, \quad P(B)>0\]
+        <div class="formula-label">Fórmula da probabilidade condicional</div>
+        \[
+          P(A|B)=\frac{P(A\cap B)}{P(B)}
+        \]
+        \[
+          P(B)>0
+        \]
+      </div>
+
+      <div class="example">
+        <div class="example-title">Exemplo resolvido</div>
+        <p>
+          Em um grupo de 10 estudantes, 6 são mulheres.
+          Entre essas 6 mulheres, 4 utilizam transporte público.
+          Sabendo que uma pessoa selecionada é mulher, qual é
+          a probabilidade de ela utilizar transporte público?
+        </p>
+        <div class="formula">
+          \[
+            P(\text{transporte}|\text{mulher})
+            =\frac{4}{6}
+          \]
+          \[
+            P=\frac{2}{3}\approx66{,}67\%
+          \]
+        </div>
       </div>
 
       <h3>Regra da multiplicação</h3>
+      <p>
+        A regra da multiplicação permite calcular a probabilidade
+        de ocorrência simultânea de dois eventos.
+      </p>
+
       <div class="formula">
-        \[P(A \cap B) = P(A|B) \cdot P(B)\]
+        \[
+          P(A\cap B)=P(A|B)\cdot P(B)
+        \]
       </div>
 
       <h3>Eventos independentes</h3>
-      <p>Dois eventos são independentes quando a ocorrência de um não altera a probabilidade do outro.</p>
+      <p>
+        Dois eventos são independentes quando a ocorrência
+        de um não altera a probabilidade de ocorrência do outro.
+      </p>
+
       <div class="formula">
-        \[P(A \cap B) = P(A)\cdot P(B)\]
+        \[
+          P(A\cap B)=P(A)\cdot P(B)
+        \]
+      </div>
+
+      <div class="example">
+        <div class="example-title">Exemplo resolvido</div>
+        <p>
+          Uma moeda honesta é lançada duas vezes.
+          Qual é a probabilidade de obter cara nos dois lançamentos?
+        </p>
+        <div class="formula">
+          \[
+            P(A\cap B)=\frac{1}{2}\cdot\frac{1}{2}
+          \]
+          \[
+            P(A\cap B)=\frac{1}{4}=25\%
+          \]
+        </div>
+      </div>
+
+      <h3>Teorema da probabilidade total</h3>
+      <p>
+        O teorema da probabilidade total permite calcular a
+        probabilidade de um evento considerando diferentes
+        possibilidades que formam uma partição do espaço amostral.
+      </p>
+
+      <p>
+        Se os eventos \(B_1,B_2,\ldots,B_n\) formam uma partição
+        do espaço amostral, então:
+      </p>
+
+      <div class="formula">
+        \[
+          P(A)=\sum_{i=1}^{n}P(A|B_i)P(B_i)
+        \]
       </div>
 
       <h3>Teorema de Bayes</h3>
+      <p>
+        O teorema de Bayes permite atualizar uma probabilidade
+        considerando uma nova informação observada.
+      </p>
+
       <div class="formula">
-        \[P(A|B) = \frac{P(B|A)\cdot P(A)}{P(B)}\]
+        <div class="formula-label">Fórmula de Bayes</div>
+        \[
+          P(B_j|A)=
+          \frac{P(A|B_j)P(B_j)}{P(A)}
+        \]
       </div>
 
       <div class="note">
-        <strong>Atenção:</strong>
-        <p>Probabilidade condicional e independência são conceitos diferentes. Dois eventos independentes não alteram as probabilidades um do outro; eventos condicionais são analisados considerando uma informação prévia.</p>
+        <p>
+          <strong>Importante:</strong> eventos independentes não
+          devem ser confundidos com eventos mutuamente exclusivos.
+          Dois eventos independentes podem ocorrer simultaneamente,
+          enquanto eventos mutuamente exclusivos não podem.
+        </p>
       </div>
     </section>
 
     <section id="revisao">
-      <h2>10. Revisão do módulo</h2>
-      <p>Ao concluir este módulo, você deverá compreender:</p>
-      <ul>
-        <li>Princípios aditivo e multiplicativo da contagem;</li>
-        <li>Cálculo de fatorial;</li>
-        <li>Diferenças entre permutação, arranjo e combinação;</li>
-        <li>Espaço amostral e eventos;</li>
-        <li>Cálculo de probabilidades;</li>
-        <li>União, interseção e complementar;</li>
-        <li>Probabilidade condicional e independência;</li>
-        <li>Teoremas fundamentais da probabilidade.</li>
-      </ul>
-      <p>Use os exercícios do repositório para consolidar os conceitos e praticar a resolução de problemas.</p>
+      <div class="section-heading">
+        <small>Encerramento</small>
+        <h2>Revisão da unidade</h2>
+      </div>
+
+      <div class="card">
+        <p>Antes de avançar, verifique se você consegue:</p>
+        <ul class="checklist">
+          <li>Aplicar os princípios aditivo e multiplicativo.</li>
+          <li>Resolver operações envolvendo fatoriais.</li>
+          <li>Calcular permutações simples e com repetição.</li>
+          <li>Identificar situações de arranjo e combinação.</li>
+          <li>Distinguir experimentos aleatórios, espaço amostral e eventos.</li>
+          <li>Calcular probabilidades clássicas.</li>
+          <li>Aplicar operações de união, interseção e complementar.</li>
+          <li>Resolver problemas de probabilidade condicional.</li>
+          <li>Identificar eventos independentes e mutuamente exclusivos.</li>
+          <li>Aplicar a regra da adição, multiplicação, probabilidade total e Bayes.</li>
+        </ul>
+      </div>
+
+      <div class="next-module">
+        <div>
+          <div class="eyebrow">Próxima unidade</div>
+          <strong>Módulo 03 — Variáveis e Distribuições</strong>
+          <p>Continue sua jornada pelos fundamentos da Estatística.</p>
+        </div>
+        <a href="../03-variaveis-e-distribuicoes/">Próximo módulo →</a>
+      </div>
     </section>
 
-    <div class="navigation">
-      <a class="button" href="../01-introducao-e-estatistica-descritiva/">← Módulo 01</a>
-      <a class="button" href="../03-variaveis-e-distribuicoes/">Próximo módulo →</a>
-    </div>
+    <footer class="footer">
+      <p>Probabilidade e Estatística · Material acadêmico de apoio</p>
+      <p>Universidade Federal do Ceará — Campus de Crateús</p>
+      <p><a href="../index.html">Voltar à página inicial</a></p>
+    </footer>
 
   </main>
 </div>
-
-<footer>
-  Repositório de Probabilidade e Estatística · Material de estudo acadêmico
-</footer>
 
 </body>
 </html>
