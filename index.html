@@ -7,7 +7,7 @@
 
   <title>Probabilidade e Estatística | 2026.2</title>
 
-  <meta name="description" content="Repositório acadêmico de Probabilidade e Estatística: teoria, fórmulas, exemplos, exercícios e aplicações.">
+  <meta name="description" content="Ambiente acadêmico de Probabilidade e Estatística com teoria, fórmulas, exemplos, exercícios e ferramentas interativas.">
 
   <style>
     :root {
@@ -28,9 +28,7 @@
       box-sizing: border-box;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       background: var(--bg);
@@ -52,8 +50,12 @@
     /* NAVEGAÇÃO */
 
     header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
       border-bottom: 1px solid var(--border);
       background: rgba(11, 17, 32, 0.96);
+      backdrop-filter: blur(12px);
     }
 
     nav {
@@ -91,21 +93,22 @@
 
     .nav-links {
       display: flex;
-      gap: 25px;
+      gap: 22px;
       color: var(--muted);
-      font-size: 14px;
+      font-size: 13px;
     }
 
-    .nav-links a:hover {
-      color: var(--primary);
-    }
+    .nav-links a:hover { color: var(--primary); }
 
     /* APRESENTAÇÃO */
 
     .hero {
-      padding: 95px 0 65px;
-      background:
-        radial-gradient(ellipse at 80% 20%, #203b6140, transparent 45%);
+      padding: 90px 0 60px;
+      background: radial-gradient(
+        ellipse at 80% 20%,
+        #203b6140,
+        transparent 45%
+      );
     }
 
     .eyebrow {
@@ -123,13 +126,11 @@
       margin-bottom: 22px;
     }
 
-    .hero h1 span {
-      color: var(--primary);
-    }
+    .hero h1 span { color: var(--primary); }
 
     .hero p {
       color: var(--muted);
-      max-width: 650px;
+      max-width: 680px;
       font-size: 17px;
     }
 
@@ -164,9 +165,7 @@
       color: var(--text);
     }
 
-    .btn-outline:hover {
-      border-color: var(--primary);
-    }
+    .btn-outline:hover { border-color: var(--primary); }
 
     /* INDICADORES */
 
@@ -174,7 +173,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 16px;
-      margin: 15px 0 85px;
+      margin: 15px 0 75px;
     }
 
     .stat-card {
@@ -197,9 +196,7 @@
 
     /* SEÇÕES */
 
-    .section {
-      padding: 35px 0 75px;
-    }
+    .section { padding: 35px 0 75px; }
 
     .section-label {
       color: var(--primary);
@@ -217,7 +214,7 @@
     .section-description {
       color: var(--muted);
       margin-bottom: 30px;
-      max-width: 650px;
+      max-width: 700px;
     }
 
     /* MÓDULOS */
@@ -234,6 +231,7 @@
       border-radius: 12px;
       padding: 25px;
       transition: 0.2s;
+      display: block;
     }
 
     .module-card:hover {
@@ -281,6 +279,12 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 22px;
+      transition: 0.2s;
+    }
+
+    .resource:hover {
+      border-color: var(--primary);
+      background: var(--surface-hover);
     }
 
     .resource .symbol {
@@ -298,6 +302,20 @@
       font-size: 13px;
     }
 
+    /* SOBRE */
+
+    .about-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+    }
+
+    .about-box p {
+      color: var(--muted);
+      max-width: 800px;
+    }
+
     /* RODAPÉ */
 
     footer {
@@ -308,57 +326,39 @@
       text-align: center;
     }
 
-    footer strong {
-      color: var(--text);
-    }
+    footer strong { color: var(--text); }
 
     /* RESPONSIVIDADE */
 
     @media (max-width: 700px) {
-      .nav-links {
-        display: none;
-      }
+      .nav-links { display: none; }
 
-      .hero {
-        padding: 65px 0 45px;
-      }
+      .hero { padding: 65px 0 45px; }
 
-      .stats {
-        gap: 9px;
-        margin-bottom: 55px;
-      }
+      .stats { gap: 9px; margin-bottom: 55px; }
 
-      .stat-card {
-        padding: 14px;
-      }
+      .stat-card { padding: 14px; }
 
-      .stat-card strong {
-        font-size: 23px;
-      }
+      .stat-card strong { font-size: 23px; }
 
-      .stat-card span {
-        font-size: 11px;
-      }
+      .stat-card span { font-size: 11px; }
 
       .modules-grid,
       .resources-grid {
         grid-template-columns: 1fr;
       }
 
-      .section-title {
-        font-size: 25px;
-      }
+      .section-title { font-size: 25px; }
     }
   </style>
 </head>
 
 <body>
 
-  <!-- NAVEGAÇÃO -->
   <header>
     <div class="container">
       <nav>
-        <a href="#" class="brand">
+        <a href="#inicio" class="brand">
           <div class="brand-icon">∑</div>
           <div>
             PROBABILIDADE & ESTATÍSTICA
@@ -378,7 +378,6 @@
 
   <main>
 
-    <!-- APRESENTAÇÃO -->
     <section class="hero" id="inicio">
       <div class="container">
 
@@ -392,9 +391,10 @@
         </h1>
 
         <p>
-          Um espaço de aprendizagem dedicado à Probabilidade
-          e Estatística, reunindo fundamentos matemáticos,
-          demonstrações, exemplos resolvidos e aplicações práticas.
+          Um ambiente acadêmico dedicado ao estudo da
+          Probabilidade e Estatística, reunindo fundamentos
+          matemáticos, demonstrações, exemplos resolvidos,
+          exercícios e aplicações computacionais.
         </p>
 
         <div class="hero-buttons">
@@ -410,12 +410,11 @@
       </div>
     </section>
 
-    <!-- INDICADORES -->
     <section class="container">
       <div class="stats">
 
         <div class="stat-card">
-          <strong>05</strong>
+          <strong>06</strong>
           <span>Módulos de aprendizagem</span>
         </div>
 
@@ -432,7 +431,6 @@
       </div>
     </section>
 
-    <!-- CONTEÚDOS -->
     <section class="section" id="conteudos">
       <div class="container">
 
@@ -442,57 +440,68 @@
 
         <p class="section-description">
           Uma jornada progressiva pelos principais conceitos
-          da estatística, dos fundamentos à modelagem matemática.
+          da disciplina, dos fundamentos matemáticos à
+          modelagem e interpretação de dados.
         </p>
 
         <div class="modules-grid">
 
-          <a href="./01-fundamentos/README.md" class="module-card">
+          <a href="./01-introducao-e-estatistica-descritiva/" class="module-card">
             <span class="module-number">MÓDULO 01</span>
-            <h3>Fundamentos da Estatística</h3>
+            <h3>Introdução e Estatística Descritiva</h3>
             <p>
-              Conceitos introdutórios, variáveis, métodos
-              descritivos e análise exploratória.
+              Conceitos fundamentais, população, amostra,
+              variáveis, tabelas, gráficos e medidas estatísticas.
             </p>
             <span class="module-link">Explorar módulo →</span>
           </a>
 
-          <a href="./02-probabilidade/README.md" class="module-card">
+          <a href="./02-analise-combinatoria-e-probabilidade/" class="module-card">
             <span class="module-number">MÓDULO 02</span>
-            <h3>Fundamentos da Probabilidade</h3>
+            <h3>Análise Combinatória e Probabilidade</h3>
             <p>
-              Análise combinatória, eventos, axiomas,
-              probabilidade condicional e Bayes.
+              Princípios de contagem, permutações, arranjos,
+              combinações, eventos e teoremas da probabilidade.
             </p>
             <span class="module-link">Explorar módulo →</span>
           </a>
 
-          <a href="./03-variaveis-e-distribuicoes/README.md" class="module-card">
+          <a href="./03-variaveis-e-distribuicoes/" class="module-card">
             <span class="module-number">MÓDULO 03</span>
-            <h3>Variáveis e Distribuições</h3>
+            <h3>Variáveis Aleatórias e Distribuições</h3>
             <p>
-              Variáveis aleatórias, distribuições discretas,
-              contínuas e distribuição normal.
+              Variáveis discretas e contínuas, distribuições
+              de probabilidade e distribuição normal.
             </p>
             <span class="module-link">Explorar módulo →</span>
           </a>
 
-          <a href="./04-inferencia-estatistica/README.md" class="module-card">
+          <a href="./04-amostragem-e-distribuicoes-amostrais/" class="module-card">
             <span class="module-number">MÓDULO 04</span>
+            <h3>Amostragem e Distribuições Amostrais</h3>
+            <p>
+              Técnicas de amostragem, distribuições amostrais,
+              erro padrão e Teorema Central do Limite.
+            </p>
+            <span class="module-link">Explorar módulo →</span>
+          </a>
+
+          <a href="./05-inferencia-estatistica/" class="module-card">
+            <span class="module-number">MÓDULO 05</span>
             <h3>Inferência Estatística</h3>
             <p>
-              Amostragem, estimação, intervalos de confiança
-              e testes de hipóteses.
+              Estimação, intervalos de confiança,
+              testes de hipóteses e interpretação estatística.
             </p>
             <span class="module-link">Explorar módulo →</span>
           </a>
 
-          <a href="./05-modelagem-estatistica/README.md" class="module-card">
-            <span class="module-number">MÓDULO 05</span>
-            <h3>Modelagem Estatística</h3>
+          <a href="./06-correlacao-regressao-e-anova/" class="module-card">
+            <span class="module-number">MÓDULO 06</span>
+            <h3>Correlação, Regressão e ANOVA</h3>
             <p>
-              Correlação, regressão linear e análise
-              de variância (ANOVA).
+              Relações entre variáveis, correlação,
+              regressão linear e análise de variância.
             </p>
             <span class="module-link">Explorar módulo →</span>
           </a>
@@ -501,7 +510,6 @@
       </div>
     </section>
 
-    <!-- RECURSOS -->
     <section class="section" id="recursos">
       <div class="container">
 
@@ -510,41 +518,34 @@
         <h2 class="section-title">Aprenda na prática</h2>
 
         <p class="section-description">
-          Além da teoria, o repositório reunirá materiais
-          para exercitar e aplicar os conhecimentos.
+          Materiais complementares para aprofundar os estudos
+          e aplicar os conhecimentos desenvolvidos na disciplina.
         </p>
 
         <div class="resources-grid">
 
-          <a href="./exercicios/README.md" class="resource">
+          <a href="./exercicios/" class="resource">
             <div class="symbol">✎</div>
             <h3>Exercícios</h3>
-            <p>
-              Atividades, questões e resoluções comentadas.
-            </p>
+            <p>Listas, questões e resoluções comentadas.</p>
           </a>
 
-          <a href="./projetos/README.md" class="resource">
+          <a href="./projetos/" class="resource">
             <div class="symbol">⌘</div>
             <h3>Projetos</h3>
-            <p>
-              Simulações, análises e aplicações computacionais.
-            </p>
+            <p>Simulações, análises e aplicações computacionais.</p>
           </a>
 
-          <a href="./referencias/README.md" class="resource">
+          <a href="./referencias/" class="resource">
             <div class="symbol">▤</div>
             <h3>Referências</h3>
-            <p>
-              Bibliografia, artigos e materiais de consulta.
-            </p>
+            <p>Bibliografia, artigos e materiais de consulta.</p>
           </a>
 
         </div>
       </div>
     </section>
 
-    <!-- SOBRE -->
     <section class="section" id="sobre">
       <div class="container">
 
@@ -554,25 +555,26 @@
           Conhecimento organizado e aplicado.
         </h2>
 
-        <p class="section-description">
-          Este repositório é um projeto acadêmico desenvolvido
-          como apoio ao estudo da disciplina de Probabilidade
-          e Estatística. Seu propósito é documentar a aprendizagem,
-          conectar teoria e prática e construir um material
-          de consulta acessível e organizado.
-        </p>
+        <div class="about-box">
+          <p>
+            Este repositório é um projeto acadêmico desenvolvido
+            como apoio ao estudo da disciplina de Probabilidade
+            e Estatística. Seu propósito é documentar a aprendizagem,
+            conectar teoria e prática e construir um ambiente
+            de consulta acessível, organizado e interativo.
+          </p>
+        </div>
 
       </div>
     </section>
 
   </main>
 
-  <!-- RODAPÉ -->
   <footer>
     <div class="container">
       <strong>Probabilidade e Estatística</strong>
       <p>Projeto acadêmico · 2026.2</p>
-      <p>Desenvolvido com HTML, CSS e GitHub Pages.</p>
+      <p>Desenvolvido com HTML, CSS e JavaScript.</p>
     </div>
   </footer>
 
