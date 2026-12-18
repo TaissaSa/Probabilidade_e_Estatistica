@@ -1,17 +1,32 @@
-# 05 — Modelagem Estatística
+# 06 — Correlação, Regressão e ANOVA
 
-Este módulo aborda técnicas estatísticas utilizadas
-para analisar relações entre variáveis e construir
-modelos para interpretação de dados.
+Este módulo reúne os conteúdos teóricos e práticos relacionados a 06 — correlação, regressão e anova, integrando conceitos matemáticos, exemplos resolvidos e aplicações estatísticas.
+
+## Objetivos de aprendizagem
+
+- Compreender os conceitos fundamentais do módulo.
+- Aplicar métodos e procedimentos estatísticos.
+- Interpretar resultados e relacioná-los a situações práticas.
 
 ## Conteúdos
 
-- Correlação linear
-- Correlação e causalidade
-- Regressão linear simples
-- Modelo de regressão de grau 1
-- Regressão linear múltipla
-- Análise de Variância (ANOVA)
-- ANOVA unifatorial
-- ANOVA fatorial
-- Aplicações de modelos estatísticos
+- Associação entre variáveis
+- correlação
+- regressão linear simples
+- análise de variância e interpretação de modelos estatísticos.
+
+## Organização dos estudos
+
+- Fundamentação teórica
+- Fórmulas e demonstrações
+- Exemplos resolvidos
+- Aplicações práticas
+- Exercícios de fixação
+
+## Recursos interativos
+
+Em desenvolvimento.
+
+## Referências
+
+Consultar a pasta [Referências](../referencias/README.md).
