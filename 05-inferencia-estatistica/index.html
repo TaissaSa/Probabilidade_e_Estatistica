@@ -1,0 +1,2174 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Módulo 05 - Inferência Estatística: Testes de Hipóteses Paramétricos e Não Paramétricos.">
+  <title>Módulo 05 | Inferência Estatística</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111c2e;
+      --surface-2: #17243a;
+      --border: #263750;
+      --primary: #78a9f5;
+      --primary-soft: rgba(120,169,245,.12);
+      --text: #e6edf7;
+      --muted: #9aaac0;
+      --green: #65d6a0;
+      --yellow: #f1c777;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.75;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: #a8caff;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(11,17,32,.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1250px;
+      margin: auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand {
+      font-weight: 800;
+      color: var(--text);
+      font-size: 15px;
+    }
+
+    .brand span {
+      color: var(--primary);
+    }
+
+    .back-link {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .layout {
+      max-width: 1250px;
+      margin: auto;
+      padding: 35px 24px 70px;
+      display: grid;
+      grid-template-columns: 245px minmax(0, 1fr);
+      gap: 38px;
+      align-items: start;
+    }
+
+    aside {
+      position: sticky;
+      top: 85px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 18px;
+    }
+
+    .menu-title {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .menu {
+      list-style: none;
+    }
+
+    .menu li {
+      margin: 5px 0;
+    }
+
+    .menu a {
+      display: block;
+      padding: 8px 10px;
+      color: var(--muted);
+      font-size: 12px;
+      border-radius: 8px;
+      line-height: 1.5;
+    }
+
+    .menu a:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    main {
+      min-width: 0;
+    }
+
+    .breadcrumb {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 22px;
+    }
+
+    .hero {
+      padding: 35px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 90% 10%, rgba(120,169,245,.16), transparent 35%),
+        var(--surface);
+      margin-bottom: 30px;
+    }
+
+    .eyebrow {
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(27px, 4vw, 39px);
+      line-height: 1.2;
+      letter-spacing: -1.2px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 720px;
+      font-size: 14px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 23px;
+    }
+
+    .tag {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(120,169,245,.2);
+      border-radius: 30px;
+      padding: 5px 12px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    section {
+      margin-bottom: 35px;
+      scroll-margin-top: 90px;
+    }
+
+    .section-heading {
+      margin-bottom: 17px;
+    }
+
+    .section-heading small {
+      display: block;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
+      font-size: 10px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    h2 {
+      font-size: 23px;
+      letter-spacing: -.5px;
+      line-height: 1.35;
+    }
+
+    h3 {
+      font-size: 16px;
+      margin: 22px 0 9px;
+      color: var(--text);
+    }
+
+    p {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 10px 0;
+    }
+
+    ul, ol {
+      color: var(--muted);
+      padding-left: 22px;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+
+    li {
+      margin: 5px 0;
+    }
+
+    strong {
+      color: var(--text);
+    }
+
+    .card, .concept-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 23px;
+      margin: 15px 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 15px;
+    }
+
+    .concept-card {
+      padding: 19px;
+      margin: 0;
+    }
+
+    .concept-card h3 {
+      margin-top: 0;
+      color: var(--primary);
+    }
+
+    .formula {
+      background: #0d1728;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      border-radius: 9px;
+      padding: 18px;
+      margin: 17px 0;
+      overflow-x: auto;
+      color: var(--text);
+    }
+
+    .formula-label {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+    }
+
+    .note, .warning {
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin: 17px 0;
+    }
+
+    .note {
+      background: var(--primary-soft);
+      border: 1px solid rgba(120,169,245,.22);
+    }
+
+    .note p, .warning p {
+      margin: 0;
+      color: var(--text);
+    }
+
+    .warning {
+      background: rgba(241,199,119,.08);
+      border: 1px solid rgba(241,199,119,.22);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 17px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 430px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 11px 13px;
+      text-align: left;
+    }
+
+    th {
+      color: var(--primary);
+      background: var(--surface-2);
+    }
+
+    td {
+      color: var(--muted);
+    }
+
+    .example {
+      border: 1px solid rgba(101,214,160,.25);
+      background: rgba(101,214,160,.045);
+      border-radius: var(--radius);
+      padding: 21px;
+      margin: 18px 0;
+    }
+
+    .example-title {
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .example p {
+      color: var(--text);
+    }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+    }
+
+    .checklist li::before {
+      content: "✓";
+      color: var(--green);
+      font-weight: 800;
+      margin-right: 10px;
+    }
+
+    .steps {
+      counter-reset: step;
+      list-style: none;
+      padding: 0;
+    }
+
+    .steps li {
+      counter-increment: step;
+      padding: 10px 12px;
+      margin: 8px 0;
+      background: var(--surface-2);
+      border-radius: 8px;
+    }
+
+    .steps li::before {
+      content: counter(step) ".";
+      color: var(--primary);
+      font-weight: 800;
+      margin-right: 10px;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 25px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .next-module {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin: 30px 0;
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    @media (max-width: 850px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      aside {
+        position: static;
+      }
+
+      .menu {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0,1fr));
+        gap: 3px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .topbar-inner {
+        padding: 12px 16px;
+      }
+
+      .layout {
+        padding: 22px 15px 45px;
+      }
+
+      .hero {
+        padding: 24px 20px;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      h2 {
+        font-size: 20px;
+      }
+
+      .menu {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">∑ <span>Probabilidade</span> e Estatística</a>
+    <a class="back-link" href="../index.html">← Página inicial</a>
+  </div>
+</header>
+
+<div class="layout">
+
+  <aside>
+    <div class="menu-title">Nesta unidade</div>
+    <ul class="menu">
+      <li><a href="#inicio">Visão geral</a></li>
+      <li><a href="#fundamentos">01. Introdução</a></li>
+      <li><a href="#hipoteses">02. Formulação das hipóteses</a></li>
+      <li><a href="#erros">03. Erros e poder do teste</a></li>
+      <li><a href="#valor-p">04. Valor-P</a></li>
+      <li><a href="#procedimento">05. Procedimento geral</a></li>
+      <li><a href="#teste-z">06. Teste Z para média</a></li>
+      <li><a href="#proporcao">07. Teste Z para proporção</a></li>
+      <li><a href="#teste-t">08. Teste t de Student</a></li>
+      <li><a href="#nao-parametricos">09. Testes não paramétricos</a></li>
+      <li><a href="#comparacao">10. Comparação dos testes</a></li>
+      <li><a href="#exercicios">Exercícios resolvidos</a></li>
+      <li><a href="#revisao">Revisão da unidade</a></li>
+    </ul>
+  </aside>
+
+  <main>
+
+    <div class="breadcrumb">
+      Início / Conteúdos / Módulo 05
+    </div>
+
+    <header class="hero" id="inicio">
+      <div class="eyebrow">Módulo 05 · Inferência Estatística</div>
+
+      <h1>Testes de Hipóteses Paramétricos e Não Paramétricos</h1>
+
+      <p>
+        Aprenda a utilizar informações de amostras para avaliar afirmações
+        sobre parâmetros populacionais. Compreenda os testes estatísticos,
+        os níveis de significância, os erros de decisão e os principais
+        métodos de comparação.
+      </p>
+
+      <div class="hero-meta">
+        <span class="tag">Inferência estatística</span>
+        <span class="tag">Testes de hipóteses</span>
+        <span class="tag">Distribuição Z e t</span>
+        <span class="tag">Wilcoxon</span>
+        <span class="tag">Significância estatística</span>
+      </div>
+    </header>
+
+    <!-- APRESENTAÇÃO -->
+
+    <section>
+      <div class="section-heading">
+        <small>Apresentação</small>
+        <h2>Objetivos de aprendizagem</h2>
+      </div>
+
+      <div class="card">
+        <p>Ao concluir esta unidade, você deverá ser capaz de:</p>
+
+        <ul class="checklist">
+          <li>Compreender os fundamentos da inferência estatística.</li>
+          <li>Formular hipóteses nulas e alternativas.</li>
+          <li>Diferenciar testes bilaterais e unilaterais.</li>
+          <li>Interpretar os erros tipo I e tipo II.</li>
+          <li>Compreender o poder de um teste estatístico.</li>
+          <li>Interpretar o valor-P e o nível de significância.</li>
+          <li>Aplicar testes Z para médias e proporções.</li>
+          <li>Aplicar testes t de Student em diferentes situações.</li>
+          <li>Reconhecer e aplicar testes não paramétricos.</li>
+          <li>Selecionar o teste estatístico adequado ao problema.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 01 FUNDAMENTOS -->
+
+    <section id="fundamentos">
+      <div class="section-heading">
+        <small>01 · Conceitos fundamentais</small>
+        <h2>Introdução à Inferência Estatística</h2>
+      </div>
+
+      <p>
+        A Inferência Estatística é a área da Estatística responsável por
+        utilizar informações obtidas de uma amostra para realizar
+        conclusões sobre uma população.
+      </p>
+
+      <p>
+        Como geralmente não é possível observar todos os elementos
+        de uma população, utilizamos técnicas probabilísticas para
+        avaliar hipóteses, estimar parâmetros e tomar decisões.
+      </p>
+
+      <div class="grid-2">
+
+        <div class="concept-card">
+          <h3>Estimação</h3>
+          <p>
+            Processo de utilizar dados amostrais para estimar valores
+            desconhecidos dos parâmetros populacionais.
+          </p>
+        </div>
+
+        <div class="concept-card">
+          <h3>Teste de hipótese</h3>
+          <p>
+            Procedimento estatístico utilizado para avaliar afirmações
+            sobre parâmetros de uma população.
+          </p>
+        </div>
+
+      </div>
+
+      <h3>O que é um teste de hipótese?</h3>
+
+      <p>
+        Um teste de hipótese é um procedimento que utiliza evidências
+        amostrais para avaliar se uma afirmação sobre determinado
+        parâmetro populacional deve ser rejeitada ou não.
+      </p>
+
+      <div class="note">
+        <p>
+          <strong>Ideia central:</strong> os testes de hipóteses não
+          comprovam definitivamente que uma afirmação é verdadeira.
+          Eles avaliam se os dados apresentam evidências estatísticas
+          suficientes para rejeitar uma hipótese inicial.
+        </p>
+      </div>
+
+      <h3>Aplicações práticas</h3>
+
+      <ul>
+        <li>
+          Engenharia Civil: verificar se a resistência média do concreto
+          atende às especificações de projeto.
+        </li>
+        <li>
+          Engenharia Ambiental: avaliar se um tratamento reduziu
+          a concentração de poluentes.
+        </li>
+        <li>
+          Ciência da Computação: comparar o desempenho de algoritmos.
+        </li>
+        <li>
+          Sistemas de Informação: verificar se o tempo médio de resposta
+          de um servidor ultrapassa um limite estabelecido.
+        </li>
+        <li>
+          Engenharia de Minas: investigar se o teor médio de minério
+          atende a determinado padrão.
+        </li>
+      </ul>
+    </section>
+
+    <!-- 02 HIPOTESES -->
+
+    <section id="hipoteses">
+      <div class="section-heading">
+        <small>02 · Formulação</small>
+        <h2>Hipótese nula e hipótese alternativa</h2>
+      </div>
+
+      <p>
+        Todo teste de hipótese começa com a formulação de duas
+        afirmações concorrentes sobre um parâmetro populacional.
+      </p>
+
+      <div class="grid-2">
+
+        <div class="concept-card">
+          <h3>Hipótese nula (H₀)</h3>
+          <p>
+            Representa a afirmação inicial do teste, geralmente associada
+            à igualdade, ausência de efeito ou ausência de diferença.
+          </p>
+          <div class="formula">
+            \[
+              H_0:\mu=\mu_0
+            \]
+          </div>
+        </div>
+
+        <div class="concept-card">
+          <h3>Hipótese alternativa (H₁)</h3>
+          <p>
+            Representa a afirmação que buscamos encontrar evidências
+            para sustentar por meio dos dados amostrais.
+          </p>
+          <div class="formula">
+            \[
+              H_1:\mu\neq\mu_0
+            \]
+          </div>
+        </div>
+
+      </div>
+
+      <h3>Tipos de hipóteses alternativas</h3>
+
+      <p>
+        A escolha da hipótese alternativa depende da pergunta
+        que o pesquisador deseja responder.
+      </p>
+
+      <div class="card">
+
+        <h3>Teste bilateral</h3>
+
+        <p>
+          Utilizado quando queremos verificar se o parâmetro é diferente
+          do valor de referência, independentemente da direção.
+        </p>
+
+        <div class="formula">
+          \[
+            H_0:\theta=\theta_0
+          \]
+          \[
+            H_1:\theta\neq\theta_0
+          \]
+        </div>
+
+        <h3>Teste unilateral à direita</h3>
+
+        <p>
+          Utilizado quando queremos verificar se o parâmetro
+          é maior que o valor de referência.
+        </p>
+
+        <div class="formula">
+          \[
+            H_0:\theta=\theta_0
+          \]
+          \[
+            H_1:\theta>\theta_0
+          \]
+        </div>
+
+        <h3>Teste unilateral à esquerda</h3>
+
+        <p>
+          Utilizado quando queremos verificar se o parâmetro
+          é menor que o valor de referência.
+        </p>
+
+        <div class="formula">
+          \[
+            H_0:\theta=\theta_0
+          \]
+          \[
+            H_1:\theta<\theta_0
+          \]
+        </div>
+
+      </div>
+
+      <div class="warning">
+        <p>
+          <strong>Atenção:</strong> a hipótese nula deve conter
+          a igualdade. A escolha entre teste unilateral e bilateral
+          deve ser realizada antes da análise dos resultados,
+          considerando o objetivo da pesquisa.
+        </p>
+      </div>
+
+      <h3>Comparação das hipóteses</h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tipo de teste</th>
+              <th>Hipótese alternativa</th>
+              <th>Pergunta investigada</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Bilateral</td>
+              <td>θ ≠ θ₀</td>
+              <td>O parâmetro é diferente?</td>
+            </tr>
+
+            <tr>
+              <td>Unilateral à direita</td>
+              <td>θ > θ₀</td>
+              <td>O parâmetro aumentou?</td>
+            </tr>
+
+            <tr>
+              <td>Unilateral à esquerda</td>
+              <td>θ < θ₀</td>
+              <td>O parâmetro diminuiu?</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 03 ERROS -->
+
+    <section id="erros">
+      <div class="section-heading">
+        <small>03 · Riscos de decisão</small>
+        <h2>Erros tipo I, tipo II e poder do teste</h2>
+      </div>
+
+      <p>
+        Como as decisões estatísticas são tomadas com base em amostras,
+        existe a possibilidade de cometer erros ao avaliar uma hipótese.
+      </p>
+
+      <div class="grid-2">
+
+        <div class="concept-card">
+          <h3>Erro tipo I (α)</h3>
+          <p>
+            Ocorre quando rejeitamos a hipótese nula mesmo sendo
+            ela verdadeira.
+          </p>
+          <div class="formula">
+            \[
+              P(\text{Erro I})=\alpha
+            \]
+          </div>
+        </div>
+
+        <div class="concept-card">
+          <h3>Erro tipo II (β)</h3>
+          <p>
+            Ocorre quando não rejeitamos a hipótese nula,
+            mesmo quando ela é falsa.
+          </p>
+          <div class="formula">
+            \[
+              P(\text{Erro II})=\beta
+            \]
+          </div>
+        </div>
+
+      </div>
+
+      <h3>Poder do teste</h3>
+
+      <p>
+        O poder representa a probabilidade de rejeitar corretamente
+        uma hipótese nula falsa.
+      </p>
+
+      <div class="formula">
+        \[
+          Poder=1-\beta
+        \]
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Decisão</th>
+              <th>H₀ verdadeira</th>
+              <th>H₀ falsa</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Não rejeitar H₀</td>
+              <td>Decisão correta (1 − α)</td>
+              <td>Erro tipo II (β)</td>
+            </tr>
+
+            <tr>
+              <td>Rejeitar H₀</td>
+              <td>Erro tipo I (α)</td>
+              <td>Decisão correta (1 − β)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Relação entre significância, poder e tamanho amostral</h3>
+
+      <ul>
+        <li>
+          Reduzir α, mantendo o tamanho da amostra, pode aumentar
+          a probabilidade de erro tipo II.
+        </li>
+        <li>
+          Aumentar o tamanho da amostra geralmente reduz β.
+        </li>
+        <li>
+          Quanto maior o poder do teste, maior a capacidade
+          de identificar diferenças reais.
+        </li>
+        <li>
+          Diferenças muito pequenas entre parâmetros podem exigir
+          amostras maiores para serem detectadas.
+        </li>
+      </ul>
+
+      <div class="note">
+        <p>
+          <strong>Valores usuais:</strong> utiliza-se frequentemente
+          α = 0,05 e poder de 80% ou 90% no planejamento de estudos.
+        </p>
+      </div>
+    </section>
+
+    <!-- 04 VALOR P -->
+
+    <section id="valor-p">
+      <div class="section-heading">
+        <small>04 · Interpretação estatística</small>
+        <h2>Valor-P e nível de significância</h2>
+      </div>
+
+      <h3>Nível de significância (α)</h3>
+
+      <p>
+        O nível de significância representa a probabilidade máxima
+        tolerada de cometer um erro tipo I, conforme o planejamento
+        do teste.
+      </p>
+
+      <p>
+        Os níveis mais utilizados são:
+      </p>
+
+      <div class="grid-2">
+
+        <div class="concept-card">
+          <h3>α = 0,10</h3>
+          <p>Nível de significância de 10%.</p>
+        </div>
+
+        <div class="concept-card">
+          <h3>α = 0,05</h3>
+          <p>Nível de significância de 5%.</p>
+        </div>
+
+        <div class="concept-card">
+          <h3>α = 0,01</h3>
+          <p>Nível de significância de 1%.</p>
+        </div>
+
+        <div class="concept-card">
+          <h3>α = 0,001</h3>
+          <p>Nível de significância de 0,1%.</p>
+        </div>
+
+      </div>
+
+      <h3>O que é o valor-P?</h3>
+
+      <p>
+        O valor-P representa a probabilidade, assumindo que H₀
+        seja verdadeira, de obter um resultado tão extremo quanto
+        ou mais extremo que aquele observado na amostra.
+      </p>
+
+      <div class="note">
+        <p>
+          Quanto menor o valor-P, maior a evidência estatística
+          contra a hipótese nula.
+        </p>
+      </div>
+
+      <h3>Regra de decisão</h3>
+
+      <div class="formula">
+        \[
+          \text{Se valor-P}\leq\alpha:
+          \quad \text{Rejeitamos }H_0
+        \]
+        \[
+          \text{Se valor-P}>\alpha:
+          \quad \text{Não rejeitamos }H_0
+        \]
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Valor-P</th>
+              <th>Interpretação</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>0,001</td>
+              <td>Evidência muito forte contra H₀.</td>
+            </tr>
+
+            <tr>
+              <td>0,01</td>
+              <td>Evidência forte contra H₀.</td>
+            </tr>
+
+            <tr>
+              <td>0,03</td>
+              <td>Evidência contra H₀ ao nível de 5%.</td>
+            </tr>
+
+            <tr>
+              <td>0,08</td>
+              <td>Não significativo ao nível de 5%.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="warning">
+        <p>
+          <strong>Importante:</strong> o valor-P não representa
+          a probabilidade de H₀ ser verdadeira. Também não mede
+          diretamente a importância prática de um resultado.
+        </p>
+      </div>
+
+      <h3>Relação com os intervalos de confiança</h3>
+
+      <p>
+        Existe uma relação entre testes bilaterais e intervalos
+        de confiança. Em condições equivalentes, um teste bilateral
+        ao nível de significância α rejeita H₀ quando o valor
+        hipotético do parâmetro não pertence ao intervalo de confiança
+        de 100(1 − α)%.
+      </p>
+
+      <div class="formula">
+        \[
+          \theta_0\notin IC
+          \Rightarrow \text{Rejeitar }H_0
+        \]
+        \[
+          \theta_0\in IC
+          \Rightarrow \text{Não rejeitar }H_0
+        \]
+      </div>
+    </section>
+
+    <!-- 05 PROCEDIMENTO -->
+
+    <section id="procedimento">
+      <div class="section-heading">
+        <small>05 · Metodologia</small>
+        <h2>Procedimento geral de um teste de hipótese</h2>
+      </div>
+
+      <p>
+        A realização de um teste de hipótese exige uma sequência
+        organizada de etapas para garantir que a decisão seja
+        coerente com o problema investigado.
+      </p>
+
+      <div class="card">
+
+        <ol class="steps">
+          <li>
+            <strong>Identificar o parâmetro:</strong>
+            determinar se o interesse está na média, proporção
+            ou outro parâmetro populacional.
+          </li>
+
+          <li>
+            <strong>Formular H₀:</strong>
+            estabelecer a hipótese nula com a igualdade de referência.
+          </li>
+
+          <li>
+            <strong>Formular H₁:</strong>
+            definir se o teste será bilateral ou unilateral.
+          </li>
+
+          <li>
+            <strong>Escolher a estatística:</strong>
+            selecionar o teste Z, t ou não paramétrico apropriado.
+          </li>
+
+          <li>
+            <strong>Definir α:</strong>
+            estabelecer o nível de significância.
+          </li>
+
+          <li>
+            <strong>Calcular a estatística e o valor-P:</strong>
+            utilizar as informações da amostra.
+          </li>
+
+          <li>
+            <strong>Tomar a decisão:</strong>
+            comparar o valor-P com α e interpretar o resultado
+            no contexto do problema.
+          </li>
+        </ol>
+
+      </div>
+
+      <div class="note">
+        <p>
+          <strong>Dica:</strong> a conclusão de um teste deve ser
+          escrita considerando o contexto do problema, e não apenas
+          utilizando a expressão "rejeitar" ou "não rejeitar H₀".
+        </p>
+      </div>
+    </section>
+
+    <!-- 06 TESTE Z -->
+
+    <section id="teste-z">
+      <div class="section-heading">
+        <small>06 · Testes paramétricos</small>
+        <h2>Teste Z para a média populacional</h2>
+      </div>
+
+      <p>
+        O teste Z é utilizado para avaliar hipóteses sobre a média
+        populacional quando o desvio padrão populacional é conhecido
+        e a população apresenta distribuição Normal.
+      </p>
+
+      <p>
+        Também pode ser utilizado como aproximação para grandes
+        amostras, com base no Teorema Central do Limite.
+      </p>
+
+      <h3>Estatística de teste</h3>
+
+      <div class="formula">
+        \[
+          Z_0=\frac{\bar{X}-\mu_0}{\sigma/\sqrt{n}}
+        \]
+      </div>
+
+      <ul>
+        <li>\(\bar{X}\): média amostral.</li>
+        <li>\(\mu_0\): média hipotética da população.</li>
+        <li>\(\sigma\): desvio padrão populacional conhecido.</li>
+        <li>\(n\): tamanho da amostra.</li>
+      </ul>
+
+      <h3>Critérios de rejeição</h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Hipótese alternativa</th>
+              <th>Região de rejeição</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>H₁: μ ≠ μ₀</td>
+              <td>|Z₀| &gt; zα/2</td>
+            </tr>
+
+            <tr>
+              <td>H₁: μ &gt; μ₀</td>
+              <td>Z₀ &gt; zα</td>
+            </tr>
+
+            <tr>
+              <td>H₁: μ &lt; μ₀</td>
+              <td>Z₀ &lt; −zα</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Valores críticos usuais da Normal padrão</h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Significância</th>
+              <th>Teste bilateral</th>
+              <th>Teste unilateral</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>10%</td>
+              <td>±1,645</td>
+              <td>1,282</td>
+            </tr>
+
+            <tr>
+              <td>5%</td>
+              <td>±1,960</td>
+              <td>1,645</td>
+            </tr>
+
+            <tr>
+              <td>1%</td>
+              <td>±2,576</td>
+              <td>2,326</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="warning">
+        <p>
+          <strong>Atenção:</strong> quando o desvio padrão populacional
+          é desconhecido, geralmente utilizamos o teste t de Student,
+          em vez do teste Z, especialmente em amostras pequenas.
+        </p>
+      </div>
+    </section>
+
+    <!-- 07 PROPORCAO -->
+
+    <section id="proporcao">
+      <div class="section-heading">
+        <small>07 · Testes para proporções</small>
+        <h2>Teste Z para proporção populacional</h2>
+      </div>
+
+      <p>
+        O teste Z para proporção é utilizado para verificar afirmações
+        sobre a proporção de elementos de uma população que apresentam
+        determinada característica.
+      </p>
+
+      <p>
+        Pode ser aplicado, por exemplo, para investigar taxas de defeitos,
+        falhas em sistemas, aprovação em avaliações ou ocorrência
+        de determinados eventos.
+      </p>
+
+      <h3>Proporção amostral</h3>
+
+      <div class="formula">
+        \[
+          \hat{p}=\frac{x}{n}
+        \]
+      </div>
+
+      <p>
+        Em que x representa a quantidade de sucessos observados
+        e n representa o tamanho da amostra.
+      </p>
+
+      <h3>Estatística de teste</h3>
+
+      <p>
+        Sob a hipótese nula H₀: p = p₀, utilizamos:
+      </p>
+
+      <div class="formula">
+        \[
+          Z_0=
+          \frac{\hat{p}-p_0}
+          {\sqrt{\frac{p_0(1-p_0)}{n}}}
+        \]
+      </div>
+
+      <p>
+        A aproximação Normal é considerada adequada quando:
+      </p>
+
+      <div class="formula">
+        \[
+          np_0\geq5
+          \qquad\text{e}\qquad
+          n(1-p_0)\geq5
+        \]
+      </div>
+
+      <div class="note">
+        <p>
+          <strong>Importante:</strong> no teste de hipótese para proporção,
+          o erro padrão utiliza o valor hipotético p₀, e não a proporção
+          observada na amostra.
+        </p>
+      </div>
+
+      <p>
+        Os critérios de rejeição e a interpretação do valor-P seguem
+        a mesma lógica do teste Z para médias.
+      </p>
+    </section>
+
+    <!-- 08 TESTE T -->
+
+    <section id="teste-t">
+      <div class="section-heading">
+        <small>08 · Distribuição t de Student</small>
+        <h2>Teste t de Student</h2>
+      </div>
+
+      <p>
+        O teste t de Student é utilizado para testar hipóteses sobre
+        médias populacionais quando a variância populacional é
+        desconhecida e precisa ser estimada a partir da amostra.
+      </p>
+
+      <p>
+        Em amostras pequenas, pressupõe-se que a população tenha
+        distribuição aproximadamente Normal.
+      </p>
+
+      <h3>Teste t para uma amostra</h3>
+
+      <div class="formula">
+        \[
+          T_0=\frac{\bar{X}-\mu_0}{S/\sqrt{n}}
+          \sim t_{n-1}
+        \]
+      </div>
+
+      <ul>
+        <li>\(\bar{X}\): média amostral.</li>
+        <li>\(\mu_0\): média hipotética.</li>
+        <li>\(S\): desvio padrão amostral.</li>
+        <li>\(n-1\): graus de liberdade.</li>
+      </ul>
+
+      <h3>Teste t para duas amostras independentes</h3>
+
+      <p>
+        Utilizado para comparar as médias de duas populações
+        independentes.
+      </p>
+
+      <p>
+        Quando as variâncias populacionais são consideradas iguais,
+        utilizamos a variância combinada:
+      </p>
+
+      <div class="formula">
+        \[
+          S_p^2=
+          \frac{(n_1-1)S_1^2+(n_2-1)S_2^2}
+          {n_1+n_2-2}
+        \]
+      </div>
+
+      <p>
+        A estatística de teste é:
+      </p>
+
+      <div class="formula">
+        \[
+          T_0=
+          \frac{\bar{X}_1-\bar{X}_2-\Delta_0}
+          {S_p\sqrt{\frac{1}{n_1}+\frac{1}{n_2}}}
+        \]
+      </div>
+
+      <p>
+        Quando não podemos assumir variâncias iguais,
+        utilizamos a aproximação de Welch:
+      </p>
+
+      <div class="formula">
+        \[
+          T_0^*=
+          \frac{\bar{X}_1-\bar{X}_2-\Delta_0}
+          {\sqrt{\frac{S_1^2}{n_1}+\frac{S_2^2}{n_2}}}
+        \]
+      </div>
+
+      <h3>Teste t pareado</h3>
+
+      <p>
+        O teste t pareado é utilizado quando as observações estão
+        relacionadas, como medições realizadas nos mesmos indivíduos
+        antes e depois de uma intervenção.
+      </p>
+
+      <p>
+        Primeiro, calculamos as diferenças entre as observações:
+      </p>
+
+      <div class="formula">
+        \[
+          D_j=X_{1j}-X_{2j}
+        \]
+      </div>
+
+      <p>
+        Em seguida, aplicamos o teste t de uma amostra às diferenças:
+      </p>
+
+      <div class="formula">
+        \[
+          T_0=
+          \frac{\bar{D}-\Delta_0}
+          {S_D/\sqrt{n}}
+          \sim t_{n-1}
+        \]
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tipo de teste</th>
+              <th>Aplicação</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Uma amostra</td>
+              <td>Comparar uma média com um valor de referência.</td>
+            </tr>
+
+            <tr>
+              <td>Duas amostras independentes</td>
+              <td>Comparar médias de dois grupos distintos.</td>
+            </tr>
+
+            <tr>
+              <td>Pareado</td>
+              <td>Comparar duas medições relacionadas.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 09 NAO PARAMETRICOS -->
+
+    <section id="nao-parametricos">
+      <div class="section-heading">
+        <small>09 · Métodos alternativos</small>
+        <h2>Testes não paramétricos</h2>
+      </div>
+
+      <p>
+        Os testes não paramétricos são métodos estatísticos que não
+        dependem da suposição de uma distribuição populacional
+        específica, como a Normal, para sua formulação básica.
+      </p>
+
+      <p>
+        São especialmente úteis quando os dados apresentam assimetria
+        acentuada, valores discrepantes, amostras pequenas ou escalas
+        de mensuração ordinais.
+      </p>
+
+      <div class="note">
+        <p>
+          <strong>Quando utilizar?</strong> Quando os pressupostos
+          dos testes paramétricos não são adequadamente atendidos
+          ou quando os dados são ordinais e a análise por postos
+          é mais apropriada.
+        </p>
+      </div>
+
+      <h3>Teste dos sinais</h3>
+
+      <p>
+        O teste dos sinais é utilizado para avaliar hipóteses sobre
+        a mediana de uma população, sem exigir simetria dos dados.
+      </p>
+
+      <p>
+        O procedimento consiste em comparar cada observação com
+        a mediana hipotética e registrar se a diferença é positiva
+        ou negativa.
+      </p>
+
+      <div class="formula">
+        \[
+          D_i=X_i-\tilde{\mu}_0
+        \]
+      </div>
+
+      <p>
+        Sob a hipótese nula, considerando uma população contínua,
+        cada sinal possui probabilidade de 0,5.
+      </p>
+
+      <div class="formula">
+        \[
+          R^+\sim Binomial(n,0{,}5)
+        \]
+      </div>
+
+      <p>
+        As observações iguais à mediana hipotética são descartadas
+        e não participam da contagem dos sinais.
+      </p>
+
+      <h3>Teste de Wilcoxon dos postos sinalizados</h3>
+
+      <p>
+        O teste de Wilcoxon dos postos sinalizados é utilizado
+        para analisar diferenças em uma amostra ou em dados pareados.
+      </p>
+
+      <p>
+        Diferentemente do teste dos sinais, ele considera tanto
+        a direção quanto a magnitude das diferenças.
+      </p>
+
+      <div class="card">
+        <h3>Etapas do teste</h3>
+
+        <ol class="steps">
+          <li>
+            Calcular as diferenças entre cada observação e o valor
+            hipotético.
+          </li>
+
+          <li>
+            Descartar diferenças iguais a zero.
+          </li>
+
+          <li>
+            Ordenar os valores absolutos das diferenças.
+          </li>
+
+          <li>
+            Atribuir postos de 1 até n.
+          </li>
+
+          <li>
+            Recuperar os sinais originais das diferenças.
+          </li>
+
+          <li>
+            Calcular a soma dos postos positivos e negativos.
+          </li>
+
+          <li>
+            Comparar a estatística calculada com o critério
+            de decisão apropriado.
+          </li>
+        </ol>
+      </div>
+
+      <div class="formula">
+        \[
+          W^+=\sum \text{postos positivos}
+        \]
+        \[
+          W^-=\sum |\text{postos negativos}|
+        \]
+      </div>
+
+      <p>
+        Em um teste bilateral para amostras pequenas, pode-se utilizar:
+      </p>
+
+      <div class="formula">
+        \[
+          W=\min(W^+,W^-)
+        \]
+      </div>
+
+      <h3>Teste de Wilcoxon para duas amostras independentes</h3>
+
+      <p>
+        Também conhecido como teste da soma dos postos de Wilcoxon
+        ou Mann-Whitney, é utilizado para comparar dois grupos
+        independentes quando a abordagem paramétrica não é adequada.
+      </p>
+
+      <p>
+        O procedimento consiste em reunir as observações dos dois
+        grupos, ordenar os valores e atribuir postos. Em seguida,
+        calcula-se a soma dos postos de cada grupo.
+      </p>
+
+      <div class="formula">
+        \[
+          W_2=
+          \frac{(n_1+n_2)(n_1+n_2+1)}{2}-W_1
+        \]
+      </div>
+
+      <div class="warning">
+        <p>
+          <strong>Atenção:</strong> a interpretação dos testes de
+          Wilcoxon depende dos pressupostos e do desenho da pesquisa.
+          Para interpretar diferenças de localização como diferenças
+          de mediana, é importante considerar a forma das distribuições.
+        </p>
+      </div>
+    </section>
+
+    <!-- 10 COMPARACAO -->
+
+    <section id="comparacao">
+      <div class="section-heading">
+        <small>10 · Escolha do método</small>
+        <h2>Comparação entre testes estatísticos</h2>
+      </div>
+
+      <p>
+        A seleção do teste adequado depende do parâmetro investigado,
+        da natureza dos dados, do tamanho da amostra e das condições
+        de distribuição.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Teste</th>
+              <th>Objetivo</th>
+              <th>Principal condição</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Z para média</td>
+              <td>Testar uma média</td>
+              <td>Desvio padrão populacional conhecido ou aproximação para grandes amostras.</td>
+            </tr>
+
+            <tr>
+              <td>Z para proporção</td>
+              <td>Testar uma proporção</td>
+              <td>Aproximação Normal adequada.</td>
+            </tr>
+
+            <tr>
+              <td>t de uma amostra</td>
+              <td>Testar uma média</td>
+              <td>Desvio padrão populacional desconhecido.</td>
+            </tr>
+
+            <tr>
+              <td>t independente</td>
+              <td>Comparar duas médias</td>
+              <td>Grupos independentes e pressupostos do teste.</td>
+            </tr>
+
+            <tr>
+              <td>t pareado</td>
+              <td>Comparar medições relacionadas</td>
+              <td>Diferenças aproximadamente Normais.</td>
+            </tr>
+
+            <tr>
+              <td>Teste dos sinais</td>
+              <td>Testar uma mediana</td>
+              <td>Dados independentes e população contínua.</td>
+            </tr>
+
+            <tr>
+              <td>Wilcoxon sinalizado</td>
+              <td>Testar posição em uma amostra ou pares</td>
+              <td>Distribuição contínua e simétrica das diferenças.</td>
+            </tr>
+
+            <tr>
+              <td>Mann-Whitney</td>
+              <td>Comparar dois grupos independentes</td>
+              <td>Observações independentes e interpretação adequada da distribuição.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Fluxo simplificado de decisão</h3>
+
+      <div class="card">
+
+        <p><strong>1. O que deseja investigar?</strong></p>
+        <ul>
+          <li>Média populacional.</li>
+          <li>Proporção populacional.</li>
+          <li>Mediana ou comparação de grupos.</li>
+        </ul>
+
+        <p><strong>2. Se o interesse for uma média:</strong></p>
+        <ul>
+          <li>Desvio padrão populacional conhecido: considerar teste Z.</li>
+          <li>Desvio padrão populacional desconhecido: considerar teste t.</li>
+          <li>Dados pareados: considerar teste t pareado.</li>
+          <li>Normalidade inadequada: avaliar métodos não paramétricos.</li>
+        </ul>
+
+        <p><strong>3. Se o interesse for uma proporção:</strong></p>
+        <ul>
+          <li>Verificar as condições para a aproximação Normal.</li>
+          <li>Aplicar o teste Z para proporção quando adequado.</li>
+        </ul>
+
+        <p><strong>4. Se os dados forem não paramétricos:</strong></p>
+        <ul>
+          <li>Uma amostra ou dados pareados: considerar teste dos sinais ou Wilcoxon sinalizado.</li>
+          <li>Duas amostras independentes: considerar Mann-Whitney.</li>
+        </ul>
+
+      </div>
+
+      <div class="note">
+        <p>
+          A escolha do teste deve considerar todos os pressupostos
+          estatísticos. O tamanho da amostra, isoladamente, não
+          determina qual teste deve ser utilizado.
+        </p>
+      </div>
+    </section>
+
+    <!-- EXERCICIOS -->
+
+    <section id="exercicios">
+      <div class="section-heading">
+        <small>Aplicação prática</small>
+        <h2>Exercícios resolvidos</h2>
+      </div>
+
+      <!-- EXEMPLO 1 -->
+
+      <div class="example">
+
+        <div class="example-title">
+          Exemplo 1 · Teste Z para a média
+        </div>
+
+        <p>
+          Um lote de concreto possui resistência à compressão
+          normalmente distribuída, com desvio padrão populacional
+          de 2,4 MPa. O projeto exige resistência média de 30 MPa.
+        </p>
+
+        <p>
+          Uma amostra de 36 corpos de prova apresentou média
+          de 29,1 MPa. Ao nível de significância de 5%,
+          há evidência de que a resistência média é inferior
+          a 30 MPa?
+        </p>
+
+        <p><strong>1. Formulação das hipóteses:</strong></p>
+
+        <div class="formula">
+          \[
+            H_0:\mu=30
+          \]
+          \[
+            H_1:\mu<30
+          \]
+        </div>
+
+        <p><strong>2. Dados:</strong></p>
+
+        <ul>
+          <li>μ₀ = 30 MPa</li>
+          <li>σ = 2,4 MPa</li>
+          <li>n = 36</li>
+          <li>x̄ = 29,1 MPa</li>
+          <li>α = 0,05</li>
+        </ul>
+
+        <p><strong>3. Cálculo da estatística:</strong></p>
+
+        <div class="formula">
+          \[
+            Z_0=
+            \frac{29{,}1-30}{2{,}4/\sqrt{36}}
+          \]
+          \[
+            Z_0=\frac{-0{,}9}{0{,}4}
+            =-2{,}25
+          \]
+        </div>
+
+        <p><strong>4. Decisão:</strong></p>
+
+        <p>
+          Para um teste unilateral à esquerda, o valor crítico
+          é −1,645.
+        </p>
+
+        <div class="formula">
+          \[
+            -2{,}25<-1{,}645
+          \]
+        </div>
+
+        <p>
+          O valor-P é aproximadamente 0,0122, menor que 0,05.
+        </p>
+
+        <p><strong>5. Conclusão:</strong></p>
+
+        <p>
+          Rejeitamos H₀. Existem evidências estatísticas de que
+          a resistência média do concreto é inferior a 30 MPa.
+        </p>
+
+      </div>
+
+      <!-- EXEMPLO 2 -->
+
+      <div class="example">
+
+        <div class="example-title">
+          Exemplo 2 · Teste Z para proporção
+        </div>
+
+        <p>
+          Um protocolo antigo apresentava taxa de descarte de
+          pacotes de 10%. Após uma atualização do roteador,
+          foram monitorados 400 pacotes, dos quais 28 apresentaram erro.
+        </p>
+
+        <p>
+          Ao nível de significância de 5%, existem evidências
+          de que a atualização reduziu a taxa de descarte?
+        </p>
+
+        <p><strong>1. Hipóteses:</strong></p>
+
+        <div class="formula">
+          \[
+            H_0:p=0{,}10
+          \]
+          \[
+            H_1:p<0{,}10
+          \]
+        </div>
+
+        <p><strong>2. Proporção observada:</strong></p>
+
+        <div class="formula">
+          \[
+            \hat{p}=\frac{28}{400}=0{,}07
+          \]
+        </div>
+
+        <p><strong>3. Estatística de teste:</strong></p>
+
+        <div class="formula">
+          \[
+            Z_0=
+            \frac{0{,}07-0{,}10}
+            {\sqrt{\frac{0{,}10(0{,}90)}{400}}}
+          \]
+          \[
+            Z_0=-2{,}00
+          \]
+        </div>
+
+        <p><strong>4. Decisão:</strong></p>
+
+        <p>
+          O valor crítico para um teste unilateral à esquerda,
+          com α = 0,05, é −1,645.
+        </p>
+
+        <div class="formula">
+          \[
+            -2{,}00<-1{,}645
+          \]
+        </div>
+
+        <p>
+          O valor-P é aproximadamente 0,0228, menor que 0,05.
+        </p>
+
+        <p><strong>5. Conclusão:</strong></p>
+
+        <p>
+          Rejeitamos H₀. Há evidências estatísticas de que
+          a atualização reduziu a proporção de pacotes descartados.
+        </p>
+
+      </div>
+
+      <!-- EXEMPLO 3 -->
+
+      <div class="example">
+
+        <div class="example-title">
+          Exemplo 3 · Teste t para uma amostra
+        </div>
+
+        <p>
+          Um sistema corporativo deve responder em média em até
+          120 ms. Uma amostra de 16 consultas apresentou média
+          de 126 ms e desvio padrão amostral de 10 ms.
+        </p>
+
+        <p>
+          Assumindo normalidade, há evidências de que o tempo
+          médio ultrapassa 120 ms? Considere α = 0,05.
+        </p>
+
+        <p><strong>1. Hipóteses:</strong></p>
+
+        <div class="formula">
+          \[
+            H_0:\mu=120
+          \]
+          \[
+            H_1:\mu>120
+          \]
+        </div>
+
+        <p><strong>2. Dados:</strong></p>
+
+        <ul>
+          <li>μ₀ = 120 ms</li>
+          <li>x̄ = 126 ms</li>
+          <li>s = 10 ms</li>
+          <li>n = 16</li>
+          <li>Graus de liberdade = 15</li>
+        </ul>
+
+        <p><strong>3. Cálculo:</strong></p>
+
+        <div class="formula">
+          \[
+            T_0=
+            \frac{126-120}{10/\sqrt{16}}
+          \]
+          \[
+            T_0=\frac{6}{2{,}5}=2{,}40
+          \]
+        </div>
+
+        <p><strong>4. Decisão:</strong></p>
+
+        <p>
+          Para 15 graus de liberdade e α = 0,05,
+          o valor crítico unilateral é 1,753.
+        </p>
+
+        <div class="formula">
+          \[
+            2{,}40>1{,}753
+          \]
+        </div>
+
+        <p><strong>5. Conclusão:</strong></p>
+
+        <p>
+          Rejeitamos H₀. Existem evidências estatísticas de que
+          o tempo médio de resposta do sistema ultrapassa 120 ms.
+        </p>
+
+      </div>
+
+      <!-- EXEMPLO 4 -->
+
+      <div class="example">
+
+        <div class="example-title">
+          Exemplo 4 · Teste t pareado
+        </div>
+
+        <p>
+          Em oito pontos de coleta, foi medida a demanda bioquímica
+          de oxigênio (DBO) antes e depois de um tratamento biológico.
+        </p>
+
+        <p>
+          As diferenças entre as medições foram:
+        </p>
+
+        <div class="formula">
+          \[
+            D=\{3{,}5;2{,}2;2{,}0;3{,}5;
+            1{,}6;3{,}5;1{,}5;2{,}0\}
+          \]
+        </div>
+
+        <p>
+          A média das diferenças foi 2,475 e o desvio padrão
+          amostral foi 0,878. Verifique se o tratamento reduziu
+          a DBO média, considerando α = 0,05.
+        </p>
+
+        <p><strong>1. Hipóteses:</strong></p>
+
+        <div class="formula">
+          \[
+            H_0:\mu_D=0
+          \]
+          \[
+            H_1:\mu_D>0
+          \]
+        </div>
+
+        <p><strong>2. Estatística de teste:</strong></p>
+
+        <div class="formula">
+          \[
+            T_0=
+            \frac{2{,}475-0}{0{,}878/\sqrt{8}}
+          \]
+          \[
+            T_0\approx7{,}97
+          \]
+        </div>
+
+        <p><strong>3. Decisão:</strong></p>
+
+        <p>
+          Para 7 graus de liberdade, o valor crítico unilateral
+          é 1,895.
+        </p>
+
+        <div class="formula">
+          \[
+            7{,}97>1{,}895
+          \]
+        </div>
+
+        <p><strong>4. Conclusão:</strong></p>
+
+        <p>
+          Rejeitamos H₀. Existem evidências estatísticas de que
+          o tratamento reduziu a DBO média nos pontos analisados.
+        </p>
+
+      </div>
+
+      <!-- EXEMPLO 5 -->
+
+      <div class="example">
+
+        <div class="example-title">
+          Exemplo 5 · Wilcoxon dos postos sinalizados
+        </div>
+
+        <p>
+          Considere oito amostras de minério com teores de ferro:
+        </p>
+
+        <div class="formula">
+          \[
+            \{63{,}2;66{,}5;62{,}0;64{,}1;
+            61{,}5;65{,}8;62{,}6;63{,}8\}
+          \]
+        </div>
+
+        <p>
+          Deseja-se testar se a posição central dos teores difere
+          de 65%. Considere α = 0,05 e valor crítico bilateral igual a 3.
+        </p>
+
+        <p><strong>1. Hipóteses:</strong></p>
+
+        <div class="formula">
+          \[
+            H_0:\tilde{\mu}=65
+          \]
+          \[
+            H_1:\tilde{\mu}\neq65
+          \]
+        </div>
+
+        <p><strong>2. Diferenças e postos sinalizados:</strong></p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Diferença</th>
+                <th>Valor absoluto</th>
+                <th>Posto sinalizado</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr><td>−1,8</td><td>1,8</td><td>−5</td></tr>
+              <tr><td>+1,5</td><td>1,5</td><td>+4</td></tr>
+              <tr><td>−3,0</td><td>3,0</td><td>−7</td></tr>
+              <tr><td>−0,9</td><td>0,9</td><td>−2</td></tr>
+              <tr><td>−3,5</td><td>3,5</td><td>−8</td></tr>
+              <tr><td>+0,8</td><td>0,8</td><td>+1</td></tr>
+              <tr><td>−2,4</td><td>2,4</td><td>−6</td></tr>
+              <tr><td>−1,2</td><td>1,2</td><td>−3</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><strong>3. Soma dos postos:</strong></p>
+
+        <div class="formula">
+          \[
+            W^+=1+4=5
+          \]
+          \[
+            W^-=2+3+5+6+7+8=31
+          \]
+        </div>
+
+        <p><strong>4. Estatística:</strong></p>
+
+        <div class="formula">
+          \[
+            W=\min(5,31)=5
+          \]
+        </div>
+
+        <p><strong>5. Decisão:</strong></p>
+
+        <p>
+          Como 5 é maior que o valor crítico 3,
+          não rejeitamos H₀.
+        </p>
+
+        <p><strong>6. Conclusão:</strong></p>
+
+        <p>
+          Não há evidências estatísticas suficientes para afirmar
+          que a posição central dos teores de ferro difere de 65%.
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- REVISAO -->
+
+    <section id="revisao">
+      <div class="section-heading">
+        <small>Encerramento</small>
+        <h2>Revisão da unidade</h2>
+      </div>
+
+      <div class="card">
+
+        <p>
+          Antes de avançar para o próximo módulo, verifique
+          se você consegue:
+        </p>
+
+        <ul class="checklist">
+          <li>Explicar o conceito de inferência estatística.</li>
+          <li>Diferenciar hipótese nula e alternativa.</li>
+          <li>Identificar testes bilaterais e unilaterais.</li>
+          <li>Explicar os erros tipo I e tipo II.</li>
+          <li>Calcular e interpretar o poder de um teste.</li>
+          <li>Compreender o nível de significância.</li>
+          <li>Interpretar corretamente o valor-P.</li>
+          <li>Aplicar o teste Z para médias.</li>
+          <li>Aplicar o teste Z para proporções.</li>
+          <li>Reconhecer quando utilizar o teste t de Student.</li>
+          <li>Diferenciar testes t independentes e pareados.</li>
+          <li>Compreender o funcionamento do teste dos sinais.</li>
+          <li>Aplicar os procedimentos básicos de Wilcoxon.</li>
+          <li>Selecionar o teste adequado para cada situação.</li>
+        </ul>
+
+      </div>
+
+      <div class="next-module">
+
+        <div>
+          <div class="eyebrow">Próxima unidade</div>
+
+          <strong>
+            Módulo 06 — Correlação, Regressão e ANOVA
+          </strong>
+
+          <p>
+            Avance para o estudo das relações entre variáveis,
+            modelos de regressão e análise de variância.
+          </p>
+        </div>
+
+        <a href="../06-correlacao-regressao-e-anova/index.html">
+          Próximo módulo →
+        </a>
+
+      </div>
+
+    </section>
+
+    <footer class="footer">
+      <p>Probabilidade e Estatística · Material acadêmico de apoio</p>
+      <p>Universidade Federal do Ceará — Campus de Crateús</p>
+      <p><a href="../index.html">Voltar à página inicial</a></p>
+    </footer>
+
+  </main>
+</div>
+
+</body>
+</html>
